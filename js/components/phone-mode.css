@@ -1,0 +1,653 @@
+/*
+ * phonemode -- the toolbar switch, the chip that cannot be hidden, the panel,
+ * and the page the phone gets when the switch is turned off.
+ *
+ * Tokens: component-scoped --pm-* aliases that reference the GLOBAL :root
+ * vocabulary in styles/main.css. Nothing here hardcodes a hex or a timing
+ * (universal-frontend-design-master section 10 rule 1); the aliases exist so
+ * this component reads in its own terms while still moving with the project's
+ * vocabulary when that is revised.
+ *
+ * The caution register is AMBER, not rose. Phone mode is not destructive -- it
+ * is a door the person opened on purpose and can close again -- and rose is
+ * this project's one destructive family (section 10 rule 4). Amber is the
+ * caution accent already in the vocabulary.
+ *
+ * Colour never signals alone (rule 13): the chip carries a warning glyph AND
+ * the sentence, and the toggle carries aria-pressed AND a filled state.
+ */
+
+:root {
+    --pm-surface: var(--zinc-900);
+    --pm-surface-raised: var(--zinc-850);
+    --pm-border: var(--zinc-700);
+    --pm-hairline: var(--zinc-800);
+    --pm-text: var(--zinc-200);
+    --pm-text-quiet: var(--zinc-400);
+    --pm-text-faint: var(--zinc-500);
+    --pm-caution: var(--amber-400);
+    --pm-caution-tint: rgba(251, 191, 36, 0.10);
+    --pm-caution-rule: rgba(251, 191, 36, 0.38);
+    --pm-good: var(--green-400);
+    --pm-panel-w: 372px;
+    --pm-qr: 168px;
+}
+
+/* ------------------------------------------------ the toolbar switch */
+
+#phone-mode-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 8px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    color: var(--pm-text-faint);
+    font: 500 11px/1 var(--sans);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color var(--motion-hover),
+                color var(--motion-hover),
+                border-color var(--motion-hover);
+}
+
+#phone-mode-toggle:hover {
+    background: var(--zinc-850);
+    color: var(--pm-text);
+}
+
+#phone-mode-toggle[aria-pressed="true"] {
+    background: var(--pm-caution-tint);
+    border-color: var(--pm-caution-rule);
+    color: var(--pm-caution);
+}
+
+#phone-mode-toggle:focus-visible {
+    outline: 2px solid var(--zinc-300);
+    outline-offset: 2px;
+}
+
+#phone-mode-toggle svg {
+    width: 14px;
+    height: 14px;
+    flex: none;
+}
+
+/* ------------------------------------------------------------ the chip */
+
+/*
+ * Decision 5: while phone mode is ON this cannot be hidden and its only
+ * control is Off. It is the console banner's lesson carried into the IDE --
+ * the warning people actually read is the one that cannot be dismissed -- so
+ * there is no close affordance here, by construction and not by omission.
+ */
+#phone-mode-chip {
+    position: fixed;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 70;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: min(560px, 90vw);
+    padding: 5px 8px 5px 10px;
+    background: var(--zinc-950);
+    border: 1px solid var(--pm-caution-rule);
+    border-radius: 999px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    color: var(--pm-text);
+    font: 500 11.5px/1.3 var(--sans);
+    animation: pm-chip-in var(--motion-pill) both;
+}
+
+#phone-mode-chip[hidden] {
+    display: none;
+}
+
+.pm-chip-glyph {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    color: var(--pm-caution);
+}
+
+.pm-chip-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#phone-mode-chip-off {
+    flex: none;
+    height: 20px;
+    padding: 0 10px;
+    background: var(--zinc-800);
+    border: 1px solid var(--pm-border);
+    border-radius: 999px;
+    color: var(--pm-text);
+    font: 600 11px/1 var(--sans);
+    cursor: pointer;
+    transition: background-color var(--motion-hover), border-color var(--motion-hover);
+}
+
+#phone-mode-chip-off:hover {
+    background: var(--zinc-750);
+    border-color: var(--zinc-600);
+}
+
+#phone-mode-chip-off:focus-visible {
+    outline: 2px solid var(--zinc-300);
+    outline-offset: 2px;
+}
+
+@keyframes pm-chip-in {
+    from { opacity: 0; transform: translate(-50%, -6px); }
+    to   { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* ----------------------------------------------------------- the panel */
+
+#phone-mode-panel {
+    position: fixed;
+    top: 38px;
+    right: 6px;
+    z-index: 80;
+    width: var(--pm-panel-w);
+    max-height: calc(100vh - 56px);      /* vh fallback -- the browser that cannot parse dvh */
+    max-height: calc(100dvh - 56px);     /* on a phone this is the VISIBLE viewport, unlike vh */
+    overflow-y: auto;
+    padding: 14px;
+    background: var(--pm-surface);
+    border: 1px solid var(--pm-border);
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    color: var(--pm-text);
+    font: 400 12px/1.5 var(--sans);
+    animation: pm-panel-in var(--motion-modal) both;
+}
+
+#phone-mode-panel[hidden] {
+    display: none;
+}
+
+@keyframes pm-panel-in {
+    from { opacity: 0; transform: scale(0.97) translateY(-4px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.pm-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+#phone-mode-panel-title {
+    margin: 0;
+    font: 600 13.5px/1.35 var(--sans);
+    color: var(--zinc-100);
+}
+
+.pm-close {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    color: var(--pm-text-faint);
+    cursor: pointer;
+    transition: background-color var(--motion-hover), color var(--motion-hover);
+}
+
+.pm-close:hover {
+    background: var(--zinc-800);
+    color: var(--pm-text);
+}
+
+.pm-close:focus-visible {
+    outline: 2px solid var(--zinc-300);
+    outline-offset: 2px;
+}
+
+.pm-warning {
+    margin: 8px 0 0;
+    padding: 8px 10px;
+    background: var(--pm-caution-tint);
+    border-left: 2px solid var(--pm-caution-rule);
+    border-radius: 3px;
+    color: var(--pm-text);
+}
+
+.pm-quiet {
+    margin: 8px 0 0;
+    color: var(--pm-text-quiet);
+    font-size: 11.5px;
+}
+
+.pm-section {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--pm-hairline);
+}
+
+.pm-section-head {
+    margin: 0 0 8px;
+    font: 600 11px/1.2 var(--sans);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--pm-text-faint);
+}
+
+/* The fold the wifi code moves under once Tailscale is up. A native <details>,
+ * so the disclosure state, the keyboard and the announcement are the
+ * platform's and not ours to keep in step. It reads as a quiet question, not
+ * as a second heading competing with the code above it. */
+.pm-fold {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--pm-hairline);
+}
+
+.pm-fold-summary {
+    cursor: pointer;
+    color: var(--pm-text-quiet);
+    font: 500 11.5px/1.3 var(--sans);
+    list-style: none;
+}
+
+.pm-fold-summary::-webkit-details-marker {
+    display: none;
+}
+
+/* The disclosure arrow, drawn in CSS so the component carries no glyph a
+ * cp1252 console cannot render, and turned by the element's own open state. */
+.pm-fold-summary::before {
+    content: "";
+    display: inline-block;
+    width: 0;
+    height: 0;
+    margin-right: 7px;
+    border-left: 4px solid currentColor;
+    border-top: 3.5px solid transparent;
+    border-bottom: 3.5px solid transparent;
+    transform: translateY(-1px);
+    transition: transform var(--motion-hover);
+}
+
+.pm-fold[open] > .pm-fold-summary::before {
+    transform: translateY(-1px) rotate(90deg);
+}
+
+.pm-fold-summary:hover {
+    color: var(--pm-text);
+}
+
+.pm-fold-summary:focus-visible {
+    outline: 2px solid var(--zinc-300);
+    outline-offset: 2px;
+    border-radius: 3px;
+}
+
+.pm-fold > .pm-qr-row {
+    margin-top: 10px;
+}
+
+.pm-qr-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pm-qr {
+    flex: none;
+    width: var(--pm-qr);
+    height: var(--pm-qr);
+    padding: 6px;
+    background: var(--zinc-100);
+    border-radius: 6px;
+}
+
+.pm-qr img,
+.pm-qr svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.pm-hint {
+    margin: 0;
+    color: var(--pm-text);
+}
+
+.pm-url-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.pm-url-label {
+    flex: none;
+    color: var(--pm-text-faint);
+    font-size: 11px;
+}
+
+.pm-url {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: 4px 6px;
+    background: var(--zinc-950);
+    border: 1px solid var(--pm-hairline);
+    border-radius: 4px;
+    color: var(--pm-text-quiet);
+    font: 400 11px/1.4 var(--mono);
+    /* The key is in here. It is selectable on purpose: copy is the affordance,
+       but a person who cannot use it must still be able to select the line. */
+    user-select: all;
+}
+
+.pm-copy {
+    flex: none;
+    height: 24px;
+    padding: 0 9px;
+    background: var(--zinc-800);
+    border: 1px solid var(--pm-border);
+    border-radius: 4px;
+    color: var(--pm-text);
+    font: 500 11px/1 var(--sans);
+    cursor: pointer;
+    transition: background-color var(--motion-hover),
+                border-color var(--motion-hover),
+                color var(--motion-hover);
+}
+
+.pm-copy:hover {
+    background: var(--zinc-750);
+}
+
+.pm-copy:focus-visible {
+    outline: 2px solid var(--zinc-300);
+    outline-offset: 2px;
+}
+
+/* Sync-completion feedback: the write finished, so the glyph is a tick and the
+   wording is past tense (universal-ui-spec-completeness section 4). */
+.pm-copy[data-state="done"] {
+    border-color: var(--green-600);
+    color: var(--pm-good);
+}
+
+.pm-copy[data-state="failed"] {
+    border-color: var(--rose-500);
+    color: var(--rose-300);
+}
+
+.pm-steps {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--pm-text);
+}
+
+.pm-steps li + li {
+    margin-top: 4px;
+}
+
+.pm-link {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 4px 10px;
+    background: var(--zinc-800);
+    border: 1px solid var(--pm-border);
+    border-radius: 4px;
+    color: var(--pm-text);
+    font-size: 11px;
+    text-decoration: none;
+    transition: background-color var(--motion-hover);
+}
+
+.pm-link:hover {
+    background: var(--zinc-750);
+}
+
+.pm-link:focus-visible {
+    outline: 2px solid var(--zinc-300);
+    outline-offset: 2px;
+}
+
+.pm-actions {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--pm-hairline);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#phone-mode-switch-btn {
+    width: 100%;
+    height: 30px;
+    background: var(--zinc-800);
+    border: 1px solid var(--pm-border);
+    border-radius: 5px;
+    color: var(--pm-text);
+    font: 600 12px/1 var(--sans);
+    cursor: pointer;
+    transition: background-color var(--motion-hover), border-color var(--motion-hover);
+}
+
+/* While phone mode is OFF this button is the whole point of the panel: it is
+ * the second of the two presses and the only thing between the warning above
+ * it and the IDE being on the wifi. Bigger than the off-switch on purpose --
+ * unmissable when it is wanted, and a deliberate target rather than something
+ * the cursor passes over. */
+#phone-mode-switch-btn[data-state="off"] {
+    height: 40px;
+    font-size: 13px;
+    background: var(--zinc-750);
+    border-color: var(--zinc-600);
+}
+
+#phone-mode-switch-btn:hover:not(:disabled) {
+    background: var(--zinc-750);
+    border-color: var(--zinc-600);
+}
+
+#phone-mode-switch-btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+#phone-mode-switch-btn:focus-visible {
+    outline: 2px solid var(--zinc-300);
+    outline-offset: 2px;
+}
+
+/* Reset key sits UNDER the switch and is deliberately quieter than it. It is
+ * reached on purpose, by somebody who has decided to change the lock; it must
+ * never be the thing a cursor lands on while going for Off. */
+.pm-reset {
+    width: 100%;
+    height: 26px;
+    background: transparent;
+    border: 1px solid var(--pm-hairline);
+    border-radius: 5px;
+    color: var(--pm-text-quiet);
+    font: 500 11px/1 var(--sans);
+    cursor: pointer;
+    transition: background-color var(--motion-hover), color var(--motion-hover);
+}
+
+.pm-reset:hover:not(:disabled) {
+    background: var(--zinc-800);
+    color: var(--pm-text);
+}
+
+.pm-reset:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.pm-reset:focus-visible {
+    outline: 2px solid var(--zinc-300);
+    outline-offset: 2px;
+}
+
+/* Make a new key asks once (qrstep D4): the question takes the button's
+ * place, and its yes carries the panel's caution colour -- the consequential
+ * choice -- as the Tailscale guide's own yes carries amber. */
+.pm-reset-ask {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.pm-reset-ask-text {
+    margin: 0;
+    color: var(--pm-text);
+    font: 400 12px/1.45 var(--sans);
+}
+
+.pm-reset-ask-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.pm-reset-ask-buttons .pm-reset {
+    flex: 1 1 0;
+    width: auto;
+}
+
+.pm-reset--confirm {
+    border-color: var(--pm-caution-rule);
+    color: var(--pm-caution);
+}
+
+/* The error-state fallback for every write on this panel, in one place. */
+#phone-mode-problem {
+    margin-top: 10px;
+    padding: 7px 9px;
+    background: var(--rose-tint-08);
+    border-left: 2px solid var(--rose-rule);
+    border-radius: 3px;
+    color: var(--rose-300);
+    font-size: 11.5px;
+}
+
+#phone-mode-problem[hidden] {
+    display: none;
+}
+
+.pm-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ------------------------------------- the page the phone gets when it ends */
+
+#phone-mode-off-page {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483000;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: var(--zinc-950);
+    color: var(--pm-text);
+    font: 400 15px/1.55 var(--sans);
+    text-align: center;
+}
+
+.pm-off-inner {
+    max-width: 30rem;
+}
+
+.pm-off-title {
+    margin: 0 0 10px;
+    font: 600 20px/1.3 var(--sans);
+    color: var(--zinc-100);
+}
+
+.pm-off-body {
+    margin: 0;
+    color: var(--pm-text-quiet);
+}
+
+#phone-mode-off-retry {
+    margin-top: 18px;
+    min-height: 44px;   /* a finger, not a mouse: this page is only ever read on a phone */
+    padding: 0 20px;
+    background: var(--zinc-800);
+    border: 1px solid var(--pm-border);
+    border-radius: 6px;
+    color: var(--pm-text);
+    font: 600 14px/1 var(--sans);
+    cursor: pointer;
+}
+
+#phone-mode-off-retry:focus-visible {
+    outline: 2px solid var(--zinc-300);
+    outline-offset: 2px;
+}
+
+/* --------------------------------------------------------- preferences */
+
+/*
+ * Reduced motion REDUCES; it does not blanket-disable (section 5). The panel
+ * and the chip still have to read as "this arrived because you pressed
+ * something", so the opacity fade survives and the geometry drops.
+ */
+@media (prefers-reduced-motion: reduce) {
+    #phone-mode-panel,
+    #phone-mode-chip {
+        animation-duration: 120ms;
+        animation-name: pm-fade-in;
+    }
+    #phone-mode-toggle,
+    #phone-mode-chip-off,
+    .pm-copy,
+    .pm-close,
+    .pm-link,
+    .pm-reset,
+    .pm-fold-summary::before,
+    #phone-mode-switch-btn {
+        transition-duration: 0ms;
+    }
+}
+
+@keyframes pm-fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* The panel and the chip are solid fills already -- no blur to fall back from
+   -- but the shadow is the only depth cue, so it is kept at full strength when
+   transparency is reduced rather than being tinted away. */
+@media (prefers-reduced-transparency: reduce) {
+    #phone-mode-panel,
+    #phone-mode-chip {
+        background: var(--zinc-950);
+    }
+}
+
+@media (prefers-contrast: more) {
+    #phone-mode-chip,
+    #phone-mode-panel {
+        border-color: var(--zinc-300);
+    }
+}

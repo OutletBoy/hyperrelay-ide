@@ -1,0 +1,684 @@
+/*
+ * sf-1c: the model roster -- compact rows, one status chip, an on/off switch,
+ * a "..." menu, the Add model dialog and the edit view.
+ * Loaded after settings.css (index.html); the older .hr-roster-* field and
+ * knob rules there still style the inputs inside the dialogs.
+ */
+
+.hr-roster [hidden],
+.hr-roster-dialog [hidden] {
+    display: none !important;
+}
+
+/* ---- toolbar ---------------------------------------------------------- */
+
+.hr-roster-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.hr-roster-count {
+    margin: 0;
+    font-size: 12px;
+    color: var(--zinc-400);
+}
+
+.hr-roster-btn.hr-roster-add {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: var(--set-ctl-h);
+    padding: 0 14px;
+    border-radius: var(--set-radius-sm);
+    font-weight: 500;
+}
+
+.hr-roster-btn-danger {
+    background: var(--rose-600, #e11d48);
+    border-color: var(--rose-600, #e11d48);
+    color: #fff;
+}
+
+/* ---- the list --------------------------------------------------------- */
+
+.hr-roster-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid var(--zinc-800);
+    border-radius: 10px;
+    background: var(--zinc-900);
+}
+
+.hr-roster-list:empty {
+    display: none;
+}
+
+.hr-roster-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 14px 36px minmax(0, 1fr) auto auto auto;
+    grid-template-areas: "grip mark main chip switch menu";
+    align-items: center;
+    column-gap: 12px;
+    padding: 10px 12px 10px 8px;
+}
+
+.hr-roster-row + .hr-roster-row {
+    border-top: 1px solid var(--zinc-800);
+}
+
+.hr-roster-row:first-child { border-radius: 10px 10px 0 0; }
+.hr-roster-row:last-child { border-radius: 0 0 10px 10px; }
+.hr-roster-row:only-child { border-radius: 10px; }
+
+.hr-roster-row:hover,
+.hr-roster-row:focus-within {
+    background: var(--zinc-850);
+}
+
+.hr-roster-grip {
+    grid-area: grip;
+    width: 14px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    cursor: grab;
+    opacity: 0;
+    /* a finger or pen on the grip moves the card, never scrolls the panel */
+    touch-action: none;
+    background: radial-gradient(circle, var(--zinc-500) 1.2px, transparent 1.6px) 0 0 / 7px 7px;
+    transition: opacity 120ms ease;
+}
+
+.hr-roster-row:hover .hr-roster-grip,
+.hr-roster-grip:focus-visible {
+    opacity: 1;
+}
+
+.hr-roster-mark {
+    grid-area: mark;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--set-radius);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font: 650 13px/1 var(--sans);
+    letter-spacing: 0.02em;
+    /* one neutral tile for every provider (spec C7: no provider colours) */
+    color: var(--zinc-100);
+    background: var(--zinc-800);
+}
+
+.hr-roster-row-main {
+    grid-area: main;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 2px 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+}
+
+.hr-roster-row-name,
+.hr-roster-row-sub {
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.hr-roster-row-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--zinc-100);
+}
+
+.hr-roster-row-sub {
+    font-size: 12px;
+    color: var(--zinc-400);
+}
+
+.hr-roster-row-model {
+    font-family: var(--mono);
+    font-size: 11.5px;
+}
+
+.hr-roster-row-model::before {
+    content: "\00B7";
+    margin: 0 6px;
+    font-family: var(--sans);
+}
+
+.hr-roster-row.is-disabled .hr-roster-row-main,
+.hr-roster-row.is-disabled .hr-roster-mark,
+.hr-roster-row.is-disabled .hr-roster-chip {
+    opacity: 0.5;
+}
+
+/* ---- status: a C5 pill (settings-row.css) inside the chip slot --------- */
+
+.hr-roster-chip {
+    grid-area: chip;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* ---- on/off switch ---------------------------------------------------- */
+
+.hr-roster-switch {
+    grid-area: switch;
+    position: relative;
+    width: 44px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.hr-roster-switch::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 6px;
+    width: 36px;
+    height: 20px;
+    border-radius: 999px;
+    background: var(--zinc-700);
+    transition: background 120ms ease;
+}
+
+.hr-roster-switch-knob {
+    position: absolute;
+    left: 7px;
+    top: 9px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--zinc-300);
+    transition: transform 120ms ease;
+}
+
+.hr-roster-switch[aria-checked="true"]::before {
+    background: var(--set-accent-strong);
+}
+
+.hr-roster-switch[aria-checked="true"] .hr-roster-switch-knob {
+    transform: translateX(16px);
+    background: #fff;
+}
+
+.hr-roster-switch:focus-visible,
+.hr-roster-menu-btn:focus-visible,
+.hr-roster-row-main:focus-visible,
+.hr-roster-grip:focus-visible,
+.hr-roster-showall:focus-visible {
+    outline: 2px solid var(--set-focus-ring);
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+/* "Show all N models" under a long list (mockup-v2). */
+.hr-roster-showall {
+    display: block;
+    width: 100%;
+    min-height: var(--set-tap);
+    margin-top: 4px;
+    border: 0;
+    background: none;
+    color: var(--set-accent-text);
+    font: 500 13.5px var(--sans);
+    cursor: pointer;
+}
+
+/* ---- the "..." menu --------------------------------------------------- */
+
+.hr-roster-menu-wrap {
+    grid-area: menu;
+    position: relative;
+}
+
+.hr-roster-menu-btn {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--zinc-300);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.hr-roster-menu-btn:hover,
+.hr-roster-menu-btn[aria-expanded="true"] {
+    background: var(--zinc-800);
+    color: var(--zinc-100);
+}
+
+.hr-roster-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 4px);
+    z-index: 20;
+    min-width: 184px;
+    padding: 4px;
+    border: 1px solid var(--zinc-700);
+    border-radius: 8px;
+    background: var(--zinc-900);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.hr-roster-menu-item {
+    display: block;
+    width: 100%;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--zinc-200);
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.hr-roster-menu-item:hover,
+.hr-roster-menu-item:focus-visible {
+    background: var(--zinc-800);
+    outline: none;
+}
+
+.hr-roster-menu-item.is-danger {
+    color: var(--rose-400, #fb7185);
+}
+
+.hr-roster-menu-confirm {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px;
+    max-width: 240px;
+}
+
+.hr-roster-menu-confirm-text {
+    margin: 0;
+    width: 100%;
+    font-size: 12px;
+    color: var(--zinc-300);
+}
+
+.hr-roster-menu-confirm .hr-roster-btn {
+    min-height: 32px;
+    flex: 1;
+}
+
+/* ---- dialogs (Add model, edit view) ----------------------------------- */
+
+.hr-roster-dialog {
+    padding: 0;
+    width: min(560px, calc(100vw - 32px));
+    max-height: min(760px, calc(100vh - 48px));
+    max-height: min(760px, calc(100dvh - 48px));   /* the visible screen on a phone */
+    border: 1px solid var(--zinc-700);
+    border-radius: 12px;
+    background: var(--zinc-900);
+    color: var(--zinc-100);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    font-family: var(--sans);
+}
+
+.hr-roster-dialog[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.hr-roster-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.hr-roster-dialog-form {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    gap: 0;
+}
+
+.hr-roster-dialog-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px 14px 20px;
+    border-bottom: 1px solid var(--zinc-800);
+}
+
+.hr-roster-dialog-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--zinc-100);
+}
+
+.hr-roster-dialog-close {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--zinc-400);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.hr-roster-dialog-close:hover {
+    background: var(--zinc-800);
+    color: var(--zinc-100);
+}
+
+.hr-roster-dialog-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.hr-roster-dialog-foot {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 12px 20px;
+    border-top: 1px solid var(--zinc-800);
+}
+
+.hr-roster-dialog-foot .hr-roster-btn {
+    min-height: 36px;
+    padding: 0 16px;
+}
+
+.hr-roster-dialog-foot .hr-roster-btn-primary {
+    font-weight: 600;
+}
+
+.hr-roster-dialog-foot .hr-roster-btn[disabled] {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.hr-roster-dialog .hr-roster-select,
+.hr-roster-dialog .hr-roster-input,
+.hr-roster-dialog .hr-roster-free-text {
+    width: 100%;
+    min-height: 36px;
+    box-sizing: border-box;
+}
+
+.hr-roster-dialog-error {
+    margin: 0;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--rose-300, #fda4af);
+    background: var(--rose-tint-08, rgba(244, 63, 94, 0.08));
+    border: 1px solid var(--rose-rule, rgba(244, 63, 94, 0.35));
+}
+
+/* Steps inside the Add dialog. */
+.hr-roster-step {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.hr-roster-step-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.hr-roster-step-num {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    background: var(--zinc-800);
+    color: var(--zinc-300);
+}
+
+.hr-roster-step-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--zinc-200);
+}
+
+.hr-roster-step-hint {
+    margin: 0;
+    font-size: 12px;
+    color: var(--zinc-500);
+}
+
+.hr-roster-step[data-step-state="waiting"] > :not(.hr-roster-step-head):not([data-step-hint]) {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+.hr-roster-step[data-step-state="ready"] [data-step-hint]:empty {
+    display: none;
+}
+
+.hr-roster-model-host {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.hr-roster-dialog select.hr-roster-model-list {
+    min-height: 168px;
+    padding: 4px;
+}
+
+.hr-roster-model-list option {
+    padding: 6px 8px;
+    border-radius: 4px;
+}
+
+.hr-roster-new-key {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.hr-roster-new-key .hr-roster-btn {
+    align-self: flex-start;
+    min-height: 32px;
+}
+
+.hr-roster-advanced {
+    border-top: 1px solid var(--zinc-800);
+    padding-top: 12px;
+}
+
+.hr-roster-advanced-summary {
+    font-size: 12px;
+    color: var(--zinc-400);
+    cursor: pointer;
+}
+
+.hr-roster-advanced[open] .hr-roster-advanced-summary {
+    margin-bottom: 8px;
+}
+
+/* The edit view. */
+.hr-roster-edit-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.hr-roster-edit-sub {
+    margin: 4px 0 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--zinc-200);
+}
+
+.hr-roster-edit .hr-roster-card-meta {
+    padding: 12px;
+    border-radius: 8px;
+    background: var(--zinc-850);
+}
+
+.hr-roster-edit .hr-roster-card-meta .hr-roster-status-value {
+    overflow-wrap: anywhere;
+}
+
+/* ---- narrow screens and the phone shell ------------------------------ */
+
+/* No hover on a touch screen, so the grip cannot wait to be hovered. */
+@media (hover: none) {
+    .hr-roster-grip {
+        opacity: 1;
+        touch-action: none;
+    }
+}
+
+@media (max-width: 600px) {
+    /* The gaps are tracks, sized one by one: the grip, switch and menu are
+     * 44 px boxes around smaller marks, so their own padding already reads as
+     * space and a uniform gap would take it twice from the model id. */
+    .hr-roster-row {
+        grid-template-columns: 44px 36px 8px minmax(0, 1fr) 4px 44px 44px;
+        grid-template-areas:
+            "grip mark . main . switch menu"
+            "grip mark . chip . switch menu";
+        column-gap: 0;
+        row-gap: 4px;
+        padding: 10px 0;
+    }
+
+    /* A thumb-sized grip, always drawn: a phone has no hover to reveal it.
+     * The dots stay the PC's 14 x 28 in the middle of a 44 px target. */
+    .hr-roster-grip {
+        width: 44px;
+        height: 44px;
+        padding: 8px 15px;
+        opacity: 1;
+        touch-action: none;
+        background-origin: content-box;
+        background-clip: content-box;
+    }
+
+    /* the provider and the model id each get their own line; the id wraps
+     * only when it cannot fit, never clipped (spec C7) */
+    .hr-roster-row-sub {
+        white-space: normal;
+        overflow: visible;
+    }
+
+    .hr-roster-row-provider,
+    .hr-roster-row-model {
+        display: block;
+    }
+
+    .hr-roster-row-provider {
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    .hr-roster-row-model {
+        overflow-wrap: anywhere;
+    }
+
+    .hr-roster-row-model::before {
+        content: none;
+    }
+
+    .hr-roster-chip {
+        justify-self: start;
+    }
+
+    .hr-roster-switch,
+    .hr-roster-menu-btn {
+        width: 44px;
+        height: 44px;
+    }
+
+    .hr-roster-switch::before { top: 12px; }
+    .hr-roster-switch-knob { top: 15px; }
+
+    .hr-roster-dialog {
+        width: 100vw;
+        max-width: 100vw;
+        height: 100dvh;
+        max-height: 100dvh;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+    }
+
+    .hr-roster-dialog .hr-roster-select,
+    .hr-roster-dialog .hr-roster-input,
+    .hr-roster-dialog .hr-roster-free-text {
+        min-height: 44px;
+        font-size: 16px;
+    }
+
+    .hr-roster-dialog-foot {
+        padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .hr-roster-dialog-foot .hr-roster-btn {
+        flex: 1;
+        min-height: 44px;
+    }
+
+    .hr-roster-dialog-close {
+        width: 44px;
+        height: 44px;
+    }
+
+    .hr-roster-menu-item {
+        padding: 12px;
+    }
+}
+
+/* The narrowest phones (320 px and below 360): the provider tile is only
+ * decoration -- the provider's name is on the row's second line -- so its
+ * 44 px go to the model's name and id instead. */
+@media (max-width: 359px) {
+    .hr-roster-row {
+        grid-template-columns: 44px minmax(0, 1fr) 4px 44px 44px;
+        grid-template-areas:
+            "grip main . switch menu"
+            "grip chip . switch menu";
+    }
+
+    .hr-roster-mark {
+        display: none;
+    }
+}

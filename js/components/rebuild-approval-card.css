@@ -1,0 +1,623 @@
+/* rebuild-approval-card.css -- scoped styles for the Rebuild tool-approval card.
+ *
+ * Foundation-then-scoping (universal-frontend-design-master §8): the card CHROME
+ * mirrors the question-card foundation verbatim (zinc neutrals via the shared
+ * --zinc-* tokens, 10px radius, title-bar + payload + actions rhythm) so it reads
+ * as a sibling of the AskUserQuestion card on the same chat surface. The approval
+ * THEME layers on top: an amber shield (caution / human-in-the-loop gate), a green
+ * Yes (proceed), a rose No (the project's one destructive family = deny), and a
+ * neutral Other (steer). The accent hexes match HyperRelay's own legacy approval
+ * card + question-card.css convention (zinc via tokens; accent hexes inline), so
+ * the three cards stay visually consistent.
+ */
+
+.rac-card {
+    margin: 12px 0;
+    border: 1px solid var(--zinc-700);
+    border-radius: 10px;
+    background: var(--zinc-880);
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+}
+
+.rac-card:hover {
+    border-color: var(--zinc-600);
+}
+
+/* Title bar (mirrors qc-title-bar) -- amber shield = approval-gate caution */
+.rac-title-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--zinc-800);
+    background: var(--zinc-850);
+}
+
+.rac-title-icon {
+    color: var(--amber-400);
+    font-size: 14px;
+}
+
+.rac-title-text {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--zinc-300);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.rac-tool-name {
+    margin-left: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    color: var(--zinc-400);
+}
+
+/* Confinement T0 (spec 6.3) -- effects strip: the RESOLVED effect (class /
+   resolved path / never-auto badge / verdict reason), above the payload
+   preview. Extends the existing rac- vocabulary + zinc/rose/amber palette --
+   no new tokens. */
+.rac-effects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin: 10px 16px 0;
+}
+
+/* liveout-a (A5): "The model says: <label>" -- the model's own one-line account of a
+   shell command, secondary to the command shown whole in the payload below it. */
+.rac-model-says {
+    margin: 8px 16px 0;
+    font-size: 12px;
+    font-style: italic;
+    color: var(--zinc-400);
+    overflow-wrap: anywhere;
+}
+
+/* toolsfirst S5 fix-1: a shell call that keeps running after its Yes says so. */
+.rac-bg-note {
+    margin: 6px 16px 0;
+    font-size: 12px;
+    color: var(--amber-300, #fcd34d);
+    overflow-wrap: anywhere;
+}
+
+.rac-effect-class {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--zinc-800);
+    color: var(--zinc-300);
+}
+
+.rac-effect-delete {
+    background: color-mix(in srgb, var(--rose-500) 22%, transparent);
+    color: var(--rose-300);
+}
+
+.rac-effect-execute {
+    background: color-mix(in srgb, var(--amber-400) 22%, transparent);
+    color: var(--amber-400);
+}
+
+.rac-effect-path {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    color: var(--zinc-400);
+    word-break: break-all;
+}
+
+.rac-effect-neverauto {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid color-mix(in srgb, var(--rose-500) 45%, transparent);
+    color: var(--rose-300);
+}
+
+.rac-effect-reason {
+    flex-basis: 100%;
+    font-size: 11px;
+    color: var(--zinc-500);
+}
+
+/* A3-R5 (ADR-063) -- reviewer recommendation strip: the reviewer's PRIVATE advisory on
+   a band card. Foundation-then-scoping (frontend-design-master §8): same zinc surface
+   rhythm as the payload/effects, with a quiet left rail marking it as advisory and the
+   verdict pill carrying the ONE semantic accent (green allow / amber review / rose
+   advise-against). Color is ALWAYS paired with an icon + text label (§7). No new tokens. */
+.rac-recommendation {
+    margin: 0 16px 4px;
+    padding: 8px 10px;
+    border: 1px solid var(--zinc-800);
+    border-left: 2px solid var(--zinc-600);
+    border-radius: 6px;
+    background: var(--zinc-900);
+}
+
+.rac-rec-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.rac-rec-head-icon {
+    color: var(--zinc-400);
+    font-size: 11px;
+}
+
+.rac-rec-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--zinc-300);
+}
+
+/* The private-to-you cue: this recommendation is shown to the operator ONLY and is never
+   injected into the acting model's context (ADR-063 addendum-1 isolation). */
+.rac-rec-private {
+    margin-left: auto;
+    font-size: 10px;
+    font-style: italic;
+    color: var(--zinc-500);
+}
+
+.rac-rec-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.rac-rec-verdict {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.rac-rec-allow {
+    background: color-mix(in srgb, var(--green-400) 16%, transparent);
+    color: var(--green-300);
+}
+
+.rac-rec-card {
+    background: color-mix(in srgb, var(--amber-400) 20%, transparent);
+    color: var(--amber-400);
+}
+
+.rac-rec-refuse {
+    background: color-mix(in srgb, var(--rose-500) 22%, transparent);
+    color: var(--rose-300);
+}
+
+.rac-rec-by {
+    font-size: 11px;
+    color: var(--zinc-500);
+}
+
+.rac-rec-reason {
+    margin-top: 6px;
+    font-size: 11px;
+    line-height: 1.45;
+    color: var(--zinc-400);
+}
+
+/* A3-R6 (ADR-064 dec 4): the subtle "Reviewer unavailable" hint -- renders in place of the
+   recommendation strip when review was expected but the consult failed after failover. Amber
+   (the card's caution accent), icon + text ALWAYS paired (never color alone), non-blocking. A
+   deliberately-OFF reviewer never emits this, so the card stays clean when the user chose no guard. */
+.rac-reviewer-unavailable {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin: 8px 16px 0;
+    padding: 6px 10px;
+    border-left: 2px solid color-mix(in srgb, var(--amber-400) 55%, transparent);
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--amber-400) 8%, transparent);
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.rac-unavail-icon {
+    margin-top: 1px;
+    font-size: 11px;
+    color: var(--amber-400);
+    flex-shrink: 0;
+}
+
+.rac-unavail-text {
+    color: var(--zinc-400);
+}
+
+/* Payload -- the REAL payload-pinned tool input, exactly as it will execute */
+.rac-payload {
+    margin: 12px 16px;
+    padding: 10px 12px;
+    border: 1px solid var(--zinc-800);
+    border-radius: 6px;
+    background: var(--zinc-950);
+    font-size: 12px;
+    color: var(--zinc-300);
+    max-height: 12rem;
+    overflow: auto;
+}
+
+.rac-file-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    color: #60a5fa;
+}
+
+.rac-file-path {
+    font-weight: 700;
+    font-size: 12px;
+    color: var(--zinc-200);
+}
+
+.rac-line-count {
+    color: var(--zinc-500);
+    font-size: 11px;
+}
+
+.rac-diff-del {
+    background: color-mix(in srgb, var(--rose-500) 18%, transparent);
+    color: var(--rose-300);
+    padding: 4px 8px;
+    white-space: pre-wrap;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.rac-diff-add {
+    background: color-mix(in srgb, var(--green-400) 16%, transparent);
+    color: var(--green-300);
+    padding: 4px 8px;
+    white-space: pre-wrap;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.rac-content-preview,
+.rac-json {
+    margin: 0;
+    white-space: pre-wrap;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--zinc-300);
+}
+
+/* aimakeup C3: makeup_write's before/after. The panes carry their own frame and
+   scroll, so the payload box neither clips nor scrolls them. Side by side from
+   720 px up, stacked below (tests/test_makeup_c_card.py reads these rules). */
+.rac-payload.rac-payload-makeup {
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.rac-makeup-lead {
+    margin: 0 0 8px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--zinc-300);
+}
+
+.rac-makeup-panes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.rac-makeup-panes.rac-makeup-single {
+    grid-template-columns: 1fr;
+}
+
+.rac-makeup-pane {
+    min-width: 0;
+    border: 1px solid var(--zinc-800);
+    border-radius: 6px;
+    background: var(--zinc-950);
+}
+
+.rac-makeup-head {
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--zinc-800);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--zinc-400);
+}
+
+.rac-makeup-after .rac-makeup-head {
+    color: var(--amber-400);
+}
+
+.rac-makeup-text {
+    margin: 0;
+    padding: 8px 10px;
+    max-height: 16rem;
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    color: var(--zinc-300);
+}
+
+.rac-makeup-text:focus-visible {
+    outline: 2px solid var(--amber-400);
+    outline-offset: -2px;
+}
+
+.rac-makeup-empty {
+    font-style: italic;
+    color: var(--zinc-500);
+}
+
+@media (max-width: 719.98px) {
+    .rac-makeup-panes {
+        grid-template-columns: 1fr;
+    }
+    .rac-makeup-text {
+        max-height: 12rem;
+    }
+}
+
+/* Steer (Other) free-text input -- mirrors qc-other-input */
+.rac-steer {
+    margin: 0 16px;
+}
+
+.rac-steer-input {
+    width: 100%;
+    padding: 6px 10px;
+    border: 1px solid var(--zinc-700);
+    border-radius: 6px;
+    background: var(--zinc-950);
+    color: var(--zinc-200);
+    font-size: 12px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.15s ease;
+}
+
+.rac-steer-input::placeholder {
+    color: var(--zinc-600);
+}
+
+.rac-steer-input:focus {
+    border-color: #3b82f6;
+}
+
+/* Remember-modifier row (approval-surface T2) -- the OPTIONAL scope a Yes carries on a
+   reach/egress card, sitting between the payload and the decision row. Thin-aesthetic
+   reuse (ADR-004 existing-tokens tier): no new tokens, no new motion family, the same
+   zinc chrome the card already speaks. Deliberately NOT .rac-actions -- the resolution
+   status swap targets the FIRST .rac-actions and the decision row must win that. */
+.rac-modifier {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 16px 0;
+    border-top: 1px solid var(--zinc-800);
+}
+
+/* The modifier and the decision it modifies read as ONE block, so the divider is drawn
+   once -- above the pair, not between them. */
+.rac-modifier + .rac-actions {
+    border-top: none;
+    padding-top: 8px;
+}
+
+.rac-modifier-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--zinc-400);
+}
+
+/* Unselected: the quiet neutral chrome of .rac-btn-other, so the modifier reads as
+   secondary to the Yes/No decision it modifies (it does not reuse the .rac-btn-other
+   CLASS -- that shadowed the real Other button in querySelector order). */
+.rac-btn-modifier {
+    display: inline-flex;
+    align-items: center;
+    background: transparent;
+    border-color: var(--zinc-700);
+    color: var(--zinc-300);
+}
+
+.rac-btn-modifier:hover {
+    background: var(--zinc-800);
+    color: var(--zinc-200);
+}
+
+/* Selected: unambiguous BEFORE the decision is clicked, and never colour alone
+   (frontend-design-master §7) -- the fill lifts, the border brightens, AND a check glyph
+   grows in. Three redundant signals, plus aria-pressed for the non-visual read. */
+.rac-btn-modifier[aria-pressed="true"] {
+    background: color-mix(in srgb, var(--zinc-300) 16%, transparent);
+    border-color: var(--zinc-400);
+    color: var(--zinc-100);
+}
+
+/* The row's persistent consequence line (2026-07-26). Same muted-small idiom the card
+   already uses for secondary explanation -- `.rac-effect-reason` verbatim in every
+   respect that matters (flex-basis:100% to break onto its own line inside the wrapping
+   row, 11px, --zinc-500), with `.rac-rec-reason`'s line-height because this one is a
+   full three sentences rather than a fragment. No new tokens, no new colour, no new
+   motion family: it is explanation, and explanation on this card is quiet.
+
+   IT MUST NEVER TRUNCATE. There is deliberately no `white-space: nowrap`, no
+   `text-overflow`, and no max-height here: the sentences are what the user consents on,
+   and a clipped consent line is worse than a tall card. `flex-basis: 100%` guarantees it
+   wraps as its own block rather than competing with the toggles for width. */
+.rac-modifier-hint {
+    flex-basis: 100%;
+    font-size: 11px;
+    line-height: 1.45;
+    color: var(--zinc-500);
+}
+
+.rac-modifier-check {
+    display: inline-block;
+    width: 0;
+    overflow: hidden;
+    opacity: 0;
+    font-size: 10px;
+    transition: width 0.15s ease, opacity 0.15s ease, margin-right 0.15s ease;
+}
+
+.rac-btn-modifier[aria-pressed="true"] .rac-modifier-check {
+    width: 10px;
+    margin-right: 6px;
+    opacity: 1;
+}
+
+/* Actions row */
+/* D3 consequence, not a layout redesign: the third action's label grew from
+   "Other" to the honest "No — do this instead", so on a narrow chat column the
+   four-button row can exceed the card width. Wrapping is the fallback -- at
+   ordinary widths the row still reads as one line, and a wrapped row is strictly
+   better than a clipped or overflowing one. The row order carries the importance
+   ordering, so a wrap never hides an action behind a scroll. */
+.rac-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    border-top: 1px solid var(--zinc-800);
+}
+
+.rac-btn {
+    padding: 6px 16px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+/* Yes = accept (proceed). Fill is green-700 (NOT the lighter green-600): white
+   text on green-600 (#16a34a) is ~3.3:1 and fails WCAG AA (4.5:1) at 12px/600;
+   green-700 (#15803d) clears AA at ~5.0:1 (N3). Hover darkens further via
+   color-mix so the hover state stays >= AA too. */
+.rac-btn-yes {
+    background: var(--green-700);
+    border-color: var(--green-700);
+    color: #fff;
+}
+
+.rac-btn-yes:hover {
+    background: color-mix(in srgb, var(--green-700) 85%, #000);
+    border-color: color-mix(in srgb, var(--green-700) 85%, #000);
+}
+
+/* No = deny (the project's one destructive family: rose) */
+.rac-btn-no {
+    background: color-mix(in srgb, var(--rose-500) 22%, transparent);
+    border-color: color-mix(in srgb, var(--rose-500) 45%, transparent);
+    color: var(--rose-300);
+}
+
+.rac-btn-no:hover {
+    background: color-mix(in srgb, var(--rose-500) 32%, transparent);
+}
+
+/* Other = steer (neutral) */
+.rac-btn-other {
+    background: transparent;
+    border-color: var(--zinc-700);
+    color: var(--zinc-300);
+}
+
+.rac-btn-other:hover {
+    background: var(--zinc-800);
+    color: var(--zinc-200);
+}
+
+/* Reviewer's Choice = the A3-R5 shortcut that applies the reviewer's private lean
+   (allow -> accept, card/refuse -> deny). A considered, emphasized-neutral option --
+   distinct from the plain Yes/No/Other so it reads as "the reviewer's pick", not a
+   default. Inherits .rac-btn chrome + the shared focus-visible ring (keyboard-reachable). */
+.rac-btn-rec {
+    background: color-mix(in srgb, var(--zinc-300) 12%, transparent);
+    border-color: var(--zinc-600);
+    color: var(--zinc-200);
+}
+
+.rac-btn-rec:hover {
+    background: color-mix(in srgb, var(--zinc-300) 20%, transparent);
+    border-color: var(--zinc-500);
+}
+
+/* Visible, distinguishable focus ring on every interactive element
+   (universal-frontend-design-master §7: focus rings shape the design). */
+.rac-btn:focus-visible,
+.rac-steer-input:focus-visible {
+    outline: 2px solid var(--zinc-300);
+    outline-offset: 2px;
+}
+
+/* Resolution status states -- color is paired with icon + text, never alone */
+.rac-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--zinc-400);
+}
+
+.rac-status-error {
+    color: var(--rose-300);
+}
+
+/* Where a remembered choice can be edited after the fact. Recessed against the
+   confirmation it trails -- it is wayfinding, not a second claim about what happened. */
+.rac-manage-hint {
+    font-weight: 400;
+    color: var(--zinc-500);
+}
+
+/* Empty-steer hint (mirrors qc-hint) -- flashed when "Send" is clicked with an
+   empty steer input; margin-right:auto keeps the action buttons right-aligned. */
+.rac-hint {
+    font-size: 11px;
+    color: var(--amber-400);
+    margin-right: auto;
+    animation: rac-hint-fade 0.3s ease;
+}
+
+@keyframes rac-hint-fade {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Reduced-motion: drop the transition polish; nothing here carries causation
+   the user must perceive (state swaps are instant innerHTML replacements). */
+@media (prefers-reduced-motion: reduce) {
+    .rac-card,
+    .rac-btn,
+    .rac-modifier-check,
+    .rac-steer-input {
+        transition-duration: 0ms;
+    }
+    .rac-hint {
+        animation: none;
+    }
+}

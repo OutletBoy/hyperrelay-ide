@@ -1,0 +1,215 @@
+/* js/components/file-list.css
+ *
+ * Co-located styles for the file-list component (Sprint 12.6 Slice 6).
+ * Palette tokens are hoisted to CSS custom properties for legibility,
+ * but every VALUE matches an existing token in the surrounding modal
+ * stylesheets (revert-preview-modal.css + file-diff-card.css). The
+ * mandate from ADR-004 is palette consistency, not invention.
+ *
+ * Token provenance (for the maintainer who follows):
+ *   --file-list-row-bg            <- revert-preview-modal.css line ~36 (#0d0d0f)
+ *   --file-list-row-border        <- revert-preview-modal.css line ~37 (#27272a)
+ *   --file-list-row-border-hover  <- revert-preview-modal.css line ~90 (#4f4f57)
+ *   --file-list-row-bg-hover      <- revert-preview-modal.css line ~91 (#111114)
+ *   --file-list-text-primary      <- Tailwind text-gray-200 (#e5e7eb)
+ *   --file-list-text-muted        <- Tailwind text-gray-400 (#9ca3af)
+ *   --file-list-text-destructive  <- Tailwind text-red-400  (#f87171)
+ *   --file-list-text-binary       <- Tailwind text-amber-300 (#fcd34d)
+ *   --file-list-text-keep         <- Tailwind text-indigo-300 (#a5b4fc)
+ *                                    (S6c protected/kept state -- a calm
+ *                                    non-destructive tone, distinct from the
+ *                                    five existing diff/failure tones)
+ *   --file-list-scrollbar-thumb   <- revert-preview-modal.css line ~124 (#3f3f46)
+ *   --file-list-scrollbar-track   <- revert-preview-modal.css line ~121 (#161618)
+ *
+ * ASCII purity: no emoji, no smart quotes.
+ */
+
+.file-list-root {
+    --file-list-row-bg: #0d0d0f;
+    --file-list-row-border: #27272a;
+    --file-list-row-border-hover: #4f4f57;
+    --file-list-row-bg-hover: #111114;
+    --file-list-text-primary: #e5e7eb;
+    --file-list-text-muted: #9ca3af;
+    --file-list-text-destructive: #f87171;
+    --file-list-text-binary: #fcd34d;
+    --file-list-text-keep: #a5b4fc;
+    --file-list-text-recreate: #22d3ee;
+    --file-list-text-diff: #d1d5db;
+    --file-list-text-created: #34d399;
+    --file-list-scrollbar-thumb: #3f3f46;
+    --file-list-scrollbar-thumb-hover: #52525b;
+    --file-list-scrollbar-track: #161618;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 12px;
+}
+
+/* ----------------------------------------------------------------------
+ * Container -- scrollable in the default state, freed when expanded.
+ *
+ * The default max-height ceiling caps the visible row count at the
+ * spec Section 9.1 target of approximately ten rows. The CSS-side
+ * value uses rem so the visible budget scales with user font-size
+ * preferences; an inline-style override from the JS side replaces
+ * this value when options.maxRows is supplied.
+ *
+ * Expanded pose removes the cap and lets the modal grow vertically.
+ * The transition gives the user a calm reveal rather than a snap.
+ * -------------------------------------------------------------------- */
+
+.file-list-container {
+    max-height: 16rem;
+    overflow-y: auto;
+    display: grid;
+    gap: 1px;
+    background: var(--zinc-800);
+    border: 1px solid var(--zinc-800);
+    border-radius: 6px;
+    padding: 0;
+    transition: max-height 200ms cubic-bezier(0.2, 0.7, 0.2, 1.0);
+    will-change: max-height;
+}
+
+.file-list-root[data-expanded="true"] .file-list-container {
+    max-height: none;
+    overflow-y: visible;
+}
+
+.file-list-container:focus {
+    outline: 2px solid var(--file-list-text-recreate);
+    outline-offset: 2px;
+}
+
+/* Scrollbar polish -- mirrors .rpm-body so the two scrolling surfaces
+ * share a single visual identity inside the modal. */
+
+.file-list-container {
+    scrollbar-width: thin;
+    scrollbar-color: var(--file-list-scrollbar-thumb) var(--file-list-scrollbar-track);
+}
+
+.file-list-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.file-list-container::-webkit-scrollbar-track {
+    background: var(--file-list-scrollbar-track);
+}
+
+.file-list-container::-webkit-scrollbar-thumb {
+    background: var(--file-list-scrollbar-thumb);
+    border-radius: 4px;
+}
+
+.file-list-container::-webkit-scrollbar-thumb:hover {
+    background: var(--file-list-scrollbar-thumb-hover);
+}
+
+/* Row -- DESIGN-SPEC Section 13 grid: filename left, colored stats right */
+.file-list-row {
+    background: var(--zinc-900);
+    padding: 11px 14px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: 13px;
+}
+
+/* Failure-status labels keep destructive tone */
+.file-list-stat-failure {
+    color: var(--file-list-text-destructive);
+    font-style: italic;
+}
+
+/* ----------------------------------------------------------------------
+ * Protected "Keep" rows (Track-3 S6c). A drift-protected (user-edited-
+ * since) or binary file is deliberately KEPT by the revert, not failed.
+ * The treatment is NON-destructive by design (ADR-004 / AC5): a calm
+ * indigo chip -- upright (not italic, unlike the failure label) and
+ * medium-weight so it reads as a stable, intentional state rather than an
+ * error. The word "Keep" is the redundant non-color signal (the chip does
+ * not rely on color alone). A quiet inset left rail marks the whole row as
+ * safeguarded at a glance without shouting -- distinct from a normal revert
+ * row (no rail) and a failure row (destructive red text, no rail).
+ * -------------------------------------------------------------------- */
+.file-list-stat-keep {
+    color: var(--file-list-text-keep);
+    font-weight: 600;
+    font-style: normal;
+}
+
+.file-list-row[data-will-skip="true"] {
+    box-shadow: inset 2px 0 0 0 var(--file-list-text-keep);
+}
+
+/* ----------------------------------------------------------------------
+ * Expand toggle -- a calm text button below the container. The hover
+ * lift mirrors the modal's primary action treatment so the affordance
+ * reads as part of the same family.
+ * -------------------------------------------------------------------- */
+
+.file-list-expand-toggle {
+    align-self: flex-start;
+    background: transparent;
+    border: 1px solid var(--file-list-row-border);
+    border-radius: 0.25rem;
+    color: var(--file-list-text-recreate);
+    cursor: pointer;
+    font-size: 11px;
+    padding: 0.25rem 0.625rem;
+    transition: background-color 140ms ease-out, border-color 140ms ease-out;
+}
+
+.file-list-expand-toggle:hover {
+    background-color: var(--file-list-row-bg-hover);
+    border-color: var(--file-list-row-border-hover);
+}
+
+.file-list-expand-toggle:focus-visible {
+    outline: 2px solid var(--file-list-text-recreate);
+    outline-offset: 2px;
+}
+
+/* ----------------------------------------------------------------------
+ * Aggregate footer -- the "Will revert N of M files." sentence below
+ * the toggle. Muted text-color signals informational, not actionable.
+ * -------------------------------------------------------------------- */
+
+.file-list-footer {
+    color: var(--file-list-text-muted);
+    font-size: 11px;
+    font-style: italic;
+}
+
+/* ----------------------------------------------------------------------
+ * Empty state -- single muted row when records.length is zero.
+ * -------------------------------------------------------------------- */
+
+.file-list-empty {
+    color: var(--file-list-text-muted);
+    font-size: 11px;
+    font-style: italic;
+    padding: 0.5rem 0.625rem;
+    background-color: var(--file-list-row-bg);
+    border: 1px dashed var(--file-list-row-border);
+    border-radius: 0.25rem;
+}
+
+/* ----------------------------------------------------------------------
+ * Reduced-motion fallback -- users who request reduced motion get
+ * instant state transitions instead of the 200ms reveal.
+ * -------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .file-list-container,
+    .file-list-row,
+    .file-list-expand-toggle {
+        transition-duration: 0ms;
+    }
+}

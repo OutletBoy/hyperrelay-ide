@@ -1,0 +1,99 @@
+/*
+ * Sprint 12.7 Phase 1 -- S8 Panel Splitters
+ * DESIGN-SPEC.md Section 18
+ *
+ * Two drag splitters share identical treatment. They occupy the two 1px slots
+ * already declared in the .ide grid template (col 3 between explorer/editor;
+ * col 5 between editor/cascade). The ::before pseudo extends a 9px effective
+ * hit-target (1px visible + 4px on each side) so users can grab the handle
+ * without pixel-perfect aim. Focus ring uses var(--zinc-400); hover uplift
+ * uses --motion-hover. During active drag, transition is removed so the
+ * background tracks the cursor instantly (a delayed color shift would read
+ * as lag).
+ *
+ * The global .ide.dragging cursor lock (styles/main.css:195) is leveraged
+ * via JS classList during drag so the col-resize cursor persists across the
+ * entire IDE even when the pointer wanders off the 9px halo.
+ */
+#splitter-explorer,
+#splitter-cascade {
+    grid-row: 1;
+    background: var(--zinc-800);
+    cursor: col-resize;
+    position: relative;
+    transition: background-color var(--motion-hover);
+}
+
+#splitter-explorer {
+    grid-column: 3;
+}
+
+#splitter-cascade {
+    grid-column: 5;
+}
+
+#splitter-explorer::before,
+#splitter-cascade::before {
+    content: "";
+    position: absolute;
+    inset: 0 -4px;
+    cursor: col-resize;
+}
+
+#splitter-explorer:hover,
+#splitter-cascade:hover {
+    background: var(--zinc-600);
+}
+
+#splitter-explorer.dragging,
+#splitter-cascade.dragging {
+    background: var(--zinc-500);
+    transition: none;
+}
+
+#splitter-explorer:focus-visible,
+#splitter-cascade:focus-visible {
+    outline: 2px solid var(--zinc-400);
+    outline-offset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #splitter-explorer,
+    #splitter-cascade {
+        transition: none;
+    }
+}
+
+/*
+ * Sprint 12.7 S8 polish-fix (LA-reported 2026-05-19): mirror the 9798182
+ * state-class layout remap pattern for the SPLITTERS. The default-state
+ * grid-column declarations above (#splitter-explorer:3 + #splitter-cascade:5)
+ * target column INDICES in the 6-col default template. Under the reshaped
+ * 4-col / 2-col templates from S1's state-class rules, those indices either
+ * collide with the wrong slot or fall into implicit columns. Without per-
+ * state remaps the cascade splitter is invisible / unreachable when the
+ * explorer is hidden, and the explorer splitter ends up at the cascade-
+ * splitter's visible position while its drag handler still mutates
+ * --explorer-w (a no-op since explorer is display:none).
+ *
+ * Behavior post-fix, per state:
+ *   .no-explorer (rail|1fr|1px|cascade-w, 4 cols)
+ *     -> #splitter-explorer hidden (its panel is hidden; no purpose)
+ *     -> #splitter-cascade at col 3 (the only 1px slot in this template,
+ *        sitting between editor's 1fr and cascade)
+ *   .no-chat (rail|explorer|1px|1fr, 4 cols)
+ *     -> #splitter-explorer stays at col 3 (the 1px slot in this template)
+ *     -> #splitter-cascade hidden (its panel is hidden; no purpose)
+ *   .no-explorer.no-chat (rail|1fr, 2 cols)
+ *     -> both splitters hidden (no panel slots to resize)
+ *
+ * Same pattern as 9798182 panel remaps; complete the migration so the
+ * splitter affordance Just Works under every state-class combination.
+ */
+.ide.no-explorer #splitter-explorer { display: none; }
+.ide.no-explorer #splitter-cascade { grid-column: 3; }
+
+.ide.no-chat #splitter-cascade { display: none; }
+
+.ide.no-explorer.no-chat #splitter-explorer { display: none; }
+.ide.no-explorer.no-chat #splitter-cascade { display: none; }

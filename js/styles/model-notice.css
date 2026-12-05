@@ -1,0 +1,72 @@
+/* model-notice.css -- modelsense-floor attempt 4 (addendum 3, fix 4).
+ * The readable notices of js/utils/ui-utilities.js showNotice: a plain
+ * sentence about what HyperRelay sent (a reasoning level not taken, a setting
+ * left out, a reply limit lowered).
+ *
+ * Two notices never cover each other: they live in one lane
+ * (#hr-notice-stack) and stack, the newest below the last. The lane takes no
+ * taps (pointer-events: none); only a notice's own box does, so a tap beside
+ * or between notices reaches what is beneath -- on the phone too.
+ * Desktop: bottom right. Phone: the top, clear of the bottom bar (z-index 65)
+ * and of the chat box the person is typing in.
+ * Every colour and timing is a var() from styles/main.css :root.
+ */
+
+#hr-notice-stack {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    max-width: min(28rem, calc(100vw - 48px));
+    pointer-events: none;   /* the lane is not a target; only the notices are */
+}
+
+#hr-notice-stack .hr-notice {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: var(--zinc-800);
+    color: var(--zinc-100);
+    font: 400 14px/1.4 var(--sans);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    overflow-wrap: anywhere;
+    opacity: 0;
+    transition: opacity var(--motion-pill);
+}
+
+#hr-notice-stack .hr-notice.hr-notice-in {
+    opacity: 1;
+}
+
+#hr-notice-stack .hr-notice-text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+#hr-notice-stack .hr-notice-close {
+    flex: 0 0 auto;
+    min-width: 44px;
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+    color: var(--zinc-100);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+body.ide[data-shell="phone"] #hr-notice-stack {
+    top: calc(env(safe-area-inset-top, 0px) + 12px);
+    bottom: auto;
+    left: 12px;
+    right: 12px;
+    z-index: 70;
+    max-width: none;
+    align-items: stretch;
+}

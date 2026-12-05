@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- Viewport policy is shared with tools/cc-relay/lib/dashboard_render.py; tests/test_phone_shell.py pins both. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5, user-scalable=yes">
+    <title>Pin-Pals — HyperRelay IDE</title>
+    <script id="hr-script-load-guard">
+    (function (root) {
+        function failedSrc(event) {
+            var target = event && event.target;
+            if (!target || String(target.tagName || '').toUpperCase() !== 'SCRIPT') {
+                return '';
+            }
+            return String(target.src || (target.getAttribute && target.getAttribute('src')) || '');
+        }
+        function showBanner(doc, src) {
+            if (!doc || !src) return null;
+            var banner = doc.getElementById('hr-script-load-banner');
+            if (!banner) {
+                banner = doc.createElement('div');
+                banner.id = 'hr-script-load-banner';
+                banner.setAttribute('id', 'hr-script-load-banner');
+                banner.setAttribute('role', 'alert');
+                banner.setAttribute('data-testid', 'script-load-banner');
+                banner.setAttribute('aria-live', 'assertive');
+                banner.style.cssText = 'position:sticky;top:0;z-index:2147483647;background:#7f1d1d;color:#fff;padding:12px 16px;font:16px/1.4 system-ui,sans-serif;';
+                var host = doc.body || doc.documentElement;
+                if (host.insertBefore) {
+                    host.insertBefore(banner, host.firstChild || null);
+                } else {
+                    host.appendChild(banner);
+                }
+            }
+            var item = doc.createElement('div');
+            item.textContent = 'A script failed to load: ' + src;
+            banner.appendChild(item);
+            return banner;
+        }
+        function onError(event) {
+            var src = failedSrc(event);
+            if (!src) return;
+            showBanner(root.document, src);
+        }
+        root.HRScriptLoadGuard = {
+            failedSrc: failedSrc,
+            showBanner: showBanner,
+            onError: onError
+        };
+        if (root.addEventListener) {
+            root.addEventListener('error', onError, true);
+        }
+    })(typeof window !== 'undefined' ? window : this);
+    </script>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Phase 10: Marked.js for Markdown Rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked@18.1.3/lib/marked.umd.js"></script>
+    <!-- Highlight.js for Code Syntax Highlighting (GitHub Dark theme) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <!-- Prism.js for Syntax Highlighting (backup/diff view) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+    <!-- Diff library for file comparison (jsdiff) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jsdiff/8.0.2/diff.min.js"></script>
+    <!-- Phase 38: WaveSurfer.js for music visualization -->
+    <script src="https://unpkg.com/wavesurfer.js@7.12.10/dist/wavesurfer.min.js"></script>
+    <!-- RemixIcon for VS Code-style icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <!-- Monaco Editor -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.36.1/min/vs/loader.min.js"></script>
+    <script type="module" src="js/renderer.js"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="js/components/settings/settings-tokens.css">
+    <link rel="stylesheet" href="js/components/settings/settings.css">
+    <link rel="stylesheet" href="js/components/settings/settings-frame.css">
+    <link rel="stylesheet" href="js/components/settings/settings-outcome.css">
+    <link rel="stylesheet" href="js/components/settings/settings-row.css">
+    <link rel="stylesheet" href="js/components/settings/settings-panels.css">
+    <link rel="stylesheet" href="js/components/settings/settings-dialog.css">
+    <link rel="stylesheet" href="js/components/settings/settings-groups.css">
+    <link rel="stylesheet" href="js/components/settings/settings-tailscale.css">
+    <link rel="stylesheet" href="js/components/settings/settings-pcvoice.css">
+    <link rel="stylesheet" href="js/components/settings/roster.css">
+    <link rel="stylesheet" href="js/components/settings/roster-order.css">
+    <link rel="stylesheet" href="js/components/settings/roster-defaults.css">
+    <link rel="stylesheet" href="js/components/settings/roster-vertex-project.css">
+    <link rel="stylesheet" href="js/components/settings/api-keys.css">
+    <link rel="stylesheet" href="js/components/settings/provider-guide.css">
+    <link rel="stylesheet" href="js/components/tool-result-card.css">
+    <link rel="stylesheet" href="js/components/tool-live-output.css">
+    <link rel="stylesheet" href="js/components/open-file-at.css">
+    <link rel="stylesheet" href="js/components/web-search-result-card.css">
+    <script type="module" src="js/components/web-search-result-card.js"></script>
+    <link rel="stylesheet" href="js/components/file-diff-card.css">
+    <script type="module" src="js/components/file-diff-card.js"></script>
+    <link rel="stylesheet" href="js/components/revert-preview-modal.css">
+    <link rel="stylesheet" href="js/components/file-list.css">
+    <link rel="stylesheet" href="js/components/file-explorer.css">
+    <link rel="stylesheet" href="js/components/editor-tabbar.css">
+    <link rel="stylesheet" href="js/components/cascade-panel.css">
+    <link rel="stylesheet" href="js/components/status-bar.css">
+    <link rel="stylesheet" href="js/components/ide-toolbar.css">
+    <link rel="stylesheet" href="js/components/slide-out-panels.css">
+    <link rel="stylesheet" href="js/components/phone-mode.css">
+    <link rel="stylesheet" href="js/components/phone-shell.css">
+    <link rel="stylesheet" href="js/components/phone-editor.css">
+    <link rel="stylesheet" href="js/components/phone-tools.css">
+    <link rel="stylesheet" href="js/components/phone-sheet-controls.css">
+    <link rel="stylesheet" href="js/components/phone-model-sheet.css">
+    <link rel="stylesheet" href="js/components/folder-sheet.css">
+    <link rel="stylesheet" href="js/components/makeup-panel/makeup-panel.css">
+    <link rel="stylesheet" href="js/components/persona.css">
+    <link rel="stylesheet" href="js/components/work-panel/work-panel.css">
+    <link rel="stylesheet" href="js/components/panel-splitters.css">
+    <link rel="stylesheet" href="js/components/settings-tabs/agent-add-flow.css">
+    <link rel="stylesheet" href="styles/token-budget.css">
+    <link rel="stylesheet" href="styles/welcome.css">
+    <link rel="stylesheet" href="js/components/og-revert-pill.css">
+    <link rel="stylesheet" href="js/components/provenance-pill.css">
+    <link rel="stylesheet" href="js/components/artifacts-sidebar.css">
+    <link rel="stylesheet" href="js/components/fork-rewind-warning-pill.css">
+    <link rel="stylesheet" href="js/components/chat-turn.css">
+    <link rel="stylesheet" href="js/components/user-bubble.css">
+    <!-- Script order is pinned by tests/test_index_html_load_order.py; why: docs/Master-Project-Guide/rebuild/frontend/index-html.md -->
+    <script src="js/components/turn-revert-scope.js"></script>
+    <script src="js/components/message-actions-registry.js"></script>
+    <link rel="stylesheet" href="js/components/hover-tray.css">
+    <script src="js/components/hover-tray.js"></script>
+    <link rel="stylesheet" href="js/components/kebab-menu.css">
+    <script src="js/components/kebab-menu.js"></script>
+    <link rel="stylesheet" href="js/components/message-actions.css">
+    <script src="js/components/message-actions.js"></script>
+    <link rel="stylesheet" href="js/components/read-aloud.css">
+    <script src="js/components/read-aloud-split.js"></script>
+    <script src="js/components/read-aloud-settings-core.js"></script>
+    <script src="js/components/read-aloud-settings-voices.js"></script>
+    <script src="js/components/read-aloud-settings-voice-wait.js"></script>
+    <script src="js/components/read-aloud-settings-picker.js"></script>
+    <script src="js/components/read-aloud-settings-diagnostics.js"></script>
+    <script src="js/components/read-aloud-settings.js"></script>
+    <script src="js/components/read-aloud-pc-voice.js"></script>
+    <script src="js/components/read-aloud-engine.js"></script>
+    <script src="js/components/read-aloud-controls.js"></script>
+    <script src="js/components/read-aloud-log.js"></script>
+    <script src="js/components/read-aloud-queue.js"></script>
+    <script src="js/components/read-aloud.js"></script>
+    <script type="module" src="js/components/turn-revert-modal.js"></script>
+    <link rel="stylesheet" href="js/components/streaming-wave.css">
+    <script src="js/components/streaming-wave.js"></script>
+    <link rel="stylesheet" href="js/components/chip.css">
+    <link rel="stylesheet" href="js/components/composer.css">
+    <link rel="stylesheet" href="styles/mode-control-hub.css">
+    <link rel="stylesheet" href="js/components/question-card.css">
+    <link rel="stylesheet" href="js/components/rebuild-approval-card.css">
+    <link rel="stylesheet" href="js/styles/active-grants-indicator.css">
+    <link rel="stylesheet" href="js/styles/auto-blocked-indicator.css">
+    <link rel="stylesheet" href="js/styles/auto-mode-dialog.css">
+    <link rel="stylesheet" href="js/styles/audit-history-panel.css">
+    <link rel="stylesheet" href="js/styles/safety-notice.css">
+    <link rel="stylesheet" href="js/styles/model-notice.css">
+    <link rel="stylesheet" href="js/styles/refusal-card.css">
+    <link rel="stylesheet" href="js/styles/key-pool-card.css">
+    <link rel="stylesheet" href="js/styles/mode-exit-digest.css">
+    <link rel="stylesheet" href="styles/bypass-consent-modal.css">
+    <script type="module" src="js/components/bypass-consent-modal.js"></script>
+    <link rel="stylesheet" href="styles/a3-disable-modal.css">
+    <script type="module" src="js/components/a3-disable-modal.js"></script>
+    <link rel="stylesheet" href="styles/bypass-danger-badge.css">
+    <script type="module" src="js/components/bypass-danger-badge.js"></script>
+    <script type="module" src="js/components/role-card-enhancer.js"></script>
+    <script type="module" src="js/components/provenance-pill.js"></script>
+</head>
+
+<body class="ide bg-[#18181b] text-gray-300 font-sans">
+
+    <!-- 1. ACTIVITY RAIL (DESIGN-SPEC.md §3) -->
+    <div class="activity-rail" role="toolbar" aria-orientation="vertical" aria-label="Activity rail">
+        <div class="rail-group rail-group-top">
+            <button class="rail-btn active" title="Hide file explorer" aria-label="Explorer" aria-pressed="false"
+                    onclick="if(window.IDEToolbar){window.IDEToolbar.toggleExplorer()}">
+                <i class="ri-file-copy-line"></i>
+            </button>
+            <button class="rail-btn" title="Search" aria-label="Search" aria-pressed="false">
+                <i class="ri-search-line"></i>
+            </button>
+            <button class="rail-btn" title="Source Control" aria-label="Source Control" aria-pressed="false">
+                <i class="ri-git-branch-line"></i>
+            </button>
+        </div>
+        <div class="rail-spacer"></div>
+        <div class="rail-group rail-group-bottom">
+            <button class="rail-btn" title="Account" aria-label="Account" aria-pressed="false">
+                <i class="ri-user-3-line"></i>
+            </button>
+            <button class="rail-btn" title="Settings" aria-label="Settings" aria-pressed="false" onclick="openSettings()">
+                <i class="ri-settings-3-line"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Floating IDE Toolbar (DESIGN-SPEC.md §17) -->
+    <div id="ide-toolbar" role="toolbar" aria-label="IDE panel toggles"></div>
+
+    <!-- 2. FILE EXPLORER (DESIGN-SPEC.md §4) -->
+    <div class="file-explorer">
+        <div class="exp-head">
+            <span class="exp-title">EXPLORER</span>
+            <div class="exp-actions" role="toolbar" aria-orientation="horizontal" aria-label="Explorer actions">
+                <button class="icon-btn" onclick="createNewFile(selectedExplorerPath)"
+                        title="New File (in selected folder)" aria-label="New file">
+                    <i class="ri-file-add-line"></i>
+                </button>
+                <button class="icon-btn" onclick="createNewFolder(selectedExplorerPath)"
+                        title="New Folder (in selected folder)" aria-label="New folder">
+                    <i class="ri-folder-add-line"></i>
+                </button>
+                <button class="icon-btn" onclick="loadFileTree()" title="Refresh" aria-label="Refresh file tree">
+                    <i class="ri-refresh-line"></i>
+                </button>
+            </div>
+        </div>
+        <div class="exp-group-head" id="exp-root-group">
+            <i class="ri-arrow-down-s-line"></i>
+            <span>HYPERRELAY</span>
+        </div>
+        <div id="file-tree" class="exp-body">
+            <div class="exp-loading">Loading files...</div>
+        </div>
+        <img id="explorer-corner-logo" src="assets/logo.png"
+             class="explorer-logo"
+             alt="Pin-Pals Logo">
+        <script src="js/components/explorer-logo-fade.js"></script>
+    </div>
+
+    <!-- Splitter: explorer | editor (DESIGN-SPEC.md §18) -->
+    <div id="splitter-explorer"
+         role="separator"
+         aria-orientation="vertical"
+         aria-label="Resize file explorer"
+         tabindex="0"></div>
+
+    <!-- 3. EDITOR PANE (DESIGN-SPEC.md §5) -->
+    <div class="editor-pane">
+        <div class="editor-tabbar">
+            <div class="editor-tab active">
+                <i class="ri-file-code-line tab-icon"></i>
+                <span id="active-tab-name" data-full-path="">Welcome</span>
+                <i class="ri-close-line tab-close"></i>
+            </div>
+            <div class="editor-tab-actions" role="toolbar" aria-orientation="horizontal" aria-label="Editor tab actions">
+                <button id="save-file-btn" class="btn-save" onclick="saveCurrentFile()" title="Save File (Ctrl+S)">
+                    <i class="ri-save-line"></i>
+                    <span>Save</span>
+                </button>
+                <span id="file-modified" class="editor-modified-badge" style="display: none;">● Modified</span>
+                <span id="diff-view-badge" class="editor-diff-badge" style="display: none;" onclick="exitDiffView()"
+                      title="Viewing staged changes — click to exit diff view">
+                    <i class="fa-solid fa-code-compare"></i>
+                    <span>Diff View</span>
+                    <i class="fa-solid fa-xmark" style="opacity: 0.6;"></i>
+                </span>
+            </div>
+        </div>
+        <div class="editor-breadcrumbs">
+            <i class="ri-folder-line"></i>
+            <span id="breadcrumb-path">The user has not selected a file.</span>
+        </div>
+        <div class="editor-body">
+            <div id="monaco-container" style="position: absolute; inset: 0;"></div>
+            <div id="monaco-diff-container" class="hidden" style="position: absolute; inset: 0;"></div>
+            <div id="image-viewer" class="hidden" style="position: absolute; inset: 0;">
+                <img id="active-img" style="max-width: 100%; max-height: 100%; padding: 16px; object-fit: contain;" alt="Image preview" />
+            </div>
+            <div id="binary-viewer" class="hidden" style="position: absolute; inset: 0;">
+                <i class="fa-solid fa-file-zipper" style="font-size: 48px; margin-bottom: 16px; color: var(--zinc-600);"></i>
+                <p style="font-size: 18px; font-weight: 600;">Binary File</p>
+                <p style="font-size: 13px;">Cannot display or edit binary content</p>
+            </div>
+            <div id="task-viewer" class="hidden" style="position: absolute; inset: 0; overflow-y: auto; background: var(--zinc-900); padding: 16px;">
+                <div id="task-content" style="max-width: 720px; margin: 0 auto;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Splitter: editor | cascade (DESIGN-SPEC.md §18) -->
+    <div id="splitter-cascade"
+         role="separator"
+         aria-orientation="vertical"
+         aria-label="Resize chat panel"
+         tabindex="0"></div>
+
+    <!-- 4. CASCADE PANEL (DESIGN-SPEC.md §6) -->
+    <div id="chat-pane" class="cascade-panel">
+    <div class="chat-and-artifact-wrapper no-artifacts" id="chat-and-artifact-wrapper">
+    <div class="chat-content" id="chat-content">
+        <div class="chat-head">
+            <div class="chat-head-left">
+                <span class="chat-label">Chat</span>
+                <span class="chat-sep">·</span>
+                <div id="chat-switcher-host" class="chat-switcher-host"></div>
+                <select id="chat-selector" class="chat-selector-legacy" aria-hidden="true" tabindex="-1"
+                        onchange="switchChat(this.value)" style="display: none;"></select>
+            </div>
+            <div class="chat-head-right" role="toolbar" aria-orientation="horizontal" aria-label="Cascade actions">
+                <!-- Phone only (sf-2): hidden by markup, so the desktop never depends on the phone stylesheet. -->
+                <div id="chat-head-context-meter" hidden>
+                    <div class="token-budget" aria-label="Token budget: 0 of -- used" data-state="normal">
+                        <span class="tb-label">tokens</span>
+                        <div class="tb-track" aria-hidden="true">
+                            <div class="tb-fill" style="width: 0%"></div>
+                        </div>
+                        <span class="tb-count">0<span class="of"> / --</span></span>
+                    </div>
+                    <button id="chat-head-compaction-settings" class="icon-btn" type="button"
+                            data-compaction-shortcut="1"
+                            title="Compaction settings"
+                            aria-label="Open Compaction settings">
+                        <i class="ri-contract-left-right-line" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <button id="new-chat-btn" class="icon-btn" onclick="createNewChat()" title="New chat" aria-label="New chat">
+                    <i class="ri-add-line"></i>
+                </button>
+                <button id="rename-chat-btn" class="icon-btn" onclick="renameCurrentChat()" title="Rename chat" aria-label="Rename chat">
+                    <i class="ri-edit-line"></i>
+                </button>
+                <button id="delete-chat-btn" class="icon-btn" onclick="deleteCurrentChat()" title="Delete chat" aria-label="Delete chat">
+                    <i class="ri-delete-bin-line"></i>
+                </button>
+                <button id="project-btn" class="icon-btn" onclick="switchProject()" title="Open project folder" aria-label="Open project folder">
+                    <i class="fa-solid fa-folder-open"></i>
+                </button>
+                <button id="chat-refresh-btn" class="icon-btn" onclick="if(typeof refreshChat==='function'){refreshChat()}"
+                        title="Refresh chat" aria-label="Refresh chat">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Chat thread (CRITICAL ID PRESERVED: #chat-history is referenced from many JS modules) -->
+        <div id="chat-history" class="chat-thread" role="log" aria-live="polite" aria-label="Chat messages">
+                <div class="chat-empty">
+                    <div class="chat-empty-inner">
+                        <svg class="art" viewBox="0 0 80 80" aria-hidden="true">
+                            <rect x="10" y="18" width="60" height="44" rx="6" />
+                            <path d="M24 34h32M24 42h24M24 50h16" />
+                            <circle cx="56" cy="50" r="3" />
+                        </svg>
+                        <p class="title">No messages yet.</p>
+                        <p class="anchor">The conversation will appear here.</p>
+                        <div class="hint"><kbd>?</kbd> shortcuts</div>
+                    </div>
+                </div>
+        </div>
+
+        <!-- toolsfirst S4: the work panel -- the AI's to-dos and background tasks; hidden while there are none (js/components/work-panel/) -->
+        <section id="work-panel" class="wp" hidden aria-label="Work in this chat"></section>
+
+        <!-- 5. COMPOSER (DESIGN-SPEC.md §14) -->
+        <div class="composer">
+            <!-- Row 1: controls (mode + gear + relay) -->
+            <div class="composer-controls">
+                <span class="composer-label">Mode</span>
+                <button class="composer-select" type="button" id="mode-select"
+                        aria-haspopup="listbox" aria-expanded="false"
+                        aria-label="Interaction mode">
+                    <span class="mode-glyph" id="mode-glyph" aria-hidden="true">🔧</span>
+                    <span class="mode-label" id="mode-current">Code</span>
+                    <span class="mode-caret" aria-hidden="true">⌄</span>
+                </button>
+                <button id="mode-gear" class="composer-select-gear"
+                        type="button" aria-label="Configure active mode" aria-pressed="false"
+                        title="Configure the active mode" hidden>
+                    <i class="ri-settings-3-line"></i>
+                </button>
+                <span id="bypass-badge-root"></span>
+                <span id="active-grants-root"></span>
+                <span id="auto-blocked-root"></span>
+                <span id="audit-history-root"></span>
+                <span class="composer-label">Relay</span>
+                <select id="target-selector" class="composer-select"
+                        onchange="switchTarget(this.value)" aria-label="Relay target">
+                    <!-- Never blank between page load and the first target list (HOTFIX-no-model-sentinel-v2). -->
+                    <option value="__none__">— No Model Selected —</option>
+                </select>
+                <select id="chat-model-selector" class="composer-select composer-select-model"
+                        aria-label="Model for this chat"
+                        title="Switch the model this agent uses for this chat (the saved default is unchanged)"
+                        hidden></select>
+                <span id="chat-model-retired-badge" class="hidden text-amber-400 text-xs ml-1"
+                      title="This model isn't in the provider's current listing. Absence is a signal, not proof — it still sends fine. Pick another model at left if you like."><i class="fa-solid fa-triangle-exclamation"></i> possibly retired</span>
+                <!-- aimakeup b2: the make-up panel's chat door; the dot shows while this chat differs from its profile -->
+                <button id="makeup-chip" type="button" class="makeup-chip" hidden aria-haspopup="dialog" aria-expanded="false"
+                        aria-label="Persona: the AI's persona and make-up" title="The AI's persona: its soul, dreams, personality, role, base instructions and diary"><i class="fa-solid fa-user-pen" aria-hidden="true"></i><span>Persona</span><span class="makeup-chip-dot" data-mkp-dot hidden></span></button>
+                <!-- Claude Code slash-command toolbar (hidden when not using claude_code provider) -->
+                <div id="claude-code-toolbar" class="hidden"></div>
+            </div>
+
+            <!-- Row 2: chips (tree / file-eye / relay / artifacts / spacer / token-budget / /compact) -->
+            <div class="composer-chips">
+                <!-- TODO: REMOVE at Sprint 13 Stable engine retirement. -->
+                <button id="toggle-tree" class="chip" type="button" aria-pressed="false"
+                        onclick="toggleContextOption('tree')" title="Share project file tree with the assistant">
+                    <i class="fa-solid fa-folder-tree"></i>
+                    <span>Tree</span>
+                </button>
+                <button id="toggle-file" class="chip chip-eye" type="button" aria-pressed="true"
+                        onclick="toggleContextOption('file')" title="Include active file in context">
+                    <i class="fa-regular fa-eye"></i>
+                    <span class="chip-eye-label">File</span>
+                </button>
+                <button id="toggle-relay" class="chip" type="button" aria-pressed="false"
+                        onclick="toggleRelay()" title="Enable AI-to-AI relay summoning">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Relay</span>
+                </button>
+                <button id="toggle-artifacts" class="chip chip-icon-only" type="button"
+                        aria-label="Artifacts panel"
+                        aria-controls="artifacts-sidebar"
+                        aria-pressed="false"
+                        title="Artifacts panel — project tasks, plans, walkthroughs">
+                    <i class="fa-solid fa-cube"></i>
+                </button>
+                <span class="spacer"></span>
+                <div id="composer-token-budget">
+                    <div class="token-budget" aria-label="Token budget: 0 of -- used" data-state="normal">
+                        <span class="tb-label">tokens</span>
+                        <div class="tb-track" aria-hidden="true">
+                            <div class="tb-fill" style="width: 0%"></div>
+                        </div>
+                        <span class="tb-count">0<span class="of"> / --</span></span>
+                    </div>
+                </div>
+                <button id="chip-compaction-settings" class="chip chip-icon-only" type="button"
+                        data-compaction-shortcut="1"
+                        title="Compaction settings"
+                        aria-label="Open Compaction settings">
+                    <i class="ri-contract-left-right-line" aria-hidden="true"></i>
+                </button>
+                <button id="chip-compact" class="chip chip-compact" type="button"
+                        onclick="if(typeof compactConversation==='function'){compactConversation()}"
+                        title="Compact conversation history"
+                        aria-label="Compact conversation">
+                    <i class="fa-solid fa-compress-arrows-alt"></i>
+                    <span>/compact</span>
+                </button>
+            </div>
+
+            <!-- Row 3: input -->
+            <div class="composer-input">
+                <button class="attach" type="button"
+                        title="Attach image" aria-label="Attach image">
+                    <i class="fa-solid fa-paperclip"></i>
+                </button>
+                <div id="prompt-input" class="composer-text" contenteditable="true"
+                     role="textbox" aria-multiline="true" aria-label="Compose message"
+                     data-placeholder="Ask anything... Type / for commands or @ for files"></div>
+                <button id="send-btn" class="send" type="button"
+                        onclick="sendMessage()"
+                        aria-label="Send message">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+                <button id="stop-btn" class="stop hidden" type="button"
+                        onclick="stopGeneration()"
+                        aria-label="Stop generation"
+                        title="Stop generation">
+                    <i class="fa-solid fa-stop-circle"></i>
+                </button>
+            </div>
+
+            <!-- Row 4: hint -->
+            <div class="composer-hint">
+                <span><kbd>Ctrl</kbd> <kbd>↵</kbd> send · <kbd>⇧</kbd> <kbd>↵</kbd> newline · <kbd>?</kbd> shortcuts</span>
+                <span id="last-updated">Last updated · never</span>
+            </div>
+        </div>
+
+        <div id="file-suggestions"></div>
+    </div>
+    <!-- /.chat-content -->
+    <div class="chat-artifact-splitter"
+         id="chat-artifact-splitter"
+         role="separator"
+         aria-orientation="vertical"
+         aria-label="Resize artifacts panel"
+         tabindex="0"></div>
+    <aside id="artifacts-sidebar"
+           class="artifacts-panel hidden"
+           role="complementary"
+           aria-label="Artifacts"
+           hidden>
+        <!-- Header -->
+        <div class="h-10 flex items-center justify-between px-3 border-b border-[#27272a] bg-[#18181b]">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-cube text-purple-400 text-sm"></i>
+                <span class="text-sm font-semibold text-gray-200">Artifacts</span>
+                <span id="artifacts-count"
+                    class="text-[10px] bg-purple-600/80 text-white px-1.5 py-0.5 rounded-full font-bold">0</span>
+            </div>
+            <div class="flex items-center space-x-1">
+                <button onclick="refreshArtifacts()" class="p-1 text-gray-400 hover:text-purple-400 transition-colors"
+                    title="Refresh (Ctrl+Shift+A)">
+                    <i class="fa-solid fa-sync-alt text-xs"></i>
+                </button>
+                <button onclick="closeArtifactsPanel()" class="p-1 text-gray-400 hover:text-white transition-colors"
+                    title="Close">
+                    <i class="fa-solid fa-times text-xs"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Artifact List -->
+        <div id="artifacts-content" class="flex-1 overflow-y-auto p-2 space-y-1">
+            <div class="text-center text-gray-500 py-8">
+                <i class="fa-solid fa-cube text-3xl mb-2 text-purple-400/30"></i>
+                <p class="text-xs">No artifacts yet</p>
+            </div>
+        </div>
+        <!-- Footer -->
+        <div class="px-3 py-2 border-t border-[#27272a] bg-[#18181b] text-[10px] text-gray-500">
+            <i class="fa-solid fa-folder-open mr-1 text-purple-400/50"></i>
+            <span id="artifacts-path">.pinpals/{chat_id}/</span>
+        </div>
+    </aside>
+    </div>
+    <!-- /.chat-and-artifact-wrapper -->
+    </div>
+
+    <!-- 5. STATUS BAR (DESIGN-SPEC.md §19) -->
+    <div class="status-bar">
+        <div class="sb-group">
+            <i class="ri-git-branch-line"></i>
+            <span class="sb-label">workspace</span>
+            <span class="sb-value">main</span>
+        </div>
+        <div class="sb-group">
+            <span id="connection-status" class="sb-ok">CONNECTED</span>
+        </div>
+        <div class="sb-spacer"></div>
+        <div class="sb-group">
+            <span id="cursor-position" class="sb-value">Ln 1, Col 1</span>
+        </div>
+        <div class="sb-group">
+            <span class="sb-value">UTF-8</span>
+        </div>
+        <div class="sb-group">
+            <span id="lang-status" class="sb-value">Plain Text</span>
+        </div>
+        <div class="sb-group" id="status-bar-token-budget">
+            <div class="token-budget" aria-label="Token budget: 0 of -- used" data-state="normal">
+                <span class="tb-label">tokens</span>
+                <div class="tb-track" aria-hidden="true">
+                    <div class="tb-fill" style="width: 0%"></div>
+                </div>
+                <span class="tb-count">0<span class="of"> / --</span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Explorer right-click menu: built per target by js/components/explorer-menu.js -->
+    <div id="context-menu" class="exp-menu hidden" role="menu" aria-label="Explorer actions"></div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center">
+        <div id="settings-shell-root" class="hr-settings-shell-root">
+            <div id="settings-content"></div>
+        </div>
+    </div>
+
+    <!-- #orchestra-panel and #autopilot-panel: built by js/components/slide-out-panels.js -->
+
+    <div id="bypass-consent-root"></div>
+
+    <script src="js/utils/save-refusal.js"></script>
+    <script src="js/components/StatusIndicator.js"></script>
+    <script src="js/components/ContextWheel.js"></script>
+    <script src="js/components/context-wheel-budget-save.js"></script>
+    <script>
+        if (window.__HYPERRELAY_SHELL__ === undefined) window.__HYPERRELAY_SHELL__ = true;
+    </script>
+    <script src="js/ui/scroll-manager.js"></script>
+    <script src="js/ui/shortcut-manager.js"></script>
+    <script src="js/ui/chat-search.js"></script>
+    <script src="js/ui/error-handler.js"></script>
+    <script src="js/ui/code-spans.js"></script>
+    <script src="js/ui/streaming-renderer.js"></script>
+    <script src="js/ui/code-actions.js"></script>
+    <script src="js/ui/diff-review-state.js"></script>
+    <script src="js/ui/diff-viewer.js"></script>
+    <script src="js/ui/staging-manager.js"></script>
+    <script src="js/ui/file-references.js"></script>
+    <script src="js/ui/system-commands.js"></script>
+    <!-- Script order is pinned by tests/test_index_html_load_order.py; why: docs/Master-Project-Guide/rebuild/frontend/index-html.md -->
+    <script src="js/services/mode-catalogue.js"></script>
+    <script src="js/ui/llm-controls-section.js"></script>
+    <script src="js/components/settings-tabs/temperature-control.js"></script>
+    <script src="js/components/settings-tabs/web-search-delegate-settings.js"></script>
+    <script src="js/components/settings-tabs/a3-overseer-settings.js"></script>
+    <script src="js/components/settings-tabs/security-alert.js"></script>
+    <script src="js/components/settings-tabs/security-warning-modal.js"></script>
+    <script src="js/components/auto-mode-copy.js"></script>
+    <script src="js/components/settings-tabs/security-tab.js"></script>
+    <script src="js/components/settings-tabs/tool-timeout-settings.js"></script>
+    <script src="js/components/settings-tabs/presets-tab.js"></script>
+    <script src="js/ui/mode-control-hub.js"></script>
+    <script src="js/components/session-identity.js"></script>
+    <script src="js/components/viewport-anchor.js"></script>
+    <script src="js/components/active-grants-indicator.js"></script>
+    <script src="js/components/auto-blocked-indicator.js"></script>
+    <script src="js/components/audit-history-panel.js"></script>
+    <script src="js/components/safety-notice.js"></script>
+    <script src="js/components/refusal-card.js"></script>
+    <script type="module" src="js/components/key-pool-card.js"></script>
+    <script src="js/ui/skill-commands.js"></script>
+    <script src="js/ui/mcp-marketplace.js"></script>
+    <script src="js/utils/ui-utilities.js"></script>
+    <script src="js/components/stale-page-bar.js"></script>
+    <script src="js/services/model-pick-source.js"></script>
+    <script src="js/services/chat-model-choice.js"></script>
+    <script src="js/services/agent-roster.js"></script>
+    <script src="js/components/chat-model-menu.js"></script>
+    <script src="js/components/makeup-panel/makeup-panel-model.js"></script>
+    <script src="js/components/makeup-panel/makeup-panel-layers.js"></script>
+    <script src="js/components/makeup-panel/makeup-panel-prompts.js"></script>
+    <script src="js/components/makeup-panel/makeup-panel-actions.js"></script>
+    <script src="js/components/makeup-panel/makeup-panel-persona.js"></script>
+    <script src="js/components/makeup-panel/makeup-panel-persona-actions.js"></script>
+    <script src="js/components/makeup-panel/makeup-panel.js"></script>
+    <script src="js/components/makeup-panel/makeup-panel-doors.js"></script>
+    <script src="js/components/chat-model-plan-mark.js"></script>
+    <script src="js/components/chat-effort-menu.js"></script>
+    <script src="js/services/engine-mode.js"></script>
+    <script src="js/services/roster-order-follow.js"></script>
+    <script src="js/services/roster-change-follow.js"></script>
+    <script src="js/components/shortcut-registrations.js"></script>
+    <script src="js/components/ide-toolbar.js"></script>
+    <script src="js/components/phone-mode-toggle.js"></script>
+    <script src="js/components/phone-mode-panel.js"></script>
+    <script src="js/components/panel-splitters.js"></script>
+    <script src="js/components/at-autocomplete.js"></script>
+    <script type="module" src="js/app.js"></script>
+    <!-- phonelayout: classic scripts, after the module app.js tag but run before it; each boots on DOMContentLoaded. -->
+    <script src="js/components/phone-sheet-motion.js"></script>
+    <script src="js/components/phone-sheet-controls.js"></script>
+    <script src="js/components/phone-editor.js"></script>
+    <script src="js/components/phone-tools.js"></script>
+    <script src="js/components/phone-shell.js"></script>
+    <script src="js/components/phone-dash-host.js"></script>
+    <script src="js/components/phone-effort-row.js"></script>
+    <script src="js/components/phone-model-sheet.js"></script>
+    <script src="js/components/folder-sheet-rows.js"></script>
+    <script src="js/components/folder-sheet-tools.js"></script>
+    <script src="js/components/folder-sheet.js"></script>
+    <script src="js/components/phone-chat-strip.js"></script>
+    <script src="js/features/chatsync/chat-sync.js"></script>
+    <script src="js/components/work-panel/work-panel-model.js"></script>
+    <script src="js/components/work-panel/work-panel.js"></script>
+    <script src="js/components/approval-pinned.js"></script>
+    <link rel="stylesheet" href="js/components/phone-message-actions.css">
+    <script src="js/components/phone-message-actions.js"></script>
+
+    <script src="js/bootstrap.js"></script>
+
+
+
+    <!-- M1 modal root: a direct child of <body>; an open modal inerts every sibling. -->
+    <div class="modal-root" id="modal-root" role="presentation"></div>
+
+    <!-- Welcome screen: shown when no project is selected -->
+    <div class="welcome-screen" id="welcome-screen">
+        <h1>HyperRelay</h1>
+        <p>Open a project folder to get started.</p>
+        <button class="open-folder-btn" onclick="switchProject()">Open Folder</button>
+        <div class="recent-list" id="recent-projects-list">
+            <span class="recent-label">Recent projects</span>
+        </div>
+    </div>
+</body>
+
+</html>

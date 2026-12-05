@@ -1,0 +1,19 @@
+/* js/styles/mode-exit-digest.css -- scoped to .med-* (component-scoped per §9).
+ * Tokens: the project's REAL --zinc-* vocabulary (declared once in styles/main.css),
+ * matching rebuild-approval-card.css -- NOT invented --panel-* names (P2 CQ finding 2:
+ * fake tokens resolve to fallback literals and collide with artifacts-sidebar's
+ * differently-fallbacked --panel-bg). */
+.med-card {
+    position: fixed; right: 16px; bottom: 16px; z-index: 9999;
+    background: var(--zinc-880); color: #e0e0e8;
+    border: 1px solid var(--zinc-700); border-radius: 8px;
+    padding: 10px 34px 10px 14px; font-size: 13px; max-width: 320px;
+    box-shadow: 0 4px 14px rgba(0,0,0,.35);
+}
+.med-title { font-weight: 600; margin-bottom: 2px; }
+.med-line  { opacity: .85; }
+.med-close {
+    position: absolute; top: 4px; right: 6px; background: none; border: none;
+    color: inherit; opacity: .6; cursor: pointer; font-size: 14px;
+}
+.med-close:hover { opacity: 1; }

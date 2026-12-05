@@ -1,0 +1,11 @@
+/* The Over Time and Autopilot slide-out panels (js/components/slide-out-panels.js).
+ *
+ * On the desktop the floating IDE toolbar (#ide-toolbar, z-index 60) owns the
+ * top-right row of the window, and it covered each panel's header buttons --
+ * Close included. The panels start below that row. On a phone the toolbar is
+ * hidden (phone-shell.css), so the panels keep the full height there. */
+body.ide:not([data-shell="phone"]) #orchestra-panel,
+body.ide:not([data-shell="phone"]) #autopilot-panel {
+    top: var(--header-h);
+    height: calc(100% - var(--header-h));
+}

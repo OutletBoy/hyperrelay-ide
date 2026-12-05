@@ -1,0 +1,56 @@
+/*
+ * Sprint 12.7 Phase 3 -- K1 Chip Primitive
+ * Foundation for: tree / file-eye / relay / artifacts / rebuild / /compact (K2-K4)
+ */
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    background: transparent;
+    border: 1px solid var(--zinc-700);
+    border-radius: 4px;
+    color: var(--zinc-400);
+    font-size: 11px;
+    font-family: var(--sans);
+    cursor: pointer;
+    transition: background-color var(--motion-hover),
+                color var(--motion-hover),
+                border-color var(--motion-hover);
+}
+
+.chip:hover {
+    background: var(--zinc-880);
+    color: var(--zinc-200);
+    border-color: var(--zinc-600);
+}
+
+.chip[aria-pressed="true"] {
+    background: var(--zinc-800);
+    color: var(--zinc-100);
+    border-color: var(--zinc-500);
+}
+
+.chip[data-empty="true"] {
+    opacity: 0.5;
+    font-style: italic;
+    pointer-events: none;
+}
+
+.chip:focus-visible {
+    outline: 2px solid var(--zinc-400);
+    outline-offset: 2px;
+}
+
+.chip i,
+.chip svg {
+    font-size: 12px;
+    width: 12px;
+    height: 12px;
+}
+
+.chip.chip-icon-only {
+    padding: 4px;
+    width: 24px;
+    justify-content: center;
+}

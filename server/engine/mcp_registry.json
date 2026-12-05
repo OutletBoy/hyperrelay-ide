@@ -1,0 +1,963 @@
+{
+  "version": 2,
+  "description": "Curated MCP server registry for HyperRelay Marketplace — 55 servers across 10 categories",
+  "servers": [
+    {
+      "id": "sequential-thinking",
+      "name": "Sequential Thinking",
+      "description": "Dynamic and reflective problem-solving through a structured thinking process.",
+      "icon": null,
+      "initials": "ST",
+      "initials_color": "#6366f1",
+      "badge": "official",
+      "category": "ai_ml",
+      "install_command": "npx",
+      "default_args": ["-y", "@modelcontextprotocol/server-sequential-thinking"],
+      "default_env": {},
+      "homepage": "https://github.com/modelcontextprotocol/servers",
+      "tool_count": 1
+    },
+    {
+      "id": "everything",
+      "name": "Everything",
+      "description": "MCP test server that exercises all protocol features — prompts, resources, tools, sampling.",
+      "icon": null,
+      "initials": "EV",
+      "initials_color": "#a855f7",
+      "badge": "official",
+      "category": "ai_ml",
+      "install_command": "npx",
+      "default_args": ["-y", "@modelcontextprotocol/server-everything"],
+      "default_env": {},
+      "homepage": "https://github.com/modelcontextprotocol/servers",
+      "tool_count": 3
+    },
+    {
+      "id": "memory",
+      "name": "Memory",
+      "description": "Knowledge graph-based persistent memory system for maintaining context across conversations.",
+      "icon": null,
+      "initials": "ME",
+      "initials_color": "#8b5cf6",
+      "badge": "official",
+      "category": "memory",
+      "install_command": "npx",
+      "default_args": ["-y", "@modelcontextprotocol/server-memory"],
+      "default_env": {},
+      "homepage": "https://github.com/modelcontextprotocol/servers",
+      "tool_count": 4
+    },
+    {
+      "id": "playwright",
+      "name": "Playwright",
+      "description": "Browser automation using Playwright — interact with web pages, take screenshots, execute browser actions.",
+      "icon": null,
+      "initials": "PW",
+      "initials_color": "#ec4899",
+      "badge": "community",
+      "category": "browser",
+      "install_command": "npx",
+      "default_args": ["-y", "@executeautomation/playwright-mcp-server"],
+      "default_env": {},
+      "homepage": "https://github.com/anthropics/mcp-playwright",
+      "tool_count": 14
+    },
+    {
+      "id": "puppeteer",
+      "name": "Puppeteer",
+      "description": "Headless Chrome automation for web scraping, testing, and screenshot capture.",
+      "icon": null,
+      "initials": "PP",
+      "initials_color": "#06b6d4",
+      "badge": "official",
+      "category": "browser",
+      "install_command": "npx",
+      "default_args": ["-y", "@modelcontextprotocol/server-puppeteer"],
+      "default_env": {},
+      "homepage": "https://github.com/modelcontextprotocol/servers",
+      "tool_count": 6
+    },
+    {
+      "id": "brave-search",
+      "name": "Brave Search",
+      "description": "Web and local search using Brave Search API with privacy-focused results.",
+      "icon": null,
+      "initials": "BS",
+      "initials_color": "#f97316",
+      "badge": "official",
+      "category": "browser",
+      "install_command": "npx",
+      "default_args": ["-y", "@modelcontextprotocol/server-brave-search"],
+      "default_env": {
+        "BRAVE_API_KEY": ""
+      },
+      "homepage": "https://github.com/modelcontextprotocol/servers",
+      "tool_count": 2
+    },
+    {
+      "id": "fetch",
+      "name": "Fetch",
+      "description": "Fetch and convert web content to markdown. Retrieve any URL with automatic HTML-to-text conversion.",
+      "icon": null,
+      "initials": "FE",
+      "initials_color": "#3b82f6",
+      "badge": "official",
+      "category": "browser",
+      "install_command": "uvx",
+      "default_args": ["mcp-server-fetch"],
+      "default_env": {},
+      "homepage": "https://github.com/modelcontextprotocol/servers",
+      "tool_count": 1
+    },
+    {
+      "id": "exa",
+      "name": "Exa",
+      "description": "AI-native search engine with neural search, keyword search, and content retrieval.",
+      "icon": null,
+      "initials": "EX",
+      "initials_color": "#4f46e5",
+      "badge": "community",
+      "category": "browser",
+      "install_command": "npx",
+      "default_args": ["-y", "exa-mcp-server"],
+      "default_env": {
+        "EXA_API_KEY": ""
+      },
+      "homepage": "https://github.com/exa-labs/exa-mcp-server",
+      "tool_count": 3
+    },
+    {
+      "id": "tavily",
+      "name": "Tavily Search",
+      "description": "AI-optimized search engine designed for LLMs — returns clean, relevant results.",
+      "icon": null,
+      "initials": "TV",
+      "initials_color": "#0ea5e9",
+      "badge": "community",
+      "category": "browser",
+      "install_command": "npx",
+      "default_args": ["-y", "tavily-mcp"],
+      "default_env": {
+        "TAVILY_API_KEY": ""
+      },
+      "homepage": "https://github.com/tavily-ai/tavily-mcp",
+      "tool_count": 2
+    },
+    {
+      "id": "firecrawl",
+      "name": "Firecrawl",
+      "description": "Web scraping and crawling with automatic content extraction, markdown conversion, and structured data.",
+      "icon": null,
+      "initials": "FC",
+      "initials_color": "#ef4444",
+      "badge": "community",
+      "category": "browser",
+      "install_command": "npx",
+      "default_args": ["-y", "firecrawl-mcp"],
+      "default_env": {
+        "FIRECRAWL_API_KEY": ""
+      },
+      "homepage": "https://github.com/mendableai/firecrawl-mcp-server",
+      "tool_count": 5
+    },
+    {
+      "id": "filesystem",
+      "name": "Filesystem",
+      "description": "Secure file system operations with configurable access controls and sandboxing.",
+      "icon": null,
+      "initials": "FS",
+      "initials_color": "#f59e0b",
+      "badge": "official",
+      "category": "dev_tools",
+      "install_command": "npx",
+      "default_args": ["-y", "@modelcontextprotocol/server-filesystem", "/path/to/allowed/dir"],
+      "default_env": {},
+      "homepage": "https://github.com/modelcontextprotocol/servers",
+      "tool_count": 11
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "description": "GitHub API integration — repos, issues, PRs, code search, branches, file operations.",
+      "icon": null,
+      "initials": "GH",
+      "initials_color": "#1f2937",
+      "badge": "official",
+      "category": "dev_tools",
+      "install_command": "npx",
+      "default_args": ["-y", "@modelcontextprotocol/server-github"],
+      "default_env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": ""
+      },
+      "homepage": "https://github.com/modelcontextprotocol/servers",
+      "tool_count": 22
+    },
+    {
+      "id": "gitlab",
+      "name": "GitLab",
+      "description": "GitLab API integration — projects, merge requests, issues, pipelines, and repository operations.",
+      "icon": null,
+      "initials": "GL",
+      "initials_color": "#e24329",
+      "badge": "official",
+      "category": "dev_tools",
+      "install_command": "npx",
+      "default_args": ["-y", "@modelcontextprotocol/server-gitlab"],
+      "default_env": {
+        "GITLAB_PERSONAL_ACCESS_TOKEN": "",
+        "GITLAB_API_URL": "https://gitlab.com/api/v4"
+      },
+      "homepage": "https://github.com/modelcontextprotocol/servers",
+      "tool_count": 16
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "description": "Git version control operations — log, diff, status, commit, branch management on local repos.",
+      "icon": null,
+      "initials": "GI",
+      "initials_color": "#f05032",
+      "badge": "official",
+      "category": "dev_tools",
+      "install_command": "uvx",
+      "default_args": ["mcp-server-git", "--repository", "."],
+      "default_env": {},
+      "homepage": "https://github.com/modelcontextprotocol/servers",
+      "tool_count": 8
+    },
+    {
+      "id": "docker",
+      "name": "Docker",
+      "description": "Docker container management — list, create, start, stop, remove containers and images.",
+      "icon": null,
+      "initials": "DK",
+      "initials_color": "#2496ed",
+      "badge": "community",
+      "category": "dev_tools",
+      "install_command": "npx",
+      "default_args": ["-y", "mcp-docker"],
+      "default_env": {},
+      "homepage": "https://github.com/ckreiling/mcp-server-docker",
+      "tool_count": 10
+    },
+    {
+      "id": "kubernetes",
+      "name": "Kubernetes",
+      "description": "Kubernetes cluster management — pods, deployments, services, namespaces, logs.",
+      "icon": null,
+      "initials": "K8",
+      "initials_color": "#326ce5",
+      "badge": "community",
+      "category": "dev_tools",
+      "install_command": "npx",
+      "default_args": ["-y", "mcp-server-kubernetes"],
+      "default_env": {},
+      "homepage": "https://github.com/stophobia/mcp-server-kubernetes",
+      "tool_count": 8
+    },
+    {
+      "id": "sentry",
+      "name": "Sentry",
+      "description": "Sentry error tracking — retrieve issues, events, stack traces, and project information.",
+      "icon": null,
+      "initials": "SY",
+      "initials_color": "#362d59",
+      "badge": "official",
+      "category": "dev_tools",
+      "install_command": "npx",
+      "default_args": ["-y", "@sentry/mcp-server"],
+      "default_env": {
+        "SENTRY_AUTH_TOKEN": ""
+      },
+      "homepage": "https://github.com/getsentry/sentry-mcp",
+      "tool_count": 6
+    },
+    {
+      "id": "linear",
+      "name": "Linear",
+      "description": "Linear project management — issues, projects, teams, cycles, and workflow automation.",
+      "icon": null,
+      "initials": "LN",
+      "initials_color": "#5e6ad2",
+      "badge": "community",
+      "category": "dev_tools",
+      "install_command": "npx",
+      "default_args": ["-y", "mcp-linear"],
+      "default_env": {
+        "LINEAR_API_KEY": ""
+      },
+      "homepage": "https://github.com/jerhadf/linear-mcp-server",
+      "tool_count": 8
+    },
+    {
+      "id": "vercel",
+      "name": "Vercel",
+      "description": "Vercel platform management — deployments, projects, domains, environment variables.",
+      "icon": null,
+      "initials": "VC",
+      "initials_color": "#000000",
+      "badge": "community",
+      "category": "dev_tools",
+      "install_command": "npx",
+      "default_args": ["-y", "mcp-vercel"],
+      "default_env": {
+        "VERCEL_TOKEN": ""
+      },
+      "homepage": "https://github.com/nichochar/vercel-mcp-server",
+      "tool_count": 6
+    },
+    {
+      "id": "netlify",
+      "name": "Netlify",
+      "description": "Netlify platform management — sites, deploys, builds, forms, and DNS.",
+      "icon": null,
+      "initials": "NL",
+      "initials_color": "#00c7b7",
+      "badge": "community",
+      "category": "dev_tools",
+      "install_command": "npx",
+      "default_args": ["-y", "netlify-mcp-server"],
+      "default_env": {
+        "NETLIFY_AUTH_TOKEN": ""
+      },
+      "homepage": "https://github.com/anthropics/netlify-mcp-server",
+      "tool_count": 5
+    },
+    {
+      "id": "postman",
+      "name": "Postman",
+      "description": "Postman API management — collections, environments, workspaces, and API testing.",
+      "icon": null,
+      "initials": "PM",
+      "initials_color": "#ff6c37",
+      "badge": "community",
+      "category": "dev_tools",
+      "install_command": "npx",
+      "default_args": ["-y", "@nicepkg/mcp-postman"],
+      "default_env": {
+        "POSTMAN_API_KEY": ""
+      },
+      "homepage": "https://github.com/nicepkg/mcp-postman",
+      "tool_count": 6
+    },
+    {
+      "id": "raygun",
+      "name": "Raygun",
+      "description": "Raygun crash reporting — error groups, stack traces, affected users, and error trends.",
+      "icon": null,
+      "initials": "RG",
+      "initials_color": "#4b32c3",
+      "badge": "community",
+      "category": "dev_tools",
+      "install_command": "npx",
+      "default_args": ["-y", "@nicepkg/mcp-raygun"],
+      "default_env": {
+        "RAYGUN_PAT_TOKEN": ""
+      },
+      "homepage": "https://github.com/MindscapeHQ/mcp-server-raygun",
+      "tool_count": 3
+    },
+    {
+      "id": "postgres",
+      "name": "PostgreSQL",
+      "description": "Direct PostgreSQL database access — querying, schema inspection, and data management.",
+      "icon": null,
+      "initials": "PG",
+      "initials_color": "#336791",
+      "badge": "official",
+      "category": "database",
+      "install_command": "npx",
+      "default_args": ["-y", "@modelcontextprotocol/server-postgres", "postgresql://localhost/mydb"],
+      "default_env": {},
+      "homepage": "https://github.com/modelcontextprotocol/servers",
+      "tool_count": 5
+    },
+    {
+      "id": "sqlite",
+      "name": "SQLite",
+      "description": "SQLite database operations — queries, schema management, data analysis, and business insights.",
+      "icon": null,
+      "initials": "SQ",
+      "initials_color": "#003b57",
+      "badge": "official",
+      "category": "database",
+      "install_command": "uvx",
+      "default_args": ["mcp-server-sqlite", "--db-path", "./database.db"],
+      "default_env": {},
+      "homepage": "https://github.com/modelcontextprotocol/servers",
+      "tool_count": 6
+    },
+    {
+      "id": "supabase",
+      "name": "Supabase",
+      "description": "Supabase database operations, authentication, and table management.",
+      "icon": null,
+      "initials": "SB",
+      "initials_color": "#10b981",
+      "badge": "official",
+      "category": "database",
+      "install_command": "npx",
+      "default_args": ["-y", "@supabase/mcp-server-supabase@latest", "--supabase-url", "", "--supabase-service-role-key", ""],
+      "default_env": {},
+      "homepage": "https://supabase.com/docs/guides/ai/mcp",
+      "tool_count": 16
+    },
+    {
+      "id": "redis",
+      "name": "Redis",
+      "description": "Redis database operations — key-value store, lists, sets, hashes, pub/sub.",
+      "icon": null,
+      "initials": "RD",
+      "initials_color": "#dc382d",
+      "badge": "community",
+      "category": "database",
+      "install_command": "npx",
+      "default_args": ["-y", "redis-mcp-server"],
+      "default_env": {
+        "REDIS_URL": "redis://localhost:6379"
+      },
+      "homepage": "https://github.com/anthropics/redis-mcp-server",
+      "tool_count": 6
+    },
+    {
+      "id": "mongodb",
+      "name": "MongoDB",
+      "description": "MongoDB database operations — CRUD, aggregation pipelines, index management.",
+      "icon": null,
+      "initials": "MO",
+      "initials_color": "#47a248",
+      "badge": "community",
+      "category": "database",
+      "install_command": "npx",
+      "default_args": ["-y", "mcp-mongo-server"],
+      "default_env": {
+        "MONGODB_URI": "mongodb://localhost:27017"
+      },
+      "homepage": "https://github.com/kiliczsh/mcp-mongo-server",
+      "tool_count": 8
+    },
+    {
+      "id": "mysql",
+      "name": "MySQL",
+      "description": "MySQL database access — queries, schema inspection, and data operations.",
+      "icon": null,
+      "initials": "MY",
+      "initials_color": "#4479a1",
+      "badge": "community",
+      "category": "database",
+      "install_command": "npx",
+      "default_args": ["-y", "@nicepkg/mcp-mysql"],
+      "default_env": {
+        "MYSQL_HOST": "localhost",
+        "MYSQL_USER": "root",
+        "MYSQL_PASSWORD": "",
+        "MYSQL_DATABASE": ""
+      },
+      "homepage": "https://github.com/nicepkg/mcp-mysql",
+      "tool_count": 5
+    },
+    {
+      "id": "neo4j",
+      "name": "Neo4j",
+      "description": "Neo4j graph database — Cypher queries, node/relationship management, graph analytics.",
+      "icon": null,
+      "initials": "N4",
+      "initials_color": "#018bff",
+      "badge": "community",
+      "category": "database",
+      "install_command": "npx",
+      "default_args": ["-y", "mcp-neo4j"],
+      "default_env": {
+        "NEO4J_URI": "bolt://localhost:7687",
+        "NEO4J_USERNAME": "neo4j",
+        "NEO4J_PASSWORD": ""
+      },
+      "homepage": "https://github.com/neo4j-contrib/mcp-neo4j",
+      "tool_count": 4
+    },
+    {
+      "id": "neon",
+      "name": "Neon Postgres",
+      "description": "Neon serverless Postgres — database provisioning, branching, and SQL operations.",
+      "icon": null,
+      "initials": "NE",
+      "initials_color": "#00e599",
+      "badge": "official",
+      "category": "database",
+      "install_command": "npx",
+      "default_args": ["-y", "@neondatabase/mcp-server-neon"],
+      "default_env": {
+        "NEON_API_KEY": ""
+      },
+      "homepage": "https://github.com/neondatabase/mcp-server-neon",
+      "tool_count": 10
+    },
+    {
+      "id": "slack",
+      "name": "Slack",
+      "description": "Slack workspace integration — messaging, channels, users, reactions, file sharing.",
+      "icon": null,
+      "initials": "SL",
+      "initials_color": "#4a154b",
+      "badge": "official",
+      "category": "messaging",
+      "install_command": "npx",
+      "default_args": ["-y", "@modelcontextprotocol/server-slack"],
+      "default_env": {
+        "SLACK_BOT_TOKEN": "",
+        "SLACK_TEAM_ID": ""
+      },
+      "homepage": "https://github.com/modelcontextprotocol/servers",
+      "tool_count": 8
+    },
+    {
+      "id": "discord",
+      "name": "Discord",
+      "description": "Discord bot integration — send messages, manage channels, read history, manage roles.",
+      "icon": null,
+      "initials": "DC",
+      "initials_color": "#5865f2",
+      "badge": "community",
+      "category": "messaging",
+      "install_command": "npx",
+      "default_args": ["-y", "mcp-discord"],
+      "default_env": {
+        "DISCORD_TOKEN": ""
+      },
+      "homepage": "https://github.com/v-3/mcp-discord",
+      "tool_count": 6
+    },
+    {
+      "id": "email",
+      "name": "Email (IMAP/SMTP)",
+      "description": "Email management via IMAP/SMTP — read, send, search, and manage email messages.",
+      "icon": null,
+      "initials": "EM",
+      "initials_color": "#ea4335",
+      "badge": "community",
+      "category": "messaging",
+      "install_command": "npx",
+      "default_args": ["-y", "mcp-email"],
+      "default_env": {
+        "IMAP_HOST": "",
+        "SMTP_HOST": "",
+        "EMAIL_USER": "",
+        "EMAIL_PASSWORD": ""
+      },
+      "homepage": "https://github.com/nicepkg/mcp-email",
+      "tool_count": 5
+    },
+    {
+      "id": "aws-kb-retrieval",
+      "name": "AWS Knowledge Base",
+      "description": "AWS Bedrock Knowledge Base retrieval — query and retrieve documents from knowledge bases.",
+      "icon": null,
+      "initials": "AW",
+      "initials_color": "#ff9900",
+      "badge": "official",
+      "category": "cloud",
+      "install_command": "npx",
+      "default_args": ["-y", "@modelcontextprotocol/server-aws-kb-retrieval"],
+      "default_env": {
+        "AWS_ACCESS_KEY_ID": "",
+        "AWS_SECRET_ACCESS_KEY": "",
+        "AWS_REGION": "us-east-1"
+      },
+      "homepage": "https://github.com/modelcontextprotocol/servers",
+      "tool_count": 1
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare",
+      "description": "Cloudflare management — Workers, KV, R2, D1, DNS, and analytics.",
+      "icon": null,
+      "initials": "CF",
+      "initials_color": "#f48120",
+      "badge": "official",
+      "category": "cloud",
+      "install_command": "npx",
+      "default_args": ["-y", "@cloudflare/mcp-server-cloudflare"],
+      "default_env": {
+        "CLOUDFLARE_ACCOUNT_ID": "",
+        "CLOUDFLARE_API_TOKEN": ""
+      },
+      "homepage": "https://github.com/cloudflare/mcp-server-cloudflare",
+      "tool_count": 12
+    },
+    {
+      "id": "google-cloud",
+      "name": "Google Cloud",
+      "description": "Google Cloud Platform operations — Compute Engine, Cloud Storage, BigQuery, Cloud Functions.",
+      "icon": null,
+      "initials": "GC",
+      "initials_color": "#4285f4",
+      "badge": "community",
+      "category": "cloud",
+      "install_command": "npx",
+      "default_args": ["-y", "mcp-server-gcp"],
+      "default_env": {
+        "GOOGLE_APPLICATION_CREDENTIALS": ""
+      },
+      "homepage": "https://github.com/nicepkg/mcp-gcp",
+      "tool_count": 8
+    },
+    {
+      "id": "google-drive",
+      "name": "Google Drive",
+      "description": "Google Drive file management — search, read, create, and share documents.",
+      "icon": null,
+      "initials": "GD",
+      "initials_color": "#1fa463",
+      "badge": "official",
+      "category": "productivity",
+      "install_command": "npx",
+      "default_args": ["-y", "@modelcontextprotocol/server-gdrive"],
+      "default_env": {
+        "GDRIVE_CLIENT_ID": "",
+        "GDRIVE_CLIENT_SECRET": ""
+      },
+      "homepage": "https://github.com/modelcontextprotocol/servers",
+      "tool_count": 3
+    },
+    {
+      "id": "google-maps",
+      "name": "Google Maps",
+      "description": "Google Maps Platform — geocoding, directions, places search, distance matrix.",
+      "icon": null,
+      "initials": "GM",
+      "initials_color": "#34a853",
+      "badge": "official",
+      "category": "productivity",
+      "install_command": "npx",
+      "default_args": ["-y", "@modelcontextprotocol/server-google-maps"],
+      "default_env": {
+        "GOOGLE_MAPS_API_KEY": ""
+      },
+      "homepage": "https://github.com/modelcontextprotocol/servers",
+      "tool_count": 5
+    },
+    {
+      "id": "notion",
+      "name": "Notion",
+      "description": "Notion workspace — pages, databases, blocks, search, and content management.",
+      "icon": null,
+      "initials": "NO",
+      "initials_color": "#000000",
+      "badge": "community",
+      "category": "productivity",
+      "install_command": "npx",
+      "default_args": ["-y", "notion-mcp-server"],
+      "default_env": {
+        "NOTION_TOKEN": ""
+      },
+      "homepage": "https://github.com/suekou/mcp-notion-server",
+      "tool_count": 10
+    },
+    {
+      "id": "todoist",
+      "name": "Todoist",
+      "description": "Todoist task management — projects, tasks, labels, filters, and productivity tracking.",
+      "icon": null,
+      "initials": "TD",
+      "initials_color": "#e44332",
+      "badge": "community",
+      "category": "productivity",
+      "install_command": "npx",
+      "default_args": ["-y", "mcp-todoist"],
+      "default_env": {
+        "TODOIST_API_TOKEN": ""
+      },
+      "homepage": "https://github.com/abhiz123/todoist-mcp-server",
+      "tool_count": 6
+    },
+    {
+      "id": "obsidian",
+      "name": "Obsidian Vault",
+      "description": "Obsidian vault management — read, create, search, and link notes in your knowledge base.",
+      "icon": null,
+      "initials": "OB",
+      "initials_color": "#7c3aed",
+      "badge": "community",
+      "category": "productivity",
+      "install_command": "npx",
+      "default_args": ["-y", "mcp-obsidian"],
+      "default_env": {
+        "OBSIDIAN_VAULT_PATH": ""
+      },
+      "homepage": "https://github.com/smithery-ai/mcp-obsidian",
+      "tool_count": 8
+    },
+    {
+      "id": "apple-notes",
+      "name": "Apple Notes",
+      "description": "Apple Notes integration — read, create, search notes on macOS.",
+      "icon": null,
+      "initials": "AN",
+      "initials_color": "#ffcc00",
+      "badge": "community",
+      "category": "productivity",
+      "install_command": "npx",
+      "default_args": ["-y", "mcp-apple-notes"],
+      "default_env": {},
+      "homepage": "https://github.com/nicepkg/mcp-apple-notes",
+      "tool_count": 4
+    },
+    {
+      "id": "trello",
+      "name": "Trello",
+      "description": "Trello board management — cards, lists, boards, labels, and team collaboration.",
+      "icon": null,
+      "initials": "TR",
+      "initials_color": "#0052cc",
+      "badge": "community",
+      "category": "productivity",
+      "install_command": "npx",
+      "default_args": ["-y", "mcp-trello"],
+      "default_env": {
+        "TRELLO_API_KEY": "",
+        "TRELLO_TOKEN": ""
+      },
+      "homepage": "https://github.com/nicepkg/mcp-trello",
+      "tool_count": 8
+    },
+    {
+      "id": "jira",
+      "name": "Jira",
+      "description": "Atlassian Jira project tracking — issues, projects, sprints, and workflows.",
+      "icon": null,
+      "initials": "JR",
+      "initials_color": "#0052cc",
+      "badge": "community",
+      "category": "productivity",
+      "install_command": "npx",
+      "default_args": ["-y", "mcp-jira"],
+      "default_env": {
+        "JIRA_HOST": "",
+        "JIRA_EMAIL": "",
+        "JIRA_API_TOKEN": ""
+      },
+      "homepage": "https://github.com/nicepkg/mcp-jira",
+      "tool_count": 8
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe",
+      "description": "Stripe payment processing — customers, charges, subscriptions, invoices, and products.",
+      "icon": null,
+      "initials": "ST",
+      "initials_color": "#635bff",
+      "badge": "official",
+      "category": "data",
+      "install_command": "npx",
+      "default_args": ["-y", "@stripe/mcp"],
+      "default_env": {
+        "STRIPE_SECRET_KEY": ""
+      },
+      "homepage": "https://github.com/stripe/agent-toolkit",
+      "tool_count": 12
+    },
+    {
+      "id": "shopify",
+      "name": "Shopify",
+      "description": "Shopify store management — products, orders, customers, inventory, and analytics.",
+      "icon": null,
+      "initials": "SH",
+      "initials_color": "#96bf48",
+      "badge": "community",
+      "category": "data",
+      "install_command": "npx",
+      "default_args": ["-y", "@shopify/dev-mcp"],
+      "default_env": {},
+      "homepage": "https://github.com/nicepkg/mcp-shopify",
+      "tool_count": 8
+    },
+    {
+      "id": "snowflake",
+      "name": "Snowflake",
+      "description": "Snowflake data warehouse — SQL queries, schema inspection, and data operations.",
+      "icon": null,
+      "initials": "SF",
+      "initials_color": "#29b5e8",
+      "badge": "community",
+      "category": "data",
+      "install_command": "npx",
+      "default_args": ["-y", "mcp-snowflake"],
+      "default_env": {
+        "SNOWFLAKE_ACCOUNT": "",
+        "SNOWFLAKE_USER": "",
+        "SNOWFLAKE_PASSWORD": ""
+      },
+      "homepage": "https://github.com/nicepkg/mcp-snowflake",
+      "tool_count": 4
+    },
+    {
+      "id": "bigquery",
+      "name": "BigQuery",
+      "description": "Google BigQuery — SQL queries, dataset management, table operations, and analytics.",
+      "icon": null,
+      "initials": "BQ",
+      "initials_color": "#669df6",
+      "badge": "community",
+      "category": "data",
+      "install_command": "npx",
+      "default_args": ["-y", "mcp-bigquery"],
+      "default_env": {
+        "GOOGLE_APPLICATION_CREDENTIALS": ""
+      },
+      "homepage": "https://github.com/nicepkg/mcp-bigquery",
+      "tool_count": 4
+    },
+    {
+      "id": "airtable",
+      "name": "Airtable",
+      "description": "Airtable database — bases, tables, records, views, and field management.",
+      "icon": null,
+      "initials": "AT",
+      "initials_color": "#18bfff",
+      "badge": "community",
+      "category": "data",
+      "install_command": "npx",
+      "default_args": ["-y", "mcp-airtable"],
+      "default_env": {
+        "AIRTABLE_API_KEY": ""
+      },
+      "homepage": "https://github.com/nicepkg/mcp-airtable",
+      "tool_count": 6
+    },
+    {
+      "id": "time",
+      "name": "Time",
+      "description": "Time and timezone utilities — current time, conversions, duration calculations.",
+      "icon": null,
+      "initials": "TM",
+      "initials_color": "#6b7280",
+      "badge": "official",
+      "category": "utility",
+      "install_command": "uvx",
+      "default_args": ["mcp-server-time"],
+      "default_env": {},
+      "homepage": "https://github.com/modelcontextprotocol/servers",
+      "tool_count": 2
+    },
+    {
+      "id": "weather",
+      "name": "Weather (NWS)",
+      "description": "US National Weather Service — forecasts, alerts, and current conditions by location.",
+      "icon": null,
+      "initials": "WX",
+      "initials_color": "#0ea5e9",
+      "badge": "community",
+      "category": "utility",
+      "install_command": "npx",
+      "default_args": ["-y", "mcp-server-weather"],
+      "default_env": {},
+      "homepage": "https://github.com/modelcontextprotocol/servers",
+      "tool_count": 2
+    },
+    {
+      "id": "openweathermap",
+      "name": "OpenWeatherMap",
+      "description": "Global weather data — current conditions, forecasts, air quality, geocoding.",
+      "icon": null,
+      "initials": "OW",
+      "initials_color": "#eb6e4b",
+      "badge": "community",
+      "category": "utility",
+      "install_command": "npx",
+      "default_args": ["-y", "mcp-openweathermap"],
+      "default_env": {
+        "OPENWEATHERMAP_API_KEY": ""
+      },
+      "homepage": "https://github.com/nicepkg/mcp-openweathermap",
+      "tool_count": 4
+    },
+    {
+      "id": "dalle",
+      "name": "DALL-E",
+      "description": "OpenAI DALL-E image generation — create, edit, and vary images from text prompts.",
+      "icon": null,
+      "initials": "DE",
+      "initials_color": "#10a37f",
+      "badge": "community",
+      "category": "ai_ml",
+      "install_command": "npx",
+      "default_args": ["-y", "mcp-dall-e"],
+      "default_env": {
+        "OPENAI_API_KEY": ""
+      },
+      "homepage": "https://github.com/nicepkg/mcp-dall-e",
+      "tool_count": 3
+    },
+    {
+      "id": "stability-ai",
+      "name": "Stability AI",
+      "description": "Stability AI image generation — Stable Diffusion models for text-to-image creation.",
+      "icon": null,
+      "initials": "SA",
+      "initials_color": "#7c3aed",
+      "badge": "community",
+      "category": "ai_ml",
+      "install_command": "npx",
+      "default_args": ["-y", "mcp-stability-ai"],
+      "default_env": {
+        "STABILITY_API_KEY": ""
+      },
+      "homepage": "https://github.com/nicepkg/mcp-stability-ai",
+      "tool_count": 2
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify",
+      "description": "Spotify music control — playback, playlists, search, library management.",
+      "icon": null,
+      "initials": "SP",
+      "initials_color": "#1db954",
+      "badge": "community",
+      "category": "utility",
+      "install_command": "npx",
+      "default_args": ["-y", "mcp-spotify"],
+      "default_env": {
+        "SPOTIFY_CLIENT_ID": "",
+        "SPOTIFY_CLIENT_SECRET": "",
+        "SPOTIFY_REDIRECT_URI": "http://localhost:8888/callback"
+      },
+      "homepage": "https://github.com/nicepkg/mcp-spotify",
+      "tool_count": 8
+    },
+    {
+      "id": "youtube-transcript",
+      "name": "YouTube Transcript",
+      "description": "YouTube video transcription — extract captions and transcripts from any YouTube video.",
+      "icon": null,
+      "initials": "YT",
+      "initials_color": "#ff0000",
+      "badge": "community",
+      "category": "utility",
+      "install_command": "npx",
+      "default_args": ["-y", "mcp-youtube-transcript"],
+      "default_env": {},
+      "homepage": "https://github.com/nicepkg/mcp-youtube-transcript",
+      "tool_count": 1
+    },
+    {
+      "id": "twitter",
+      "name": "Twitter / X",
+      "description": "Twitter/X social media — post tweets, search, read timelines, manage follows.",
+      "icon": null,
+      "initials": "TW",
+      "initials_color": "#1da1f2",
+      "badge": "community",
+      "category": "messaging",
+      "install_command": "npx",
+      "default_args": ["-y", "mcp-twitter"],
+      "default_env": {
+        "TWITTER_API_KEY": "",
+        "TWITTER_API_SECRET": "",
+        "TWITTER_ACCESS_TOKEN": "",
+        "TWITTER_ACCESS_SECRET": ""
+      },
+      "homepage": "https://github.com/nicepkg/mcp-twitter",
+      "tool_count": 6
+    }
+  ]
+}

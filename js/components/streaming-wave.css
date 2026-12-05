@@ -1,0 +1,67 @@
+/*
+ * Sprint 12.7 Phase 2 -- C5 Streaming Wave
+ * DESIGN-SPEC.md Section 11
+ */
+.streaming-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 0;
+    margin-top: 8px;
+}
+
+.streaming-wave {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    height: 18px;
+}
+
+.streaming-wave span {
+    display: inline-block;
+    width: 2px;
+    height: 18px;
+    background: #c4b5fd;
+    transform-origin: center;
+    animation:
+        wave-pulse 1.2s ease-in-out infinite,
+        wave-color 3.6s linear infinite;
+}
+
+.streaming-wave span:nth-child(1) { animation-delay: 0s, 0s; }
+.streaming-wave span:nth-child(2) { animation-delay: 0.11s, 0.72s; }
+.streaming-wave span:nth-child(3) { animation-delay: 0.22s, 1.44s; }
+.streaming-wave span:nth-child(4) { animation-delay: 0.33s, 2.16s; }
+.streaming-wave span:nth-child(5) { animation-delay: 0.44s, 2.88s; }
+
+@keyframes wave-pulse {
+    0%, 100% { transform: scaleY(0.3); }
+    50%      { transform: scaleY(1); }
+}
+
+@keyframes wave-color {
+    0%, 100% { background: #c4b5fd; }   /* purple */
+    33%      { background: #86efac; }   /* green */
+    66%      { background: #fdba74; }   /* orange */
+}
+
+.streaming-word {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--zinc-100);
+    transition: opacity 320ms cubic-bezier(0.34, 1.56, 0.64, 1),
+                transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.streaming-word::after {
+    content: "…";
+    margin-left: 2px;
+    color: var(--zinc-300);
+}
+
+.streaming-word[data-swapping="true"] {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.94);
+}
+
+/* Reduced-motion handled by F2 universal block */

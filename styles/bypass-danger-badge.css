@@ -1,0 +1,67 @@
+/* bypass-danger-badge.css -- scoped styles for the BYPASS persistent danger badge
+ * (C2 Slice F3).
+ *
+ * The badge sits on the mode selector while bypass (true yolo) is active and is
+ * itself the one-click exit to CODE. ROSE danger family (the project's ONE
+ * destructive family, via the shared --rose-* tokens; frontend-design sec.4) --
+ * bypass escalates WITHIN it (deeper --rose-500 border) rather than adding a
+ * second hue. Non-intrusive (spec sec.6): a compact pill, not a
+ * banner. Color is PAIRED with a warning glyph + text label + an explicit close
+ * glyph (universal-frontend-design-master sec.7: never signal by color alone).
+ */
+
+.bdb-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 26px;
+    padding: 0 9px;
+    border: 1px solid var(--rose-500);
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--rose-500) 16%, var(--zinc-900));
+    color: var(--rose-300);                    /* AA on the dark tinted fill */
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.bdb-badge:hover {
+    background: color-mix(in srgb, var(--rose-500) 26%, var(--zinc-900));
+    border-color: var(--rose-400);
+    color: color-mix(in srgb, var(--rose-300) 65%, #fff);  /* lighter-than-300 hover */
+}
+
+.bdb-icon {
+    font-size: 11px;
+    color: var(--rose-400);
+}
+
+.bdb-label {
+    line-height: 1;
+}
+
+/* The close glyph reads as "click to exit" -- reinforces the aria-label + tooltip. */
+.bdb-exit {
+    font-size: 10px;
+    opacity: 0.75;
+}
+
+.bdb-badge:hover .bdb-exit {
+    opacity: 1;
+}
+
+/* Visible, distinguishable focus ring (universal-frontend-design-master sec.7). */
+.bdb-badge:focus-visible {
+    outline: 2px solid var(--zinc-100);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bdb-badge {
+        transition-duration: 0ms;
+    }
+}

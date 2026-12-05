@@ -1,0 +1,41 @@
+# ============================================================
+# HyperRelay — Python Dependencies
+# ============================================================
+# Install: pip install -r requirements.txt
+# Python:  3.10+
+# ============================================================
+
+# --- Core ---
+pydantic>=2.0.0,<3.0.0       # Data validation, settings, schema (cap: v3 removes class-based Config still used in state_schema.py -- backlog FIX 2: migrate to ConfigDict)
+PyYAML>=6.0                  # YAML parsing (skill metadata, config)
+watchdog>=3.0.0              # File system watcher (skill hot-reload)
+
+# --- LLM Providers ---
+openai>=1.0.0                # OpenAI + xAI Grok + DeepSeek (OpenAI-compatible)
+google-generativeai>=0.4.0   # Google Gemini
+anthropic>=0.86.0            # Official Anthropic API SDK
+claude-agent-sdk>=0.1.50     # Claude Code autonomous agent runtime + MCP
+httpx[http2]>=0.27.0         # HTTP/2 client (general fallback streaming)
+httpx-sse>=0.4.0             # SSE client for streaming responses
+
+# --- Tools & Search ---
+tavily-python>=0.0.1         # Tavily web search integration
+langchain-text-splitters>=0.0.1  # RAG text chunking
+
+# --- Tokenization ---
+tiktoken>=0.7.0              # Exact token counting (Phase 1.1 — OpenAI + cl100k_base proxy)
+
+# --- File Engine ---
+diff-match-patch==20230430   # Time Travel Engine (reverse patching, checkpoints)
+
+# --- Telegram Bridge (optional — only needed for mobile remote control) ---
+python-telegram-bot>=21.0    # Telegram Bot API
+pyotp>=2.9.0                 # TOTP 2FA for Telegram auth
+qrcode[pil]>=7.4             # QR code generation for Telegram pairing
+
+# --- Testing (testtiers, ADR-130) ---
+pytest>=9.0.0                # the product suite (tests/)
+pytest-xdist>=3.8.0          # -n auto for the merge gate's product leg; serial without it
+
+# --- Dev and skill checks ---
+skills-ref==0.1.1            # the Agent Skills standard's own validator; tests/test_skills_ref_parity.py

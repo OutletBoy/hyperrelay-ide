@@ -1,0 +1,190 @@
+/*
+ * phone-sheet-controls.css -- the surface of every way out of a phone sheet.
+ *
+ * Plan: docs/PLANS/ide-phone/
+ *       2026-09-19-readaloud-8-no-sheet-closes-by-its-handle-and-the-test-cannot-fail.md
+ *
+ * The behaviour is js/components/phone-sheet-controls.js; this file is its
+ * pixels and its touch-action, and the motion classes of
+ * js/components/phone-sheet-motion.js (the last section). It is loaded right after phone-shell.css,
+ * which carries the sheet itself and was already over the size ceiling
+ * (CLAUDE.md sec-9). Every rule is scoped to [data-shell="phone"] or to a
+ * name this slice owns, so the desktop layout is untouched.
+ */
+
+/* >>> touch-action IS THE FIX, AND IT IS THE ONLY DECLARATION THAT CAN BE. <<<
+ *
+ * Left at its default, a browser is entitled to decide that a drag down the
+ * handle was somebody starting to scroll. It takes the gesture and fires
+ * pointercancel, which disarms the close, and the release then does nothing.
+ * MEASURED 2026-09-22 through Chrome's real input pipeline at 390x844:
+ * pointercancel arrived 16px into an 80px drag and the sheet stayed open;
+ * with this rule present the same drag ran to pointerup and closed it.
+ * (verification/2026-09-22-phonesheets-real-touch-drag-probe.py; the arm that
+ * keeps it honest is test_without_touch_action_a_real_drag_cannot_close.)
+ *
+ * The drag surfaces only. The BODY is a scroller and keeps native scrolling
+ * below -- taking that away would be a worse bug than the one this fixes.
+ * Nothing here is put on #hr-phone-sheet or .file-explorer themselves: a
+ * touch-action on an ancestor overrides its descendants, and the negative arm
+ * above works by putting the handle back to auto. */
+body.ide[data-shell="phone"] #hr-sheet-handle,
+body.ide[data-shell="phone"] #hr-files-sheet-handle,
+body.ide[data-shell="phone"] #hr-sheet-title,
+body.ide[data-shell="phone"] .exp-head {
+    touch-action: none;
+}
+
+body.ide[data-shell="phone"] #hr-sheet-body,
+body.ide[data-shell="phone"] .file-explorer .exp-body {
+    touch-action: pan-y;
+}
+
+/* The handle is a control now, so the keyboard can see where it is. */
+body.ide[data-shell="phone"] #hr-sheet-handle:focus-visible,
+body.ide[data-shell="phone"] #hr-files-sheet-handle:focus-visible {
+    outline: 2px solid var(--zinc-300);
+    outline-offset: -2px;
+    border-radius: 8px;
+}
+
+/* ---- the close button: the way out that needs no gesture at all -------- */
+
+.hr-sheet-close {
+    display: none;
+}
+
+body.ide[data-shell="phone"] .hr-sheet-close {
+    display: grid;
+    place-items: center;
+    width: var(--hr-phone-tap);
+    height: var(--hr-phone-tap);
+    padding: 0;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--zinc-400);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+body.ide[data-shell="phone"] #hr-sheet-close {
+    position: absolute;
+    top: 20px;
+    right: 4px;
+    z-index: 1;
+}
+
+body.ide[data-shell="phone"] .hr-sheet-close:active {
+    background: var(--zinc-850);
+    color: var(--zinc-100);
+}
+
+body.ide[data-shell="phone"] .hr-sheet-close:focus-visible {
+    outline: 2px solid var(--zinc-300);
+    outline-offset: -2px;
+}
+
+/* The title gives the button its room, so a long sheet name cannot run
+ * underneath it. */
+body.ide[data-shell="phone"] #hr-sheet-title {
+    padding-right: calc(var(--hr-phone-tap) + 8px);
+}
+
+/* ---- said once: the dimmed area outside a sheet has always closed it --- */
+
+#hr-sheet-hint {
+    display: none;
+}
+
+body.ide[data-shell="phone"] #hr-sheet-hint.is-showing {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0 16px 10px;
+    padding: 8px 8px 8px 12px;
+    border: 1px solid var(--zinc-800);
+    border-radius: 10px;
+    background: var(--zinc-900);
+    color: var(--zinc-400);
+    font: 500 12px/1.35 var(--sans);
+}
+
+body.ide[data-shell="phone"] #hr-sheet-hint-ok {
+    flex: none;
+    min-height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--zinc-700);
+    border-radius: 8px;
+    background: var(--zinc-850);
+    color: var(--zinc-200);
+    font: 600 12px/1 var(--sans);
+    cursor: pointer;
+}
+
+body.ide[data-shell="phone"] #hr-sheet-hint-ok:focus-visible {
+    outline: 2px solid var(--zinc-300);
+    outline-offset: -2px;
+}
+
+/* ---- motion: the sheet follows the finger and slides away ---------------
+ *
+ * Plan: docs/PLANS/ide-phone/
+ *       2026-09-22-sheetmotion-the-sheet-must-follow-the-finger-and-animate-closed.md
+ *
+ * phone-sheet-motion.js puts these classes on the moving sheet and on the
+ * dimmed backdrop. Only transform and opacity ever change, so a drag never
+ * touches layout. Every duration is a custom property here, so the one
+ * reduced-motion rule at the bottom turns the release animations off without
+ * touching anything else. The curve is the house modal curve (--motion-modal,
+ * styles/main.css), an ease-out. */
+body.ide[data-shell="phone"] .file-explorer,
+body.ide[data-shell="phone"] #hr-phone-sheet,
+body.ide[data-shell="phone"] #hr-phone-scrim {
+    --hr-sheet-close-ms: 200ms;
+    --hr-sheet-return-ms: 150ms;
+    --hr-sheet-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* The finger is down: nothing may lag the sheet behind it. */
+body.ide[data-shell="phone"] .file-explorer.hr-sheet-dragging,
+body.ide[data-shell="phone"] #hr-phone-sheet.hr-sheet-dragging {
+    transition: none;
+    will-change: transform;
+}
+
+body.ide[data-shell="phone"] #hr-phone-scrim.hr-sheet-dragging {
+    transition: none;
+}
+
+body.ide[data-shell="phone"] .file-explorer.hr-sheet-closing,
+body.ide[data-shell="phone"] #hr-phone-sheet.hr-sheet-closing {
+    transition: transform var(--hr-sheet-close-ms) var(--hr-sheet-ease);
+}
+
+body.ide[data-shell="phone"] #hr-phone-scrim.hr-sheet-closing {
+    transition: opacity var(--hr-sheet-close-ms) var(--hr-sheet-ease);
+}
+
+body.ide[data-shell="phone"] .file-explorer.hr-sheet-returning,
+body.ide[data-shell="phone"] #hr-phone-sheet.hr-sheet-returning {
+    transition: transform var(--hr-sheet-return-ms) var(--hr-sheet-ease);
+}
+
+body.ide[data-shell="phone"] #hr-phone-scrim.hr-sheet-returning {
+    transition: opacity var(--hr-sheet-return-ms) var(--hr-sheet-ease);
+}
+
+/* Reduced motion: the sheet still follows the finger -- that is the person
+ * moving it, not an animation -- but a release lands at once. */
+@media (prefers-reduced-motion: reduce) {
+    body.ide[data-shell="phone"] .file-explorer,
+    body.ide[data-shell="phone"] #hr-phone-sheet,
+    body.ide[data-shell="phone"] #hr-phone-scrim {
+        --hr-sheet-close-ms: 0ms;
+        --hr-sheet-return-ms: 0ms;
+    }
+}

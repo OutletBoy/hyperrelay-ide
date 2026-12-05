@@ -1,0 +1,58 @@
+/* Token Budget Bar -- Sprint 12.7 K6
+   Spec: docs/superpowers/specs/2026-05-25-k6-token-budget-bar-design.md
+   Source: Pinpals UI REDISGN IDEAS/HyperRelay IDE - Redesigned.html:130-171 */
+
+.token-budget {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 3px 10px;
+    border: 1px solid var(--zinc-800);
+    border-radius: 3px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    color: var(--zinc-500);
+    background: transparent;
+    line-height: 1.4;
+}
+
+.token-budget .tb-label {
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-size: 10px;
+    color: var(--zinc-500);
+}
+
+.token-budget .tb-track {
+    width: 64px;
+    height: 4px;
+    background: var(--zinc-800);
+    border-radius: 1px;
+    overflow: hidden;
+    position: relative;
+}
+
+.token-budget .tb-fill {
+    height: 100%;
+    background: var(--zinc-400);
+    border-radius: 1px;
+    transition: width var(--motion-hover), background-color var(--motion-hover);
+}
+
+.token-budget[data-state="warn"] .tb-fill { background: var(--rose-300); }
+.token-budget[data-state="danger"] .tb-fill { background: var(--rose-400); }
+
+.token-budget .tb-count {
+    color: var(--zinc-300);
+    font-variant-numeric: tabular-nums;
+}
+
+.token-budget .tb-count .of { color: var(--zinc-500); }
+
+/* Status bar variant -- borderless (DESIGN-SPEC line 1004) */
+.status-bar .token-budget {
+    border: 0;
+    padding: 1px 8px;
+    background: transparent;
+}

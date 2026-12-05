@@ -1,0 +1,509 @@
+/* ============================================================================
+ * Tool Result Card -- dedicated stylesheet for the Rebuild engine's tool
+ * execution renderer (js/components/tool-result-card.js).
+ *
+ * The card surface composes a header (icon + tool name + status chip), an
+ * optional input-snippet row, and a body that varies by state (loading /
+ * complete / failed) and by content shape (blank / short / collapsible).
+ * Tailwind utility classes still drive sizing and base color tones via the
+ * markup; this stylesheet owns the cross-cutting concerns: the design-token
+ * surface, animation timing, the expand affordance behavior, and the
+ * reduced-motion accessibility fallback.
+ * ============================================================================ */
+
+
+/* ----------------------------------------------------------------------------
+ * Design tokens.
+ *
+ * Centralized custom properties so timing, radius, and color-glow values stay
+ * coherent across the four card states. Tweaking a token here propagates to
+ * every rule below without per-class edits.
+ * ---------------------------------------------------------------------------- */
+
+.trc-card {
+    /* Geometry -- card outer padding + header gap are owned by Tailwind
+       utility classes in the JS render branch (p-3 / gap-2 / gap-3) so they
+       stay co-located with the markup; only radii are token-driven here. */
+    --trc-radius: 0.75rem;            /* card corner radius */
+    --trc-radius-inner: 0.375rem;     /* nested rows (input row, output blocks) */
+
+    /* Motion */
+    --trc-enter-duration: 220ms;
+    --trc-hover-duration: 200ms;
+    --trc-expand-duration: 220ms;
+    --trc-pulse-duration: 1600ms;
+    --trc-enter-easing: cubic-bezier(0.22, 1, 0.36, 1);  /* ease-out, gentle settle */
+    --trc-hover-easing: ease-out;
+
+    /* Hover lift */
+    --trc-hover-translate: -1px;
+
+    /* Typography */
+    --trc-title-size: 0.875rem;       /* 14px -- tool name */
+    --trc-title-weight: 600;
+    --trc-title-tracking: -0.01em;    /* slightly tightened */
+    --trc-meta-size: 0.625rem;        /* 10px -- status chip + expand summary */
+    --trc-body-size: 0.6875rem;       /* 11px -- mono output blocks */
+    --trc-body-leading: 1.5;
+    --trc-mono-stack: ui-monospace, "Fira Code", Consolas, Monaco, monospace;
+
+    /* Status-glow accents -- per-state shadow tint on hover */
+    --trc-glow-success: rgba(16, 185, 129, 0.10);   /* emerald 500 @ 10% */
+    --trc-glow-loading: rgba(56, 189, 248, 0.20);   /* sky 400    @ 20% */
+    --trc-glow-error:   rgba(244, 63, 94, 0.20);    /* rose 500   @ 20% */
+}
+
+
+/* ----------------------------------------------------------------------------
+ * Card surface.
+ *
+ * Base shell: rounded container with a transient hover lift. The lift is a
+ * 1px translate plus a soft shadow grow; subtle by design so a busy chat
+ * pane does not jitter when many cards are visible at once.
+ * ---------------------------------------------------------------------------- */
+
+.trc-card {
+    /* will-change keeps the compositor primed for the hover lift; cleared
+       implicitly when the card leaves the viewport. */
+    will-change: transform, box-shadow;
+    border-radius: var(--trc-radius);
+    transition:
+        transform var(--trc-hover-duration) var(--trc-hover-easing),
+        box-shadow var(--trc-hover-duration) var(--trc-hover-easing),
+        border-color var(--trc-hover-duration) var(--trc-hover-easing);
+}
+
+.trc-card:hover {
+    transform: translateY(var(--trc-hover-translate));
+}
+
+
+/* ----------------------------------------------------------------------------
+ * Header row.
+ *
+ * Two-column flex: title cluster (icon + name) on the left, status chip on
+ * the right. The chip's color tone communicates state at a glance even when
+ * the body is collapsed.
+ * ---------------------------------------------------------------------------- */
+
+.trc-header {
+    column-gap: var(--trc-gap-loose);
+}
+
+.trc-title {
+    /* min-width: 0 lets the truncate utility on the name actually clamp when
+       the parent is a flex item -- without it, flex prevents the inner
+       overflow from triggering. */
+    min-width: 0;
+}
+
+.trc-name {
+    font-size: var(--trc-title-size);
+    font-weight: var(--trc-title-weight);
+    letter-spacing: var(--trc-title-tracking);
+}
+
+.trc-glyph {
+    /* Square icon plate; transitions accent color when state flips. */
+    transition: color var(--trc-hover-duration) var(--trc-hover-easing),
+                background-color var(--trc-hover-duration) var(--trc-hover-easing);
+}
+
+.trc-status {
+    /* Status chip: pill-shaped, mono caps, color-coded by state. */
+    font-size: var(--trc-meta-size);
+    font-family: var(--trc-mono-stack);
+    text-transform: uppercase;
+    letter-spacing: 0.075em;
+    transition: color var(--trc-hover-duration) var(--trc-hover-easing),
+                background-color var(--trc-hover-duration) var(--trc-hover-easing);
+}
+
+
+/* ----------------------------------------------------------------------------
+ * Body blocks.
+ *
+ * The input-snippet row, the output preview, and the full-output expand
+ * region. All three share the inner-radius token and a subtle border so the
+ * card visually nests its content.
+ * ---------------------------------------------------------------------------- */
+
+.trc-input-row,
+.trc-output,
+.trc-preview,
+.trc-full {
+    border-radius: var(--trc-radius-inner);
+    font-family: var(--trc-mono-stack);
+    line-height: var(--trc-body-leading);
+}
+
+.trc-output, .trc-preview, .trc-full {
+    font-size: var(--trc-body-size);
+    /* Overflow containment (2026-07-22): pre-wrap breaks only at whitespace,
+       so a long unbroken token (an absolute path, a URL) in tool output could
+       still widen the card. anywhere lets it break mid-token. */
+    overflow-wrap: anywhere;
+}
+
+
+/* ----------------------------------------------------------------------------
+ * Empty-state visuals.
+ *
+ * Two distinct empty treatments. Success-empty reads as "ran fine, returned
+ * nothing" -- a benign neutral; failed-empty reads as "errored without a
+ * diagnostic" -- a louder warning that the user should not skim past.
+ * Same dashed-border affordance, different tint and iconography.
+ * ---------------------------------------------------------------------------- */
+
+.trc-empty {
+    border-radius: var(--trc-radius-inner);
+    font-family: var(--trc-mono-stack);
+    /* italic + dashed border conveys "this is a notice, not actual output" */
+}
+
+
+/* ----------------------------------------------------------------------------
+ * Expand affordance.
+ *
+ * Long output collapses behind <details>. The summary row carries a chevron
+ * that rotates 90deg on open. Removing the native marker (Webkit + spec
+ * default) lets the chevron own the affordance and prevents the doubled
+ * triangle that browsers otherwise inject.
+ * ---------------------------------------------------------------------------- */
+
+.trc-expand summary {
+    list-style: none;
+}
+
+.trc-expand summary::-webkit-details-marker {
+    display: none;
+}
+
+.trc-expand summary::marker {
+    /* Belt-and-braces: spec marker for non-Webkit engines. */
+    display: none;
+    content: '';
+}
+
+.trc-expand summary i.fa-chevron-right {
+    transition: transform var(--trc-expand-duration) var(--trc-hover-easing);
+}
+
+.trc-expand[open] > summary i.fa-chevron-right {
+    transform: rotate(90deg);
+}
+
+.trc-full {
+    /* Smooth max-height + opacity transition on open/close.
+       max-height is bounded in markup; this rule animates the bounded value. */
+    transition:
+        max-height var(--trc-expand-duration) var(--trc-hover-easing),
+        opacity calc(var(--trc-expand-duration) - 20ms) var(--trc-hover-easing);
+}
+
+
+/* ----------------------------------------------------------------------------
+ * Per-state hover glows.
+ *
+ * Each state earns a distinct shadow-tint on hover, reinforcing the status
+ * chip color without relying on chip visibility (the chip shrinks below 480px
+ * chat-pane widths). The Tailwind utility `hover:shadow-lg` provides the
+ * shadow geometry; this rule colors it.
+ * ---------------------------------------------------------------------------- */
+
+.trc-card[data-state="complete"]:hover {
+    box-shadow: 0 8px 24px -8px var(--trc-glow-success);
+}
+
+.trc-card[data-state="loading"]:hover {
+    box-shadow: 0 8px 24px -8px var(--trc-glow-loading);
+}
+
+.trc-card[data-state="failed"]:hover {
+    box-shadow: 0 8px 24px -8px var(--trc-glow-error);
+}
+
+
+/* ----------------------------------------------------------------------------
+ * Animations.
+ *
+ * Defined once at top-level for clarity. The card mount uses trcEnter for a
+ * gentle slide-up + fade; the loading-state icon plate breathes via trcPulse
+ * to communicate work-in-flight without competing with the spinner glyph
+ * itself.
+ * ---------------------------------------------------------------------------- */
+
+@keyframes trcEnter {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes trcPulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.55; }
+}
+
+.trc-enter {
+    animation: trcEnter var(--trc-enter-duration) var(--trc-enter-easing) both;
+}
+
+.trc-card[data-state="loading"] .trc-glyph {
+    animation: trcPulse var(--trc-pulse-duration) ease-in-out infinite;
+}
+
+
+/* ----------------------------------------------------------------------------
+ * Q1 -- Clickable PATH chip
+ *
+ * The PATH variant of `.trc-param-row` carries the `.trc-path-chip` modifier
+ * plus role=button + tabindex=0 (composed in tool-result-card.js). The
+ * surrounding visual treatment promotes it from a static info row to an
+ * interactive button per ADR-004 design vocabulary:
+ *   - cursor: pointer to telegraph clickability
+ *   - hover: subtle bg + border lift (~150ms transition)
+ *   - :focus-visible: 2px sky-tinted halo (matches the loading-state
+ *     accent token already in scope so no new color is introduced)
+ *   - :active: a 1px translate + bg deepening to acknowledge the press
+ *   - prefers-reduced-motion fallback collapses the transitions to opacity
+ *
+ * Anti-aesthetic guards (per the contract):
+ *   - no underline-on-hover (chips are buttons, not links)
+ *   - no cursor flicker between keyboard focus and pointer hover
+ * ---------------------------------------------------------------------------- */
+
+.trc-path-chip {
+    cursor: pointer;
+    /* Compose with the Tailwind hover utility classes already on the row;
+       this rule owns transition coordination and the focus-visible halo. */
+    transition:
+        background-color 150ms var(--trc-hover-easing),
+        border-color 150ms var(--trc-hover-easing),
+        transform 120ms var(--trc-hover-easing),
+        box-shadow 150ms var(--trc-hover-easing);
+}
+
+.trc-path-chip:focus-visible {
+    outline: none;
+    /* Sky-tinted halo -- reuses the loading-state accent already in this
+       module's token set so the path-chip focus reads as part of the same
+       visual language. */
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.55);
+    border-color: rgba(56, 189, 248, 0.45);
+}
+
+.trc-path-chip:active {
+    background-color: rgba(0, 0, 0, 0.55);
+    transform: translateY(1px);
+}
+
+
+/* ----------------------------------------------------------------------------
+ * Param-row overflow containment (2026-07-22 fix).
+ *
+ * Long values (an absolute Windows path, a command, a URL) must never widen
+ * the card or the chat column -- at ANY pane width. Every rule here is
+ * container-relative by construction: min-width:0 lets flex children shrink
+ * below intrinsic width (the classic flex overflow cause was `shrink-0`
+ * value spans with no bound), and no rule carries a fixed pixel width.
+ *
+ * PATH values get a LEADING ellipsis: direction:rtl clips the START of the
+ * dirname so the filename end -- the informative part -- stays visible. The
+ * markup wraps the dirname text in <bdi dir="ltr"> so the path's internal
+ * character order is bidi-isolated (rtl on the span only moves the clip
+ * edge, never reorders segments). Full-path recovery: row title tooltip +
+ * selectable text + the data-trc-path payload.
+ * ---------------------------------------------------------------------------- */
+
+.trc-param-row {
+    /* Belt: even a mis-styled child can never paint past the row. */
+    overflow: hidden;
+}
+
+.trc-path-value {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: baseline;
+    overflow: hidden;
+}
+
+.trc-path-dir {
+    /* Absorbs all shrink first (the basename only clamps once the dirname
+       is fully collapsed). Leading ellipsis keeps the tail nearest the
+       filename visible. */
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    direction: rtl;
+    text-align: left;
+}
+
+.trc-path-base {
+    /* Never shrinks while the dirname still has width to give; clamps at
+       the row as a last resort for pathological basename lengths. */
+    flex: 0 0 auto;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.trc-param-wrap {
+    /* Non-path values (CMD / PATTERN / GLOB / QUERY / URL): wrap inside the
+       card instead of running off; anywhere permits mid-token breaks for
+       unbroken strings like URLs. */
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+
+/* ----------------------------------------------------------------------------
+ * Command titles (liveout part a; js/components/tool-card-title.js).
+ *
+ * A shell card's title is "Running: <label> -- 2m 14s". The words clamp to one
+ * line with an ellipsis; the elapsed time never shrinks, so at 390 px a long
+ * label is cut before the timer is ever pushed out of sight.
+ * ---------------------------------------------------------------------------- */
+
+.trc-cmd-title-wrap {
+    display: flex;
+    align-items: baseline;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.trc-cmd-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.trc-elapsed {
+    flex-shrink: 0;
+    white-space: pre;
+    font-size: var(--trc-meta-size);
+    font-family: var(--trc-mono-stack);
+    font-variant-numeric: tabular-nums;
+    color: rgb(161, 161, 170);        /* zinc 400 -- secondary to the words */
+}
+
+/* The command row: the first 120 characters, and a native disclosure that opens
+   the whole command in place. It wraps inside the card; it never widens it. */
+.trc-cmd-row {
+    align-items: flex-start;
+}
+
+.trc-cmd-more {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.trc-cmd-summary {
+    cursor: pointer;
+    list-style: none;
+    border-radius: var(--trc-radius-inner);
+}
+
+.trc-cmd-summary::-webkit-details-marker {
+    display: none;
+}
+
+.trc-cmd-summary:focus-visible {
+    outline: 2px solid rgba(56, 189, 248, 0.55);   /* the path chip's sky halo */
+    outline-offset: 2px;
+}
+
+.trc-cmd-toggle {
+    margin-left: 0.5em;
+    font-size: var(--trc-meta-size);
+    font-family: var(--trc-mono-stack);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: rgb(125, 211, 252);        /* sky 300 -- reads as an action, with its words */
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.trc-cmd-more[open] .trc-cmd-short,
+.trc-cmd-more[open] .trc-cmd-show,
+.trc-cmd-more:not([open]) .trc-cmd-hide {
+    display: none;
+}
+
+.trc-cmd-more[open] .trc-cmd-hide {
+    margin-left: 0;
+}
+
+.trc-cmd-full {
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.trc-cmd-empty {
+    font-style: italic;
+}
+
+
+/* ----------------------------------------------------------------------------
+ * Reduced motion.
+ *
+ * Honors `prefers-reduced-motion: reduce`. Eliminates translate-based
+ * transitions and animations; replaces them with opacity-only crossfades.
+ * The spinner glyph (FontAwesome `fa-spin`) is also stilled so users with
+ * vestibular sensitivity do not see continuous rotation while a tool runs.
+ * ---------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .trc-enter {
+        animation: none !important;
+    }
+
+    .trc-card {
+        transition: opacity 120ms linear !important;
+    }
+
+    .trc-card:hover {
+        transform: none !important;
+    }
+
+    .trc-card[data-state="loading"] .trc-glyph {
+        animation: none !important;
+    }
+
+    .trc-expand summary i.fa-chevron-right {
+        transition: none !important;
+    }
+
+    .trc-full {
+        transition: opacity 120ms linear !important;
+    }
+
+    .fa-spin {
+        animation: none !important;
+    }
+
+    /* Q1: collapse path-chip motion to opacity-only (no translate, no
+       transition spring). The focus halo is preserved because outlines are
+       essential accessibility affordance, not motion. */
+    .trc-path-chip {
+        transition: background-color 100ms linear, border-color 100ms linear !important;
+    }
+
+    .trc-path-chip:active {
+        transform: none !important;
+    }
+}

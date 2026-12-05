@@ -1,0 +1,193 @@
+/*
+ * settingslift S5: the "Defaults for <model>" panel -- Effort (spec C14),
+ * Longest reply, the More options fold of rare knobs, and Coming soon rows.
+ * Loaded after roster.css (index.html). Tokens: settings-tokens.css.
+ */
+
+.hr-roster-edit-sub {
+    font-size: 14px;
+}
+
+.hr-roster-edit-line {
+    margin: 2px 0 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--zinc-400);
+}
+
+.hr-roster-card-knobs .hr-roster-knob,
+.hr-roster-add-knobs .hr-roster-knob {
+    gap: 6px;
+    padding: 12px 0;
+}
+
+.hr-roster-knob-label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 13.5px;
+    font-weight: 500;
+}
+
+.hr-roster-knob-help,
+.hr-roster-knob-meaning,
+.hr-roster-knob-parked {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--zinc-400);
+}
+
+.hr-roster-knob-meaning {
+    color: var(--zinc-300);
+}
+
+.hr-roster-knob-small {
+    font-size: 12px;
+    color: var(--zinc-500);
+}
+
+.hr-roster-knob-reset {
+    min-height: var(--set-ctl-h);
+    border-radius: var(--set-radius-sm);
+}
+
+/* ---- C14 segmented control (Effort, Longest reply) ------------------- */
+
+.hr-roster-seg {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    max-width: 100%;
+    padding: 3px;
+    border: 1px solid var(--set-control-line);
+    border-radius: var(--set-radius);
+    background: var(--set-control);
+}
+
+.hr-roster-seg-btn {
+    min-height: calc(var(--set-ctl-h) - 8px);
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--set-radius-sm);
+    background: transparent;
+    color: var(--zinc-300);
+    font: 500 13px var(--sans);
+    cursor: pointer;
+}
+
+.hr-roster-seg-btn:hover {
+    color: var(--zinc-100);
+    background: var(--zinc-800);
+}
+
+.hr-roster-seg-btn[aria-checked="true"] {
+    background: var(--set-accent-strong);
+    color: var(--set-on-accent);
+    font-weight: 600;
+}
+
+.hr-roster-seg-btn[data-effort-default="1"]:not([aria-checked="true"]) {
+    text-decoration: underline dotted var(--zinc-500);
+    text-underline-offset: 4px;
+}
+
+.hr-roster-seg-btn:focus-visible {
+    outline: 2px solid var(--set-focus-ring);
+    outline-offset: 1px;
+}
+
+.hr-roster-reply-num {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.hr-roster-reply-num .hr-roster-knob-input {
+    width: 120px;
+    min-height: var(--set-ctl-h);
+}
+
+.hr-roster-knob[data-invalid="1"] [data-reply-help] {
+    color: var(--rose-300);
+}
+
+/* ---- on/off knobs: a track with a thumb, like the model-row switch ---- */
+
+.hr-roster-knob-switch {
+    position: relative;
+}
+
+.hr-roster-knob-switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--zinc-100);
+    transition: transform 0.15s ease;
+}
+
+.hr-roster-knob-switch[aria-checked="true"] {
+    background: var(--set-accent-strong);
+}
+
+.hr-roster-knob-switch[aria-checked="true"]::after {
+    transform: translateX(20px);
+}
+
+/* ---- Coming soon rows ---------------------------------------------- */
+
+.hr-roster-knob[data-knob-parked="1"] .hr-roster-knob-ctrl > :not([data-knob-state]) {
+    opacity: 0.55;
+}
+
+/* A parked switch is grey whatever it saved: violet means on and working.
+   The saved state is the word beside it (review ruling, S5 attempt 3). */
+.hr-roster-knob[data-knob-parked="1"] .hr-roster-knob-switch[aria-checked="true"] {
+    background: var(--zinc-600);
+}
+
+.hr-roster-knob-state {
+    font-size: 13px;
+    color: var(--zinc-300);
+}
+
+.hr-roster-knob[data-knob-parked="1"] [disabled] {
+    cursor: not-allowed;
+}
+
+/* ---- the More options fold inside the panel -------------------------- */
+
+.hr-roster-knob-more {
+    min-height: 52px;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.hr-roster-knob-more-body {
+    border-top: 0;
+}
+
+/* ---- the phone: every segment is a 44px touch target ------------------ */
+
+@media (max-width: 600px) {
+    .hr-roster-seg {
+        display: flex;
+        width: 100%;
+    }
+
+    .hr-roster-seg-btn {
+        flex: 1 1 auto;
+        min-height: var(--set-tap);
+        font-size: 14px;
+    }
+
+    .hr-roster-reply-num .hr-roster-knob-input {
+        font-size: 16px;
+        min-height: var(--set-tap);
+    }
+}

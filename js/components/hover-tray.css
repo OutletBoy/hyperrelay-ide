@@ -1,0 +1,131 @@
+/*
+ * Sprint 12.7 Phase 2 -- C3 Hover-Tray (canonical message affordance)
+ * DESIGN-SPEC.md Section 8
+ * Replaces: message-edit-pencil, message-copy-clipboard, message-regenerate-trigger
+ */
+.chat-turn {
+    /* hover-tray positions absolutely relative to the turn */
+    position: relative;
+}
+
+.hover-tray {
+    position: absolute;
+    top: 8px;
+    right: 0;
+    display: flex;
+    gap: 3px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--motion-hover);
+    background: rgba(13, 13, 15, 0.7);
+    backdrop-filter: blur(4px);
+    padding: 2px 4px;
+    border-radius: 4px;
+}
+
+.chat-turn:hover .hover-tray,
+.chat-turn:focus-within .hover-tray {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.hover-icon {
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--zinc-500);
+    cursor: pointer;
+    border-radius: 4px;
+    transform: translateY(-2px);
+    opacity: 0;
+    transition: opacity 220ms ease-out,
+                transform 220ms ease-out,
+                background-color var(--motion-hover),
+                color var(--motion-hover),
+                border-color var(--motion-hover);
+}
+
+.chat-turn:hover .hover-icon,
+.chat-turn:focus-within .hover-icon {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.chat-turn:hover .hover-icon:nth-child(1),
+.chat-turn:focus-within .hover-icon:nth-child(1) { transition-delay: 0ms; }
+.chat-turn:hover .hover-icon:nth-child(2),
+.chat-turn:focus-within .hover-icon:nth-child(2) { transition-delay: 30ms; }
+.chat-turn:hover .hover-icon:nth-child(3),
+.chat-turn:focus-within .hover-icon:nth-child(3) { transition-delay: 60ms; }
+
+.hover-icon:hover {
+    background: var(--zinc-850);
+    color: var(--zinc-200);
+    border-color: var(--zinc-800);
+}
+
+.hover-icon:focus-visible {
+    outline: 2px solid var(--zinc-400);
+    outline-offset: 2px;
+}
+
+.hover-icon svg {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Success feedback (sync-completion glyph swap) */
+.hover-icon[data-state="success"] {
+    color: var(--green-300);
+    border-color: rgba(134, 239, 172, 0.3);
+}
+
+.hover-icon[data-state="error"] {
+    color: var(--rose-300);
+    border-color: var(--rose-rule);
+}
+
+/* Async-start indicator (regenerate / fork) */
+.hover-icon[data-state="loading"] svg {
+    animation: spin 1.4s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* aria-live region (visually hidden) */
+.hover-tray-announce {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+/* prefers-reduced-motion: tray full-opacity at rest, no transitions */
+@media (prefers-reduced-motion: reduce) {
+    .hover-tray,
+    .hover-icon {
+        transition: none;
+    }
+    .hover-icon {
+        opacity: 1;
+        transform: none;
+    }
+    .hover-icon[data-state="loading"] svg {
+        animation: none;
+    }
+}

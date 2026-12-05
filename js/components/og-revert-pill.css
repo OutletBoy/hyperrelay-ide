@@ -1,0 +1,75 @@
+/* js/components/og-revert-pill.css
+ *
+ * Sprint 12.6 Slice 8 -- in-chat OG Revert pill.
+ *
+ * Static affordance rendered directly after a rewind anchor message
+ * once an OG Revert succeeds. Visual contract per spec section 5.4:
+ *
+ *   - Muted rose tone (lower saturation than the destructive primary
+ *     pill on the last user message), one font-size step smaller than
+ *     message body text.
+ *   - Counter-clockwise arrow glyph + textual label, separated by a
+ *     small inline gap.
+ *   - No cursor:pointer, no hover transform, no focus ring. The pill
+ *     is informational; it is not a button.
+ *   - role=status + aria-live=polite are owned by the JS sibling
+ *     (og-revert-pill.js) so the CSS file has no behavioral hooks
+ *     beyond the visual treatment.
+ *
+ * Position: mounted as the next sibling of the anchor message DOM node.
+ * The pill renders inline-flex on its own line; the top + bottom margins
+ * give it breathing room from adjacent chat rows without competing
+ * visually with message bubbles.
+ */
+
+.og-revert-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    margin: 0.5em 0 0.7em 0.25em;
+    padding: 0.2em 0.7em 0.2em 0.55em;
+
+    font-size: 0.78em;
+    font-family: inherit;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: 0.01em;
+
+    color: rgba(244, 113, 138, 0.88);
+    background-color: rgba(244, 113, 138, 0.07);
+    border: 1px solid rgba(244, 113, 138, 0.18);
+    border-radius: 999px;
+
+    cursor: default;
+    user-select: none;
+}
+
+.og-revert-pill-icon {
+    display: inline-flex;
+    width: 0.85em;
+    height: 0.85em;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+}
+
+.og-revert-pill-icon svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.og-revert-pill-text {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+/* Reduced-motion users: the pill has no animation by default, so the
+ * media query is a structural reminder rather than an override target.
+ * Listed here so future iterations that add a fade-in animation MUST
+ * declare a reduced-motion fallback in the same diff. */
+@media (prefers-reduced-motion: reduce) {
+    .og-revert-pill {
+        transition: none;
+    }
+}

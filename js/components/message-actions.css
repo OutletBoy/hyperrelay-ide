@@ -1,0 +1,144 @@
+/*
+ * Shared message-actions row. Desktop hover geometry is decision 5;
+ * phone always-visible geometry is decision 6.
+ */
+
+.hr-msg-actions {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 8px 0 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.hr-msg-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    color: var(--zinc-500);
+    cursor: pointer;
+}
+
+.hr-msg-action svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.hr-msg-action[data-state="success"] {
+    color: var(--green-300);
+}
+
+.hr-msg-action[data-state="error"] {
+    color: var(--rose-300);
+}
+
+.hr-msg-actions-announce {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+/* Decision 5: desktop 28px hover row. No pill, no border, muted at rest. */
+body:not([data-shell="phone"]) .hr-msg-actions {
+    gap: 8px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--motion-hover, 180ms ease-out);
+}
+
+body:not([data-shell="phone"]) .chat-turn:hover .hr-msg-actions,
+body:not([data-shell="phone"]) .chat-turn:focus-within .hr-msg-actions {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+body:not([data-shell="phone"]) .hr-msg-action {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    min-height: 28px;
+}
+
+body:not([data-shell="phone"]) .hr-msg-action:hover,
+body:not([data-shell="phone"]) .hr-msg-action:focus-visible,
+body:not([data-shell="phone"]) .hr-msg-action:active {
+    color: var(--zinc-200);
+}
+
+body:not([data-shell="phone"]) .hr-msg-action:active {
+    transform: scale(0.97);
+}
+
+body:not([data-shell="phone"]) .hr-msg-action:focus-visible {
+    outline: 2px solid var(--zinc-400);
+    outline-offset: 2px;
+}
+
+/* The shared row replaces the boxed hover-tray. copyTurn stays.
+ * Hide must beat .chat-turn:hover .hover-tray or the old tray is the
+ * desktop row again and the registry never reaches the screen. */
+.hover-tray,
+.chat-turn:hover .hover-tray,
+.chat-turn:focus-within .hover-tray {
+    display: none;
+}
+
+/* Decision 6: phone row is always visible, 36px targets, 12px gap. */
+body[data-shell="phone"] .hr-msg-actions {
+    gap: 12px;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+body[data-shell="phone"] .hr-msg-action {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    min-height: 36px;
+}
+
+body[data-shell="phone"] .hr-msg-action:hover,
+body[data-shell="phone"] .hr-msg-action:focus-visible,
+body[data-shell="phone"] .hr-msg-action:active {
+    color: var(--zinc-200);
+}
+
+body[data-shell="phone"] .hr-msg-action:focus-visible {
+    outline: 2px solid var(--zinc-400);
+    outline-offset: 2px;
+}
+
+body[data-shell="phone"] .hr-msg-action svg {
+    width: 18px;
+    height: 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body:not([data-shell="phone"]) .hr-msg-actions {
+        transition: none;
+    }
+    body:not([data-shell="phone"]) .hr-msg-action:active {
+        transform: none;
+    }
+}

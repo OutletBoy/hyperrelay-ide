@@ -1,0 +1,40 @@
+# Generated rulebooks. AgentsMdParityTests compares bytes against the
+# generator, which emits LF. Windows core.autocrlf must not rewrite them.
+AGENTS.md text eol=lf
+GEMINI.md text eol=lf
+# The compaction prompt's source-of-truth file. tests/test_compaction_prompt.py
+# compares its fenced blocks byte for byte against the prompt.py constants.
+docs/PLANS/ide-compaction/2026-09-23-compaction-prompt-v2.md text eol=lf
+
+# >>> merge strategies -- written by `relay.py mergedriver --write-attributes` from tools/cc-relay/merge-strategies.json; edit that file, not these lines
+TUTORIAL.md merge=mdstruct
+docs/Master-Project-Guide/loop/README.md merge=mdstruct
+docs/Master-Project-Guide/loop/bank-and-ledger.md merge=mdstruct
+docs/Master-Project-Guide/loop/cli-and-config.md merge=mdstruct
+docs/Master-Project-Guide/loop/dashboard.md merge=mdstruct
+docs/Master-Project-Guide/loop/disk.md merge=mdstruct
+docs/Master-Project-Guide/loop/git-guards.md merge=mdstruct
+docs/Master-Project-Guide/loop/github-backup.md merge=mdstruct
+docs/Master-Project-Guide/loop/job-cost.md merge=mdstruct
+docs/Master-Project-Guide/loop/merge-queue.md merge=mdstruct
+docs/Master-Project-Guide/loop/messages.md merge=mdstruct
+docs/Master-Project-Guide/loop/modelbench.md merge=mdstruct
+docs/Master-Project-Guide/loop/mods.md merge=mdstruct
+docs/Master-Project-Guide/loop/program-and-status.md merge=mdstruct
+docs/Master-Project-Guide/loop/runner.md merge=mdstruct
+docs/Master-Project-Guide/loop/seats-and-roster.md merge=mdstruct
+docs/Master-Project-Guide/loop/settings.md merge=mdstruct
+docs/Master-Project-Guide/loop/simulator.md merge=mdstruct
+docs/Master-Project-Guide/loop/speed.md merge=mdstruct
+docs/Master-Project-Guide/loop/tests.md merge=mdstruct
+docs/Master-Project-Guide/loop/tick.md merge=mdstruct
+docs/Master-Project-Guide/loop/watchers-and-liveness.md merge=mdstruct
+docs/Master-Project-Guide/rebuild/README.md merge=mdstruct
+docs/Master-Project-Guide/rebuild/architecture/directory-structure.md merge=mdstruct
+docs/Master-Project-Guide/rebuild/frontend/settings-registry.md merge=mdstruct
+docs/PLANS/IMPROVEMENTS.md merge=mdstruct
+docs/PLANS/README.md merge=mdstruct
+docs/PLANS/game-plans/LESSONS.md merge=mdstruct
+docs/RUNBOOK.md merge=mdstruct
+skills/hyperrelay-tutorial/SKILL-rebuild.md merge=mdstruct
+# <<< merge strategies

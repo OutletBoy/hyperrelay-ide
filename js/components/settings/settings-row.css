@@ -1,0 +1,697 @@
+/*
+ * settings-row.css -- the Settings row and what it sits in (settingslift S2).
+ *
+ * Spec: docs/superpowers/audits/2026-09-22/settingslift/spec.md C4, C5, C9,
+ * C13 and "## Revision 2"; the target is the AFTER frames of mockup-v2.html
+ * beside it. Loaded after settings-outcome.css (index.html); the group card,
+ * More options, the shelf, the empty state and the toast are in
+ * settings-groups.css.
+ *
+ * No colour, radius or spacing literal lives here: every value is a
+ * settings-tokens.css name or the July ramp in styles/main.css. Timings are
+ * July's five motion tokens. State is never colour alone: every pill carries
+ * a word and a glyph, a modified row carries "Changed" beside its bar.
+ */
+
+/* ---- C4 the row ------------------------------------------------------------ */
+
+.hr-setting-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--set-space-5);
+    row-gap: var(--set-space-2);
+    min-height: var(--set-row-min-h);
+    padding: var(--set-space-3) var(--set-space-5);
+    transition: background-color var(--motion-hover);
+}
+
+.hr-setting-row:hover {
+    background: var(--set-row-hover);
+}
+
+/* one hairline between rows, inset like the mockup */
+.hr-settings-card .hr-setting-row + .hr-setting-row::before,
+.hr-settings-more-body .hr-setting-row + .hr-setting-row::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: var(--set-space-5);
+    right: 0;
+    border-top: var(--set-hair);
+}
+
+/* changed from its default: a bar on the left edge, and the word "Changed" */
+.hr-setting-row[data-modified="1"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: var(--set-space-3);
+    bottom: var(--set-space-3);
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--zinc-400);
+}
+
+.hr-setting-copy {
+    min-width: 0;
+}
+
+.hr-setting-label-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px var(--set-space-2);
+}
+
+.hr-setting-label {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--zinc-100);
+}
+
+.hr-setting-status {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.hr-setting-status:empty {
+    display: none;
+}
+
+.hr-setting-help,
+.hr-setting-description {
+    margin-top: 2px;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--zinc-400);
+    white-space: normal;
+}
+
+.hr-setting-why {
+    margin-top: 2px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--zinc-300);
+}
+
+.hr-setting-more {
+    margin-top: var(--set-space-1);
+}
+
+.hr-setting-more-summary {
+    display: inline-block;
+    cursor: pointer;
+    list-style: none;
+    font-size: 13px;
+    color: var(--set-accent-text);
+}
+
+.hr-setting-more-summary::-webkit-details-marker {
+    display: none;
+}
+
+.hr-setting-more-body {
+    margin-top: var(--set-space-1);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--zinc-400);
+}
+
+/* disabled or parked: the words say why; the control looks as off as it is */
+.hr-setting-row[data-row-state] .hr-setting-label {
+    color: var(--zinc-300);
+}
+
+.hr-setting-control {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: var(--set-space-2);
+}
+
+.hr-setting-reset-slot {
+    display: inline-flex;
+}
+
+.hr-setting-reset-slot:empty {
+    display: none;
+}
+
+/* b1-fix: the voice control hosts the speech notes (diagnostics, language
+ * advice). They stack under the picker and wrap to its width. */
+.hr-setting-control:has(> .hr-speech-diagnostics, > .hr-speech-honesty, > .hr-speech-lang-absent) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--set-space-1);
+}
+
+.hr-setting-control > .hr-speech-diagnostics,
+.hr-setting-control > .hr-speech-honesty,
+.hr-setting-control > .hr-speech-lang-absent {
+    width: 0;
+    min-width: 100%;
+    margin: 0;
+}
+
+/* ---- C4 controls ------------------------------------------------------------ */
+
+.hr-setting-switch {
+    position: relative;
+    flex: none;
+    width: 40px;
+    height: 24px;
+    padding: 0;
+    border: 1px solid var(--zinc-500);
+    border-radius: var(--set-pill);
+    background: var(--zinc-700);
+    cursor: pointer;
+    transition: background-color var(--motion-hover), border-color var(--motion-hover);
+}
+
+.hr-setting-switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--zinc-300);
+    transition: transform var(--motion-base), background-color var(--motion-base);
+}
+
+/* on: violet, knob to the right -- position is the second cue */
+.hr-setting-switch[aria-checked="true"] {
+    background: var(--set-accent);
+    border-color: var(--set-accent);
+}
+
+.hr-setting-switch[aria-checked="true"]::after {
+    transform: translateX(16px);
+    background: var(--set-on-accent);
+}
+
+.hr-setting-select,
+.hr-setting-number,
+.hr-setting-secret-input {
+    height: var(--set-ctl-h);
+    padding: 0 var(--set-space-3);
+    background: var(--set-control);
+    border: 1px solid var(--set-control-line);
+    border-radius: var(--set-radius);
+    color: var(--zinc-100);
+    font-size: 13.5px;
+    transition: border-color var(--motion-hover);
+}
+
+.hr-setting-select {
+    width: 220px;
+    max-width: 100%;
+}
+
+.hr-setting-number {
+    width: 84px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.hr-setting-number[type="range"] {
+    width: 150px;
+    height: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    accent-color: var(--set-accent);
+}
+
+.hr-setting-number[aria-invalid="true"] {
+    border-color: var(--rose-300);
+    box-shadow: 0 0 0 3px var(--set-err-soft);
+}
+
+.hr-setting-select:hover:not(:disabled),
+.hr-setting-number:hover:not(:disabled) {
+    border-color: var(--zinc-500);
+}
+
+.hr-setting-fingerprint {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--zinc-300);
+}
+
+.hr-setting-pill {
+    font-size: 13px;
+    color: var(--zinc-300);
+}
+
+.hr-setting-control > .ri-lock-line {
+    color: var(--zinc-400);
+}
+
+/* ---- C13 buttons ------------------------------------------------------------- */
+
+.hr-set-btn,
+.hr-setting-action,
+.hr-setting-replace,
+.hr-setting-cancel {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: var(--set-ctl-h);
+    padding: 0 14px;
+    border: 1px solid transparent;
+    border-radius: var(--set-radius);
+    background: transparent;
+    color: var(--zinc-200);
+    font-size: 13.5px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color var(--motion-hover), border-color var(--motion-hover), transform var(--motion-press);
+}
+
+.hr-set-btn-secondary,
+.hr-setting-action,
+.hr-setting-replace,
+.hr-setting-cancel {
+    background: var(--zinc-800);
+    border-color: var(--zinc-600);
+    color: var(--zinc-100);
+}
+
+.hr-set-btn-secondary:hover:not(:disabled),
+.hr-setting-action:hover:not(:disabled),
+.hr-setting-replace:hover:not(:disabled),
+.hr-setting-cancel:hover:not(:disabled) {
+    background: var(--zinc-750);
+}
+
+.hr-set-btn-primary {
+    background: var(--set-accent-strong);
+    color: var(--set-on-accent);
+    font-weight: 600;
+}
+
+.hr-set-btn-primary:hover:not(:disabled) {
+    background: var(--set-accent-hover);
+}
+
+.hr-set-btn-ghost:hover:not(:disabled) {
+    background: var(--zinc-800);
+}
+
+.hr-set-btn-danger {
+    color: var(--rose-300);
+}
+
+.hr-set-btn:active:not(:disabled),
+.hr-setting-action:active:not(:disabled),
+.hr-setting-replace:active:not(:disabled),
+.hr-setting-cancel:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+/* the row's own Reset and the Retry: small ghost buttons */
+.hr-setting-reset-row,
+.hr-setting-retry {
+    height: 28px;
+    padding: 0 var(--set-space-2);
+    font-size: 13px;
+    color: var(--zinc-300);
+}
+
+/* a parked or unusable control must look off, and be off */
+.hr-setting-control button:disabled,
+.hr-setting-control select:disabled,
+.hr-setting-control input:disabled,
+.hr-set-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.hr-set-btn:focus-visible,
+.hr-setting-action:focus-visible,
+.hr-setting-replace:focus-visible,
+.hr-setting-cancel:focus-visible,
+.hr-setting-switch:focus-visible,
+.hr-setting-select:focus-visible,
+.hr-setting-number:focus-visible,
+.hr-setting-secret-input:focus-visible,
+.hr-setting-more-summary:focus-visible,
+.hr-settings-undo-btn:focus-visible {
+    outline: 2px solid var(--set-focus-ring);
+    outline-offset: 2px;
+}
+
+/* ---- C5 pills: a word and a glyph, sentence case ------------------------------ */
+
+.hr-set-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 22px;
+    padding: 0 9px;
+    border: 1px solid transparent;
+    border-radius: var(--set-pill);
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.hr-set-pill > i {
+    font-size: 12px;
+}
+
+.hr-set-pill[data-tone="ok"] {
+    color: var(--green-300);
+    background: var(--set-ok-soft);
+}
+
+.hr-set-pill[data-tone="err"] {
+    color: var(--rose-300);
+    background: var(--set-err-soft);
+}
+
+.hr-set-pill[data-tone="busy"],
+.hr-set-pill[data-tone="off"],
+.hr-set-pill[data-tone="tag"] {
+    color: var(--zinc-200);
+    background: var(--zinc-800);
+}
+
+.hr-set-pill[data-tone="later"] {
+    color: var(--zinc-300);
+    border: 1px dashed var(--zinc-500);
+}
+
+.hr-set-pill-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--zinc-300);
+    animation: dot-pulse 1.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* ---- C9 a save that failed: the reason, in words, with a Retry --------------- */
+
+.hr-setting-error {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: var(--set-space-1);
+    color: var(--rose-300);
+    font-size: 13px;
+    line-height: 1.45;
+    white-space: normal;
+}
+
+.hr-setting-error[hidden] {
+    display: none;
+}
+
+.hr-setting-error-text {
+    flex: 0 1 auto;
+    min-width: 0;
+    text-decoration: underline;
+    text-decoration-color: var(--rose-rule);
+    text-underline-offset: 3px;
+}
+
+/* ---- the phone (C4 phone form): one row, deliberately stacked ------------------ */
+
+.hr-settings-phone-rows .hr-setting-row {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--set-space-3) var(--set-space-4);
+    row-gap: var(--set-space-3);
+}
+
+/* a switch or a lock stays beside its label, as on the computer */
+.hr-settings-phone-rows .hr-setting-row[data-control-type="toggle"],
+.hr-settings-phone-rows .hr-setting-row[data-control-type="locked"] {
+    grid-template-columns: minmax(0, 1fr) auto;
+}
+
+/* level with the label, not with the middle of a two-line help */
+.hr-settings-phone-rows .hr-setting-row[data-control-type="toggle"] > .hr-setting-control,
+.hr-settings-phone-rows .hr-setting-row[data-control-type="locked"] > .hr-setting-control {
+    align-self: start;
+}
+
+.hr-settings-phone-rows .hr-setting-label {
+    font-size: 15px;
+}
+
+.hr-settings-phone-rows .hr-setting-help,
+.hr-settings-phone-rows .hr-setting-description {
+    font-size: 14px;
+}
+
+.hr-settings-phone-rows .hr-setting-row:not([data-control-type="toggle"]):not([data-control-type="locked"]) .hr-setting-control {
+    justify-content: flex-start;
+}
+
+.hr-settings-phone-rows .hr-setting-row:not([data-control-type="toggle"]) .hr-setting-select,
+.hr-settings-phone-rows .hr-setting-row:not([data-control-type="toggle"]) .hr-setting-secret-input {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+}
+
+.hr-settings-phone-rows .hr-setting-number[type="range"] {
+    flex: 1 1 auto;
+    width: auto;
+}
+
+/* "Not saved": beside a Reset and a switch the copy column is narrow, so the
+   reason takes the whole column and Retry drops under it, lined up with its
+   words (the button's own padding makes up the glyph's width). */
+.hr-settings-phone-rows .hr-setting-error {
+    flex-wrap: wrap;
+    row-gap: 0;
+}
+
+.hr-settings-phone-rows .hr-setting-error-text {
+    flex: 1 1 calc(100% - var(--set-space-6));
+}
+
+.hr-settings-phone-rows .hr-setting-retry {
+    margin-inline-start: var(--set-space-3);
+}
+
+/* a 44 px touch target around the 24 px switch */
+.hr-settings-phone-rows .hr-setting-switch::before {
+    content: "";
+    position: absolute;
+    inset: -10px -4px;
+}
+
+.hr-settings-phone-rows .hr-set-btn,
+.hr-settings-phone-rows .hr-setting-action {
+    min-height: var(--set-tap);
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    .hr-setting-row,
+    .hr-setting-switch,
+    .hr-setting-switch::after,
+    .hr-set-btn,
+    .hr-setting-action {
+        transition: none;
+    }
+
+    .hr-set-pill-dot {
+        animation: none;
+    }
+}
+
+/* ---- settingslift S7: Chats, sliders, saved-where, keyboard shortcuts ------- */
+
+/* where chats are saved: the folder and the count under the help line */
+.hr-setting-readout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--set-space-1) var(--set-space-3);
+    margin-top: var(--set-space-2);
+}
+
+.hr-setting-readout-path {
+    max-width: 100%;
+    padding: 2px var(--set-space-2);
+    background: var(--set-control);
+    border: var(--set-hair);
+    border-radius: var(--set-radius-sm);
+    color: var(--zinc-200);
+    font-family: var(--mono);
+    font-size: 12.5px;
+    overflow-wrap: anywhere;
+}
+
+.hr-setting-readout-count {
+    color: var(--zinc-400);
+    font-size: 13px;
+}
+
+/* what a row button just did, said on the row */
+.hr-setting-result {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--set-space-2);
+    margin-top: var(--set-space-2);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--zinc-300);
+}
+
+.hr-setting-result > i {
+    margin-top: 2px;
+}
+
+.hr-setting-result[data-tone="ok"] > i {
+    color: var(--green-300);
+}
+
+.hr-setting-result[data-tone="err"] {
+    color: var(--rose-300);
+}
+
+/* "Saved on this device" */
+.hr-setting-where {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--set-space-1);
+    margin-top: var(--set-space-1);
+    font-size: 12px;
+    color: var(--zinc-500);
+}
+
+/* a slider prints its value beside it */
+.hr-setting-slider-value {
+    min-width: 44px;
+    color: var(--zinc-200);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+/* keyboard shortcuts: a search box, then the list by kind */
+.hr-shortcuts {
+    display: flex;
+    flex-direction: column;
+    gap: var(--set-space-3);
+}
+
+.hr-shortcuts-search {
+    display: flex;
+    align-items: center;
+    gap: var(--set-space-2);
+    height: var(--set-ctl-h);
+    padding: 0 var(--set-space-3);
+    background: var(--set-control);
+    border: 1px solid var(--set-control-line);
+    border-radius: var(--set-radius);
+    color: var(--zinc-400);
+}
+
+.hr-shortcuts-search:focus-within {
+    border-color: var(--set-accent);
+    box-shadow: 0 0 0 2px var(--set-accent-soft-2);
+}
+
+.hr-shortcuts-search-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    outline: none;
+    color: var(--zinc-100);
+    font-size: 13.5px;
+}
+
+.hr-shortcuts-count {
+    margin: 0;
+    font-size: 12px;
+    color: var(--zinc-500);
+}
+
+.hr-shortcuts-kind-label {
+    margin: 0 0 var(--set-space-1);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--zinc-400);
+}
+
+.hr-shortcuts-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: var(--set-card);
+    border: var(--set-hair);
+    border-radius: var(--set-radius);
+}
+
+.hr-shortcut {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--set-space-3);
+    min-height: 44px;
+    padding: var(--set-space-2) var(--set-space-4);
+}
+
+.hr-shortcut + .hr-shortcut {
+    border-top: var(--set-hair);
+}
+
+.hr-shortcut-name {
+    min-width: 0;
+    font-size: 13.5px;
+    color: var(--zinc-200);
+    overflow-wrap: anywhere;
+}
+
+.hr-shortcut-keys {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 3px;
+}
+
+.hr-shortcut-key {
+    min-width: 24px;
+    padding: 2px 7px;
+    background: var(--set-raise);
+    border: 1px solid var(--zinc-600);
+    border-bottom-width: 2px;
+    border-radius: 6px;
+    color: var(--zinc-100);
+    font-family: var(--sans);
+    font-size: 12px;
+    text-align: center;
+}
+
+.hr-shortcut-plus {
+    font-size: 11px;
+    color: var(--zinc-500);
+}
+
+.hr-shortcuts-empty {
+    margin: 0;
+    padding: var(--set-space-4);
+    border: 1px dashed var(--zinc-600);
+    border-radius: var(--set-radius);
+    font-size: 13.5px;
+    color: var(--zinc-300);
+}

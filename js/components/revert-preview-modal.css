@@ -1,0 +1,630 @@
+/* js/components/revert-preview-modal.css
+ *
+ * Co-located styles for RevertPreviewModal. Layout, color tokens, and
+ * spacing come from the project's existing Tailwind utility classes
+ * applied in revert-preview-modal.js; this stylesheet handles the
+ * concerns Tailwind utilities cannot express cleanly:
+ *   - Entrance / exit transitions (scale + fade) with reduced-motion fallback
+ *   - Subtle hover lift on the primary action
+ *   - Custom scrollbar treatment for the payload list
+ *   - Screen-reader-only utility (sr-only) for the variant discriminator
+ *
+ * ASCII purity: no emoji, no smart quotes.
+ */
+
+/* ----------------------------------------------------------------------
+ * Root + panel transition
+ *
+ * The component toggles `.rpm-open` on the root after a single animation
+ * frame so the transition fires on insertion. Without `.rpm-open` the
+ * panel sits in the closed pose (scale 0.96, alpha 0); with it, the panel
+ * arrives at scale 1.0, alpha 1.
+ * -------------------------------------------------------------------- */
+
+.rpm-root {
+    opacity: 0;
+    transition: opacity 200ms ease-out;
+    will-change: opacity;
+}
+
+.rpm-root.rpm-open {
+    opacity: 1;
+}
+
+.rpm-panel {
+    transform: scale(0.96);
+    opacity: 0;
+    transition: transform 200ms cubic-bezier(0.2, 0.7, 0.2, 1.0),
+                opacity 200ms ease-out,
+                box-shadow 200ms ease-out;
+    will-change: transform, opacity;
+}
+
+.rpm-root.rpm-open .rpm-panel {
+    transform: scale(1.0);
+    opacity: 1;
+}
+
+/* ----------------------------------------------------------------------
+ * Buttons -- hover and focus polish
+ *
+ * Tailwind utility classes already cover the base color, padding, and
+ * focus-ring. Here we add the subtle scale lift on the primary action
+ * (ADR-004 design vocabulary -- responsive hover state on every
+ * interactive surface) and a gentle press feedback.
+ * -------------------------------------------------------------------- */
+
+.rpm-btn-primary {
+    transform: translateY(0);
+    transition-property: background-color, color, transform, box-shadow;
+    transition-duration: 160ms;
+    transition-timing-function: ease-out;
+}
+
+.rpm-btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px -4px rgba(34, 211, 238, 0.45);
+}
+
+.rpm-btn-primary:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px -2px rgba(34, 211, 238, 0.35);
+}
+
+.rpm-btn-ghost {
+    transition-property: background-color, color;
+    transition-duration: 140ms;
+    transition-timing-function: ease-out;
+}
+
+/* ----------------------------------------------------------------------
+ * File row -- a stable single-row scaffold today; the same row styles
+ * apply when Tasks 1B-2 and 1B-3 stack multiple rows in the body.
+ * -------------------------------------------------------------------- */
+
+.rpm-file-row {
+    transition: border-color 140ms ease-out, background-color 140ms ease-out;
+}
+
+.rpm-file-row:hover {
+    border-color: #4f4f57;
+    background-color: #111114;
+}
+
+.rpm-file-name {
+    /* The filename uses Tailwind's truncate utility for trailing ellipsis;
+     * the component swaps in middle-truncated text when the path exceeds
+     * the visible character budget. The combined behavior gives stable
+     * layout AND preserves the most identifying characters of the path. */
+    direction: ltr;
+}
+
+/* ----------------------------------------------------------------------
+ * Payload list scrollbar polish
+ *
+ * The body becomes scrollable when Tasks 1B-2/1B-3 stack > 6 rows. Today
+ * (Variant 4) it carries a single row, but the styling is in place so
+ * later variants inherit a coherent look.
+ * -------------------------------------------------------------------- */
+
+.rpm-body {
+    scrollbar-width: thin;
+    scrollbar-color: #3f3f46 #161618;
+}
+
+.rpm-body::-webkit-scrollbar {
+    width: 8px;
+}
+
+.rpm-body::-webkit-scrollbar-track {
+    background: #161618;
+}
+
+.rpm-body::-webkit-scrollbar-thumb {
+    background: #3f3f46;
+    border-radius: 4px;
+}
+
+.rpm-body::-webkit-scrollbar-thumb:hover {
+    background: #52525b;
+}
+
+/* ----------------------------------------------------------------------
+ * Screen-reader-only utility for the variant discriminator marker.
+ * Provides a stable testid anchor in the DOM without consuming visual
+ * space.
+ * -------------------------------------------------------------------- */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ----------------------------------------------------------------------
+ * Variant 1 (fork) -- payload header + preview rows
+ *
+ * The header carries the "Removes X messages..." sentence; preview
+ * rows itemize the first FORK_PREVIEW_LIMIT messages with a role badge
+ * and truncated text. Hover treatment matches the file-row family for
+ * internal consistency.
+ * -------------------------------------------------------------------- */
+
+.rpm-payload-header {
+    letter-spacing: -0.005em;
+}
+
+.rpm-fork-preview-row {
+    transition: border-color 140ms ease-out, background-color 140ms ease-out;
+}
+
+.rpm-fork-preview-row:hover {
+    border-color: #4f4f57;
+    background-color: #111114;
+}
+
+.rpm-fork-overflow {
+    /* Italic + muted; no hover treatment (it is a label, not a row). */
+    user-select: none;
+}
+
+/* ----------------------------------------------------------------------
+ * Variant 2 (rewind) -- non-revertable footer with expand/collapse
+ *
+ * The footer collapses to a single disclosure row by default. Clicking
+ * the toggle adds .rpm-expanded which animates the body open via a
+ * max-height transition (grid-rows would be cleaner but Safari support
+ * for `grid-template-rows: 0fr -> 1fr` lags Chromium and Firefox; the
+ * max-height fallback is widely supported and yields the same visual).
+ *
+ * Reduced-motion users get an instant show/hide instead of the height
+ * transition; aesthetic intent (reveal more detail on demand) is
+ * preserved without geometric motion.
+ * -------------------------------------------------------------------- */
+
+.rpm-non-revertable-body {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 220ms cubic-bezier(0.2, 0.7, 0.2, 1.0),
+                opacity 160ms ease-out;
+    will-change: max-height, opacity;
+}
+
+.rpm-non-revertable-footer.rpm-expanded .rpm-non-revertable-body {
+    /* Sized generously enough to accommodate the realistic upper bound
+     * for non-revertable entries in a single revert range (well under
+     * 20 rows in practice). Height-auto would be cleaner but breaks the
+     * transition; this ceiling is a pragmatic compromise. */
+    max-height: 320px;
+    opacity: 1;
+    overflow-y: auto;
+}
+
+.rpm-chevron {
+    transform: rotate(0deg);
+    transform-origin: center;
+    transition: transform 200ms cubic-bezier(0.2, 0.7, 0.2, 1.0);
+    will-change: transform;
+}
+
+.rpm-non-revertable-footer.rpm-expanded .rpm-chevron {
+    transform: rotate(90deg);
+}
+
+.rpm-non-revertable-row {
+    transition: border-color 140ms ease-out, background-color 140ms ease-out;
+}
+
+.rpm-non-revertable-row:hover {
+    border-color: #4f4f57;
+    background-color: #111114;
+}
+
+.rpm-rewind-empty {
+    /* Centered, muted, low visual weight -- the empty state is a calm
+     * acknowledgment that nothing remains to revert, not an error. */
+    user-select: none;
+}
+
+/* ----------------------------------------------------------------------
+ * Already-reverted footer (Variants 2, 3) -- spec section 7.11
+ *
+ * Mirrors the non-revertable footer's expand/collapse mechanism but
+ * uses calmer (gray) coloring instead of amber so the two footers do
+ * not visually compete when both render. The non-revertable footer
+ * surfaces something the user may want to act on (bash side effects);
+ * the already-reverted footer is purely informational.
+ * -------------------------------------------------------------------- */
+
+.rpm-already-reverted-body {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 220ms cubic-bezier(0.2, 0.7, 0.2, 1.0),
+                opacity 160ms ease-out;
+    will-change: max-height, opacity;
+}
+
+.rpm-already-reverted-footer.rpm-expanded .rpm-already-reverted-body {
+    max-height: 320px;
+    opacity: 1;
+    overflow-y: auto;
+}
+
+.rpm-already-reverted-footer.rpm-expanded .rpm-chevron {
+    transform: rotate(90deg);
+}
+
+.rpm-already-reverted-row {
+    transition: border-color 140ms ease-out, background-color 140ms ease-out;
+}
+
+.rpm-already-reverted-row:hover {
+    border-color: #4f4f57;
+    background-color: #111114;
+}
+
+/* ----------------------------------------------------------------------
+ * Loading state -- skeleton shimmer (spec section 4.4)
+ *
+ * The shimmer is a horizontal gradient sweep that runs across a
+ * placeholder bar. Reduced-motion users get a static muted bar and
+ * the "Computing changes..." label only -- the keyframe animation
+ * is suppressed.
+ * -------------------------------------------------------------------- */
+
+.rpm-loading-shimmer {
+    width: 80%;
+    height: 8px;
+    border-radius: 4px;
+    background: linear-gradient(
+        90deg,
+        #1f1f23 0%,
+        #2a2a30 40%,
+        #3a3a42 50%,
+        #2a2a30 60%,
+        #1f1f23 100%
+    );
+    background-size: 200% 100%;
+    animation: rpm-shimmer 1800ms ease-in-out infinite;
+    will-change: background-position;
+}
+
+@keyframes rpm-shimmer {
+    0%   { background-position: 100% 0; }
+    100% { background-position: -100% 0; }
+}
+
+/* ----------------------------------------------------------------------
+ * Error state (spec section 4.4)
+ *
+ * Calm presentation -- a single amber alert glyph + message. The
+ * Retry button picks up the .rpm-btn-primary hover lift below.
+ * -------------------------------------------------------------------- */
+
+.rpm-error-icon {
+    /* SVG renders at currentColor; the wrap controls the tint. */
+    line-height: 0;
+}
+
+.rpm-error-message {
+    /* Slightly tighter line-height than the body subtitle so the
+     * alert reads as a focused statement rather than prose. */
+    max-width: 320px;
+}
+
+/* ----------------------------------------------------------------------
+ * Confirming state -- inline spinner (spec section 4.5)
+ *
+ * The spinner spins via a CSS keyframe; reduced-motion users get a
+ * static dot indicator (the SVG renders without rotation). The label
+ * stays put either way.
+ * -------------------------------------------------------------------- */
+
+.rpm-spinner svg {
+    animation: rpm-rotate 1000ms linear infinite;
+    will-change: transform;
+    color: rgb(34 211 238);
+}
+
+@keyframes rpm-rotate {
+    0%   { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ----------------------------------------------------------------------
+ * Stat separator -- forward-slash between +N and -M for color-blind
+ * accessibility. The slash carries no opacity tricks; it is a visible
+ * monochrome anchor that disambiguates the two numbers regardless of
+ * the green/red color treatment.
+ * -------------------------------------------------------------------- */
+
+.rpm-stat-sep {
+    /* Slightly recessed weight so the slash reads as a separator rather
+     * than competing with the +N / -M numbers. */
+    opacity: 0.7;
+}
+
+/* ----------------------------------------------------------------------
+ * Action mode (Sprint 12.6 Slice 5) -- per-action template sections
+ *
+ * Action declaration line carries the body's primary copy. Anchor text
+ * preview frames the message text in a recessed surround so it reads
+ * as quoted reference content. Cannot-undo warning sits visually under
+ * the relevant section as an amber-tinted note (matching the existing
+ * non-revertable footer's amber semantic for "user-attention" items).
+ * File-list slot is invisible until populated by the parent's setter
+ * API; its emptiness is intentional in this slice.
+ * -------------------------------------------------------------------- */
+
+.rpm-action-payload {
+    /* Compact vertical rhythm so the action declaration + sections
+     * scan as a single block rather than a list of disjoint slabs. */
+    letter-spacing: -0.005em;
+}
+
+.rpm-action-payload-executing {
+    /* Atomic execute (spec section 12.9) -- body content stays visible
+     * for context but is gently muted so the footer's executing label
+     * carries the user's primary attention. */
+    opacity: 0.55;
+    pointer-events: none;
+    transition: opacity 160ms ease-out;
+}
+
+.rpm-action-declaration {
+    /* Slightly tighter line height than generic body copy so the
+     * single-sentence declaration reads as a focused statement. */
+    letter-spacing: -0.005em;
+}
+
+.rpm-anchor-preview-body {
+    /* Soft contrast against the modal background; the preview is a
+     * quoted reference, not a primary input surface. */
+    font-style: normal;
+    word-break: break-word;
+}
+
+.rpm-cannot-undo {
+    /* Amber framing mirrors the non-revertable footer treatment so the
+     * "needs attention" semantic stays consistent across all destructive
+     * warnings inside the modal. */
+    padding: 6px 0;
+}
+
+.rpm-cannot-undo-icon {
+    /* SVG glyph rendered at currentColor; amber tint inherited from the
+     * wrap. The icon's slight top-margin aligns its baseline with the
+     * first line of the warning text. */
+    line-height: 0;
+}
+
+.rpm-file-list-slot {
+    /* Phase C BUG-1-prime: the slot is the action-mode file-list mount
+     * point. buildActionPayload populates it inline with a
+     * `.file-list-container` carrying collated card rows when the
+     * payload supplies `affected_files`. Slice 6's eventual file-list
+     * component can still override the default by clearing the slot
+     * and injecting custom DOM via setFileListContent / setFileListNode.
+     * Flex-column layout gives the rows their stacked rhythm when the
+     * default render path is in effect AND keeps any externally
+     * injected container honest about its own internal layout. */
+    display: flex;
+    flex-direction: column;
+}
+
+.rpm-file-list-slot:empty {
+    /* Unpopulated slot collapses to zero geometry so the modal does
+     * not reserve dead space when no files are affected. */
+    display: none;
+}
+
+/* Inline file-list container -- emitted by buildFileListSlot when the
+ * action payload carries affected_files. The container is the layer
+ * BUG-1's `.rpm-root[data-destructive="true"] .file-list-container`
+ * rule paints with the rose ambient tint; the gap separates the
+ * stacked file rows. */
+.file-list-container {
+    width: 100%;
+}
+
+/* ----------------------------------------------------------------------
+ * Action mode -- destructive primary button (rose palette)
+ *
+ * OG Revert and Fork+Rewind use the destructive palette to communicate
+ * the irreversible nature of the action. The hover lift uses a rose
+ * tinted glow that parallels the cyan primary button's treatment.
+ * -------------------------------------------------------------------- */
+
+.rpm-btn-primary-destructive:hover {
+    box-shadow: 0 6px 14px -4px rgba(244, 63, 94, 0.5);
+}
+
+.rpm-btn-primary-destructive:active {
+    box-shadow: 0 2px 6px -2px rgba(244, 63, 94, 0.4);
+}
+
+.rpm-btn-primary-disabled {
+    /* Pre-load disabled state -- the button reads visually but does not
+     * respond to hover lift or pointer events. aria-disabled gates AT
+     * and keyboard activation; this rule gates the visual feedback. */
+    opacity: 0.5;
+    pointer-events: none;
+    cursor: not-allowed;
+}
+
+.rpm-btn-primary-disabled:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+/* ----------------------------------------------------------------------
+ * Action mode -- executing state spinner (spec section 12.9)
+ *
+ * Reuses the rpm-spinner keyframe + reduced-motion fallback declared
+ * above. The executing label sits inline with the spinner.
+ * -------------------------------------------------------------------- */
+
+.rpm-executing {
+    /* The executing surface replaces the entire footer row; padding
+     * matches the cancel/confirm pair so the modal height does not
+     * jitter on transition. */
+    padding: 0;
+}
+
+.rpm-executing-label {
+    /* Slightly muted label weight so the spinner's motion carries the
+     * primary visual emphasis. */
+    color: rgb(229 231 235);
+}
+
+/* ----------------------------------------------------------------------
+ * Reduced-motion fallback
+ *
+ * Users who request reduced motion get an opacity-only crossfade, no
+ * scale or translate animations. Aesthetic intent (gentle reveal) is
+ * preserved; vestibular comfort wins.
+ * -------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .rpm-root,
+    .rpm-panel,
+    .rpm-btn-primary,
+    .rpm-btn-ghost,
+    .rpm-file-row,
+    .rpm-fork-preview-row,
+    .rpm-non-revertable-row,
+    .rpm-non-revertable-body,
+    .rpm-already-reverted-row,
+    .rpm-already-reverted-body,
+    .rpm-chevron {
+        transition-duration: 0ms;
+    }
+
+    /* Loading skeleton -- static muted bar; no shimmer sweep. */
+    .rpm-loading-shimmer {
+        animation: none;
+        background: #2a2a30;
+    }
+
+    /* Confirming spinner -- static dot indicator; no rotation. */
+    .rpm-spinner svg {
+        animation: none;
+    }
+
+    /* Already-reverted footer -- instant show/hide instead of height
+     * transition (parallels the non-revertable footer fallback). */
+    .rpm-already-reverted-body {
+        transition: none;
+    }
+
+    .rpm-already-reverted-footer.rpm-expanded .rpm-already-reverted-body {
+        max-height: none;
+    }
+
+    .rpm-panel {
+        transform: none;
+    }
+
+    .rpm-root.rpm-open .rpm-panel {
+        transform: none;
+    }
+
+    .rpm-btn-primary:hover,
+    .rpm-btn-primary:active,
+    .rpm-btn-primary-destructive:hover,
+    .rpm-btn-primary-destructive:active {
+        transform: none;
+        box-shadow: none;
+    }
+
+    .rpm-action-payload-executing {
+        transition: none;
+    }
+
+    /* Non-revertable footer: reduced-motion users get an instant
+     * show/hide instead of the height transition. The disclosure
+     * still works; it just doesn't animate. */
+    .rpm-non-revertable-body {
+        transition: none;
+    }
+
+    .rpm-non-revertable-footer.rpm-expanded .rpm-non-revertable-body {
+        max-height: none;
+    }
+
+    .rpm-chevron,
+    .rpm-non-revertable-footer.rpm-expanded .rpm-chevron {
+        transition: none;
+    }
+
+    /* Keep an opacity transition so the modal still arrives gracefully,
+     * just without geometric motion. Spec ADR-004 carve-out: aesthetic
+     * intent is "stunning by default; accessible always". */
+    .rpm-root,
+    .rpm-panel {
+        transition-property: opacity;
+        transition-duration: 120ms;
+    }
+}
+
+/* ----------------------------------------------------------------------
+ * Phase C BUG-1 -- action-mode visual restoration (d1-2 reference)
+ *
+ * Three palette additions that lift the action modal from "plain text in
+ * a dark panel" to the rose-tinted, sectioned visual the LA's hands-on
+ * smoke called out as missing:
+ *
+ *   1. Destructive file rows -- when the action is destructive (OG Revert
+ *      / Fork+Rewind / Regenerate), the file-list rows shift to a soft
+ *      rose tint so the destructive nature reads at a glance.
+ *   2. Section rhythm -- the action payload's flex column gets a top
+ *      hairline above each non-leading section so the file list, anchor
+ *      preview, and warning callout feel like distinct panels rather
+ *      than stacked paragraphs.
+ *   3. Cannot-undo callout -- the warning gets a bordered amber surface
+ *      so it reads as an attention block, not a stray line of body copy.
+ *
+ * All three rules are scoped to the action-mode root so variant-mode
+ * surfaces (Sprint 12 Wave 1B legacy) are untouched.
+ * -------------------------------------------------------------------- */
+
+.rpm-root[data-destructive="true"] .file-list-row {
+    background-color: rgba(244, 63, 94, 0.06);
+    border-color: rgba(244, 63, 94, 0.22);
+}
+
+.rpm-root[data-destructive="true"] .file-list-row:hover {
+    background-color: rgba(244, 63, 94, 0.10);
+    border-color: rgba(244, 63, 94, 0.38);
+}
+
+.rpm-root[data-destructive="true"] .file-list-container {
+    background-color: rgba(244, 63, 94, 0.025);
+}
+
+/* Action payload section rhythm -- a single hairline at the top of every
+ * non-leading section so the stacked layout reads as distinct panels.
+ * The action-declaration line stays flush against the title; the rest
+ * pick up the separator. */
+.rpm-action-payload > :not(:first-child) {
+    padding-top: 12px;
+    border-top: 1px solid rgba(63, 63, 70, 0.55);
+}
+
+/* Cannot-undo callout -- destructive amber surface with bordered framing
+ * so the warning reads as an attention block rather than body copy. The
+ * existing icon + text layout stays; the wrap inherits the new surface. */
+.rpm-action-payload .rpm-cannot-undo {
+    background-color: rgba(245, 158, 11, 0.08);
+    border: 1px solid rgba(245, 158, 11, 0.30);
+    border-radius: 0.375rem;
+    padding: 8px 10px;
+}

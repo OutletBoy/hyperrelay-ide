@@ -1,0 +1,165 @@
+/*
+ * Sprint 12.7 Phase 1 -- S4 Editor Tab Bar
+ * DESIGN-SPEC.md Section 5
+ */
+.editor-pane {
+    grid-column: 4;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--zinc-900);
+    position: relative;
+}
+
+.editor-tabbar {
+    height: var(--tabbar-h);
+    display: flex;
+    align-items: center;
+    overflow-x: auto;
+    background: var(--zinc-950);
+    border-bottom: 1px solid var(--zinc-800);
+    flex-shrink: 0;
+}
+
+.editor-tab {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    font-size: 13px;
+    color: var(--zinc-400);
+    background: transparent;
+    border-right: 1px solid var(--zinc-800);
+    cursor: pointer;
+    transition: color var(--motion-hover), background-color var(--motion-hover);
+    user-select: none;
+}
+
+.editor-tab:hover {
+    color: var(--zinc-200);
+}
+
+.editor-tab.active {
+    color: var(--zinc-100);
+    background: var(--zinc-900);
+    border-top: 1px solid var(--zinc-200);
+}
+
+.editor-tab .tab-icon {
+    margin-right: 6px;
+    color: var(--zinc-500);
+}
+
+.editor-tab.active .tab-icon {
+    color: var(--zinc-300);
+}
+
+.editor-tab .tab-close {
+    margin-left: 8px;
+    width: 14px;
+    height: 14px;
+    display: grid;
+    place-items: center;
+    color: var(--zinc-600);
+    cursor: pointer;
+    border-radius: 2px;
+    transition: color var(--motion-hover), background-color var(--motion-hover);
+}
+
+.editor-tab .tab-close:hover {
+    color: var(--zinc-200);
+    background: var(--zinc-850);
+}
+
+.editor-tab-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 8px;
+}
+
+.editor-tab-actions .btn-save {
+    padding: 4px 10px;
+    background: var(--green-400);
+    color: var(--zinc-950);
+    border: none;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: background-color var(--motion-hover);
+}
+
+.editor-tab-actions .btn-save:hover {
+    background: var(--green-300);
+}
+
+.editor-modified-badge {
+    color: #facc15;
+    font-size: 11px;
+}
+
+.editor-diff-badge {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    font-size: 11px;
+    color: var(--zinc-200);
+    background: rgba(96, 165, 250, 0.15);
+    border: 1px solid rgba(96, 165, 250, 0.4);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.editor-breadcrumbs {
+    height: 28px;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--zinc-500);
+    background: var(--zinc-900);
+    border-bottom: 1px solid var(--zinc-800);
+    flex-shrink: 0;
+}
+
+.editor-breadcrumbs i {
+    margin-right: 8px;
+}
+
+.editor-body {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+/*
+ * Image / Binary viewer state styling. The `:not(.hidden)` qualifier is
+ * load-bearing: when `class="hidden"` is applied (image-viewer / binary-viewer
+ * hidden during text-file open), the rule does NOT match, leaving Tailwind's
+ * `.hidden { display: none }` to take effect. Without this qualifier (or with
+ * the same styling expressed as inline `style="display: flex"`), the inline
+ * declaration would win on CSS specificity over `.hidden` and the viewers
+ * would never hide, obscuring Monaco. See S4 file-viewer regression triage
+ * 2026-05-18.
+ */
+#image-viewer:not(.hidden) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--zinc-900);
+}
+
+#binary-viewer:not(.hidden) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--zinc-500);
+}

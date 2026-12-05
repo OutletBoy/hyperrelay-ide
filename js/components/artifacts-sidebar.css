@@ -1,0 +1,119 @@
+/* Sprint 12.7 Pre-K4 Item 3 -- Artifacts side window
+ * ===================================================
+ * Component-collocated stylesheet per CLAUDE.md sec9 ("Each component
+ * gets its own stylesheet. Global CSS = design tokens, resets, shared
+ * variables only.")
+ *
+ * Layout: flex row right of the chat drag-handle contains
+ *   [.chat-content (flex:1, min-width:0 post-R1; was 480px pre-61c5131)]
+ *   [.chat-artifact-splitter (4px draggable)]
+ *   [.artifacts-panel (flex member, clamped 320-720px)]
+ *
+ * Never uses fixed-or-absolute positioning -- LA Constraint #1 (no clipping).
+ * prefers-reduced-motion handling inherited from F2 universal block
+ * at styles/main.css:115-140 (no duplication here).
+ */
+
+.chat-and-artifact-wrapper {
+    display: flex;
+    flex-direction: row;
+    flex: 1 1 auto;
+    min-width: 0;       /* allow children to shrink below their content width */
+    height: 100%;
+    overflow: hidden;   /* contain children; no spill into siblings */
+}
+
+.chat-content {
+    flex: 1 1 auto;
+    min-width: 0;       /* LA revision 2026-05-22: chat shrinks freely so the
+                           artifact panel can always open and push the chat
+                           aside (was 480px narrow-viewport gate). */
+    min-height: 0;
+    overflow: hidden;   /* children scroll inside; container doesn't overflow */
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-artifact-splitter {
+    flex: 0 0 4px;
+    background: var(--surface-border, #2a2a2e);
+    cursor: col-resize;
+    position: relative; /* relative for focus-ring; never absolute */
+    transition: background-color 120ms ease-out;
+    user-select: none;
+}
+
+.chat-artifact-splitter:hover,
+.chat-artifact-splitter:focus-visible {
+    background: var(--accent-border, #4a4a52);
+    outline: none;
+}
+
+.chat-artifact-splitter:focus-visible::after {
+    content: "";
+    position: relative;     /* still in-flow; just a visual ring */
+    display: block;
+    box-shadow: 0 0 0 2px var(--focus-ring, #66f);
+    border-radius: 2px;
+}
+
+.chat-artifact-splitter.dragging {
+    background: var(--accent-active, #6a6a72);
+}
+
+.artifacts-panel {
+    flex: 0 0 auto;
+    width: 360px;       /* default; JS overrides at open-time per spec formula */
+    min-width: 320px;   /* clamp floor */
+    max-width: 720px;   /* clamp ceiling */
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: var(--panel-bg, #18181b);
+    border-left: 1px solid var(--surface-border, #2a2a2e);
+    transition: width 200ms ease-out;
+}
+
+.artifacts-panel.dragging {
+    transition: none;   /* live-resize during splitter drag */
+}
+
+.artifacts-panel.hidden,
+.artifacts-panel[hidden] {
+    display: none;
+}
+
+/* Sibling rule: when artifacts panel is hidden, the splitter is too. */
+.chat-and-artifact-wrapper.no-artifacts .chat-artifact-splitter {
+    display: none;
+}
+
+/* Sprint 12.7 HOTFIX-artifacts-toggle-color retry (LA verbatim 2026-05-22:
+ * "the articraft button is not turning purple at all any more. fix faild.")
+ *
+ * Prior attempt at 5d63497 used classList.add('bg-purple-600') but the
+ * #toggle-artifacts button keeps its .chip class, and chip.css:28-32
+ * declares `.chip[aria-pressed="true"] { background: var(--zinc-800) }`
+ * which is more specific than the Tailwind utility AND uses a CSS
+ * variable that overrides the utility's literal color.  Net effect:
+ * Tailwind bg-purple-600 was applied but instantly overridden to
+ * zinc-800 (gray) by the chip pressed state.
+ *
+ * Fix: explicit #toggle-artifacts[aria-pressed="true"] rule with
+ * higher selector specificity than the generic .chip[aria-pressed]
+ * AND inline color values (no Tailwind dependency).  Closed state
+ * inherits the default .chip styling (transparent background + zinc
+ * border) which renders as the user's "grayed out" expectation.
+ */
+#toggle-artifacts[aria-pressed="true"] {
+    background: rgb(147 51 234);      /* Tailwind purple-600 */
+    color: rgb(255 255 255);
+    border-color: rgb(192 132 252);    /* Tailwind purple-400 */
+}
+
+#toggle-artifacts[aria-pressed="true"]:hover {
+    background: rgb(126 34 206);       /* Tailwind purple-700 */
+    color: rgb(255 255 255);
+    border-color: rgb(192 132 252);
+}

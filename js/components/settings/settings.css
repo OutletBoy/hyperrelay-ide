@@ -1,0 +1,570 @@
+/* PF-3 desktop settings shell. Tokens only from styles/main.css :root. Spec section 6.
+ * PF-3b decision 3: 8px spacing scale via --hr-settings-space.
+ * settingslift S2: the row, pills, buttons, group card, fold, empty state and
+ * toast moved to settings-row.css. */
+
+.hr-settings-shell,
+.hr-settings-shell-root,
+.hr-settings-panel,
+.hr-settings-phone,
+.hr-setting-row,
+.hr-settings-surface-card {
+    --hr-settings-space: 8px;
+}
+
+.hr-settings-surface-card {
+    grid-column: 1 / -1;
+    margin-top: var(--hr-settings-space);
+    border: 1px solid var(--zinc-700);
+    border-radius: 8px;
+    background: var(--zinc-950);
+    overflow: hidden;
+}
+
+.hr-settings-surface-card-head {
+    padding: calc(var(--hr-settings-space) * 2);
+    border-bottom: 1px solid var(--zinc-800);
+}
+
+.hr-settings-surface-card-title {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--zinc-100);
+}
+
+.hr-setting-surface-host {
+    padding: calc(var(--hr-settings-space) * 2);
+}
+
+.hr-settings-surface-card-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--hr-settings-space);
+    padding: var(--hr-settings-space) calc(var(--hr-settings-space) * 2);
+    border-top: 1px solid var(--zinc-800);
+}
+
+
+/* >>> settingslift S1: the phone Settings sheet (spec C1/C2/C12 phone forms,
+ * Revision 2, and the LA's 2026-09-23 note that the section tiles were too
+ * big). Tokens only (settings-tokens.css); press, not hover; search pinned. */
+
+/* The sheet is full height: its top is the top of the screen, with no strip of
+ * dead IDE above it; its bottom still sits on the bar. The base rule
+ * (phone-shell.css, loaded after this file) has the same specificity, so this
+ * one names the dialog role to win. */
+body.ide[data-shell="phone"][data-sheet="settings"]:not([data-sheet="files"]) #hr-phone-sheet[role="dialog"] {
+    top: 0;
+    height: auto;
+    max-height: none;
+    padding-top: env(safe-area-inset-top, 0px);
+    border-top: 0;
+    border-radius: 0;
+    background: var(--set-canvas);
+}
+
+/* "Tap outside this panel" is not true of a sheet that has no outside. */
+body.ide[data-shell="phone"][data-sheet="settings"] #hr-sheet-hint.is-showing {
+    display: none;
+}
+
+.hr-settings-phone {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    height: 100%;
+}
+
+.hr-settings-phone-intro {
+    flex: none;
+    margin: 0;
+    padding: 0 var(--set-space-4) var(--set-space-3);
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--zinc-300);
+}
+
+.hr-settings-phone-search {
+    flex: none;
+    width: auto;
+    height: var(--set-tap);
+    margin: 0 var(--set-space-4) var(--set-space-3);
+    padding: 0 var(--set-space-4);
+    border: 1px solid var(--set-control-line);
+    border-radius: var(--set-radius);
+    background: var(--set-control);
+    color: var(--zinc-100);
+    font-family: var(--sans);
+    font-size: 16px;
+}
+
+.hr-settings-phone-search::placeholder {
+    color: var(--zinc-400);
+}
+
+.hr-settings-phone-search:focus {
+    outline: none;
+    border-color: var(--set-focus-ring);
+    box-shadow: 0 0 0 1px var(--set-focus-ring);
+}
+
+.hr-settings-phone-back-slot {
+    flex: none;
+}
+
+.hr-settings-phone-back {
+    display: flex;
+    align-items: center;
+    gap: var(--set-space-2);
+    width: 100%;
+    min-height: 52px;
+    padding: 0 var(--set-space-4);
+    border: 0;
+    background: transparent;
+    color: var(--set-ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 650;
+    text-align: left;
+}
+
+.hr-settings-phone-back-icon {
+    font-size: 20px;
+    color: var(--set-accent-text);
+}
+
+.hr-settings-phone .hr-settings-phone-reset {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--set-space-2);
+    width: 100%;
+    min-height: var(--set-tap);
+    margin-top: var(--set-space-2);
+    padding: 0 var(--set-space-4);
+    border: 1px solid var(--set-control-line);
+    border-radius: var(--set-radius);
+    background: transparent;
+    color: var(--rose-300);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.hr-settings-phone-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    padding: 0 var(--set-space-4) var(--set-space-4);
+}
+
+/* Level A: one card of small tiles -- 56 px rows, a 32 px icon tile, one line
+ * of help that never wraps. The tile is the whole row, so the tap target is
+ * the row (56 px), never the icon. */
+.hr-settings-phone-list {
+    border: var(--set-hair);
+    border-radius: var(--set-radius-lg);
+    background: var(--set-card);
+    overflow: hidden;
+}
+
+.hr-settings-phone-cell {
+    display: flex;
+    align-items: center;
+    gap: var(--set-space-3);
+    width: 100%;
+    min-height: 56px;
+    padding: var(--set-space-2) var(--set-space-3);
+    border: 0;
+    border-bottom: var(--set-hair);
+    background: transparent;
+    color: var(--zinc-100);
+    text-align: left;
+}
+
+.hr-settings-phone-list > .hr-settings-phone-cell:last-child {
+    border-bottom: 0;
+}
+
+.hr-settings-phone-cell-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--set-radius-sm);
+    background: var(--set-accent-soft);
+    color: var(--set-accent-text);
+    font-size: 17px;
+}
+
+.hr-settings-phone-cell-copy {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--set-space-1) / 2);
+}
+
+.hr-settings-phone-cell-label {
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--set-ink);
+}
+
+.hr-settings-phone-cell-blurb {
+    overflow: hidden;
+    font-size: 12.5px;
+    line-height: 1.35;
+    color: var(--zinc-400);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.hr-settings-phone-chevron {
+    flex: none;
+    font-size: 18px;
+    color: var(--zinc-500);
+}
+
+.hr-settings-phone-cell:active,
+.hr-settings-phone-back:active,
+.hr-settings-phone-hit:active {
+    transform: scale(0.98);
+    transition: transform var(--motion-press);
+}
+
+.hr-settings-phone .hr-settings-search-summary {
+    margin: var(--set-space-1) 0 var(--set-space-3);
+    font-size: 13.5px;
+    color: var(--zinc-300);
+}
+
+.hr-settings-phone-matching {
+    margin: var(--set-space-4) 0 var(--set-space-2);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--zinc-100);
+}
+
+.hr-settings-phone-hit {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--set-space-1) / 2);
+    width: 100%;
+    min-height: 44px;
+    padding: var(--set-space-2) 0;
+    border: 0;
+    border-bottom: var(--set-hair);
+    background: transparent;
+    color: var(--zinc-100);
+    text-align: left;
+}
+
+.hr-settings-phone-hit-path {
+    font-size: 12px;
+    color: var(--zinc-400);
+}
+
+/* <<< settingslift S1 */
+
+.hr-settings-phone-rows {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--hr-settings-space) * 2);
+    padding: calc(var(--hr-settings-space) * 2);
+}
+
+.hr-settings-row-flash {
+    background: var(--zinc-700);
+    transition: background 800ms ease-out;
+}
+
+body.ide[data-shell="phone"] .hr-settings-phone .hr-setting-row:hover {
+    background: transparent;
+}
+
+body.ide[data-shell="phone"] #settings-undo-toast {
+    left: 16px;
+    right: 16px;
+    width: auto;
+    transform: none;
+    bottom: calc(var(--hr-phone-bar-h) + var(--hr-phone-safe-b) + 12px);
+}
+
+body.ide[data-shell="phone"][data-sheet="settings"] #hr-sheet-body {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+body.ide[data-shell="phone"][data-sheet="settings"] #hr-phone-sheet {
+    overflow: hidden;
+}
+
+/* sf-1 roster cards (the S4 key list lives in api-keys.css) ---------- */
+
+.hr-roster {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--hr-settings-space) * 2);
+}
+
+.hr-roster-list {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--hr-settings-space) * 2);
+}
+
+.hr-roster-card,
+.hr-roster-add-form {
+    background: var(--zinc-850, #27272a);
+    border: 1px solid var(--zinc-700);
+    border-left: 3px solid var(--zinc-500);
+    border-radius: 8px;
+    padding: calc(var(--hr-settings-space) * 2);
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--hr-settings-space) * 2);
+}
+
+.hr-roster-card.is-disabled {
+    opacity: 0.6;
+}
+
+.hr-roster-card-head {
+    display: flex;
+    align-items: center;
+    gap: var(--hr-settings-space);
+    flex-wrap: wrap;
+}
+
+.hr-roster-card-title,
+.hr-roster-add-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--zinc-100);
+    margin: 0;
+    flex: 1;
+}
+
+.hr-roster-card-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: var(--hr-settings-space);
+    font-size: 12px;
+    color: var(--zinc-300);
+}
+
+.hr-roster-status-label {
+    display: block;
+    color: var(--zinc-500);
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.hr-roster-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.hr-roster-field-label {
+    font-size: 12px;
+    color: var(--zinc-400);
+}
+
+.hr-roster-select,
+.hr-roster-input,
+.hr-roster-knob-input,
+.hr-roster-knob-select,
+.hr-roster-knob-text,
+.hr-roster-free-text {
+    min-height: 44px;
+    padding: 0 calc(var(--hr-settings-space) * 1.5);
+    background: var(--zinc-900);
+    border: 1px solid var(--zinc-700);
+    border-radius: 6px;
+    color: var(--zinc-100);
+    font-size: 13px;
+}
+
+/* A number box showing "Model default" is wide enough to show all of it
+   (Chrome sizes a number box with a small max to its digits). */
+.hr-roster-knob-input[placeholder] {
+    min-width: 9.5em;
+}
+
+.hr-roster-knob-text {
+    min-height: 72px;
+    padding: var(--hr-settings-space);
+    resize: vertical;
+}
+
+.hr-roster-btn,
+.hr-roster-icon-btn,
+.hr-roster-drag,
+.hr-roster-knob-reset,
+.hr-roster-knob-override {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 calc(var(--hr-settings-space) * 2);
+    border-radius: 6px;
+    border: 1px solid var(--zinc-600);
+    background: var(--zinc-800);
+    color: var(--zinc-100);
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.hr-roster-btn-primary {
+    background: var(--zinc-100);
+    color: var(--zinc-900);
+    border-color: var(--zinc-100);
+}
+
+.hr-roster-typed {
+    font-size: 12px;
+    color: var(--amber-400, #fbbf24);
+}
+
+/* sf-1b: help lines, the list-source note, and the Azure block. */
+.hr-roster-field-help,
+.hr-roster-list-note {
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--zinc-500);
+    margin: 4px 0 0;
+}
+
+.hr-roster-azure {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hr-settings-space);
+}
+
+.hr-roster-azure[hidden] {
+    display: none;
+}
+
+.hr-roster-azure [data-azure-load] {
+    align-self: flex-start;
+}
+
+.hr-roster-azure [data-azure-error] {
+    color: var(--rose-400, #fb7185);
+}
+
+.hr-roster-masked {
+    font-size: 12px;
+    color: var(--zinc-400);
+}
+
+.hr-roster-knob {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: var(--hr-settings-space);
+    border-top: 1px solid var(--zinc-800);
+}
+
+.hr-roster-knob-head {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--hr-settings-space);
+}
+
+.hr-roster-knob-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--zinc-200);
+}
+
+.hr-roster-knob-default,
+.hr-roster-knob-help {
+    font-size: 12px;
+    color: var(--zinc-500);
+    margin: 0;
+}
+
+.hr-roster-knob-ctrl {
+    display: flex;
+    align-items: center;
+    gap: var(--hr-settings-space);
+    flex-wrap: wrap;
+}
+
+.hr-roster-knob-error,
+.hr-roster-knob-warn {
+    font-size: 12px;
+    margin: 0;
+}
+
+.hr-roster-knob-error {
+    color: var(--rose-400, #fb7185);
+}
+
+.hr-roster-knob-warn {
+    color: var(--amber-400, #fbbf24);
+}
+
+.hr-roster-knob[data-invalid="1"] .hr-roster-knob-input {
+    border-color: var(--rose-500, #f43f5e);
+}
+
+.hr-roster-knob-switch {
+    width: 44px;
+    height: 24px;
+    min-height: 24px;
+    border-radius: 999px;
+    border: 0;
+    background: var(--zinc-600);
+    cursor: pointer;
+}
+
+.hr-roster-knob-switch[aria-checked="true"] {
+    background: var(--zinc-200);
+}
+
+.hr-roster-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+
+.hr-roster-new-key {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hr-settings-space);
+}
+
+@media (max-width: 480px) {
+    .hr-roster-card-meta {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Sub-headings inside the Coming-later shelf (sf-2), e.g. "Legacy summarizer". */
+.hr-settings-shelf-group {
+    margin-top: calc(var(--hr-settings-space) * 2);
+    padding-top: calc(var(--hr-settings-space) * 1.5);
+    border-top: 1px solid var(--zinc-800);
+}
+
+.hr-settings-shelf-group-title {
+    margin: 0 0 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--zinc-300);
+}
+
+.hr-settings-shelf-group-note {
+    margin: 0 0 var(--hr-settings-space);
+    font-size: 12px;
+    color: var(--zinc-500);
+}

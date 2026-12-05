@@ -1,0 +1,119 @@
+/*
+ * settings-outcome.css -- settingssave: what a save did, and the Usage & cost
+ * panel. Plan: docs/PLANS/done/ide-phone/2026-09-23-settingssave-every-setting-saves-for-real.md
+ *
+ * Colours come from settings-tokens.css and the zinc/rose ramp only; no colour
+ * literal in this file. A failed save is said in words ("Not saved: ..."), so
+ * the rose tint is never the only signal.
+ */
+
+/* A failed save's line lives with the row: settings-row.css (settingslift S2). */
+
+/* -- Usage & cost ------------------------------------------------------ */
+
+.hr-cost-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--set-space-3);
+}
+
+.hr-cost-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--set-space-3);
+}
+
+.hr-cost-scope,
+.hr-cost-later,
+.hr-cost-loading,
+.hr-cost-empty {
+    margin: 0;
+    font-size: 12px;
+    color: var(--zinc-400);
+}
+
+.hr-cost-error {
+    margin: 0;
+    font-size: 12px;
+    color: var(--rose-300);
+}
+
+.hr-cost-refresh {
+    min-height: var(--set-ctl-h);
+    padding: 0 var(--set-space-3);
+    border: 1px solid var(--set-control-line);
+    border-radius: var(--set-radius-sm);
+    background: transparent;
+    color: var(--zinc-200);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.hr-cost-refresh:hover {
+    background: var(--set-row-hover);
+}
+
+.hr-cost-refresh:focus-visible {
+    outline: 2px solid var(--set-focus-ring);
+    outline-offset: 2px;
+}
+
+.hr-cost-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+    gap: var(--set-space-2);
+}
+
+.hr-cost-stat {
+    padding: var(--set-space-3);
+    border: var(--set-hair);
+    border-radius: var(--set-radius);
+    background: var(--set-raise);
+}
+
+.hr-cost-stat-value {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--zinc-100);
+    font-variant-numeric: tabular-nums;
+}
+
+.hr-cost-stat-label {
+    margin-top: var(--set-space-1);
+    font-size: 12px;
+    color: var(--zinc-400);
+}
+
+.hr-cost-subhead {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--zinc-300);
+}
+
+.hr-cost-providers {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--set-space-1);
+}
+
+.hr-cost-provider {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: var(--set-space-3);
+    padding: var(--set-space-2) var(--set-space-3);
+    border-radius: var(--set-radius-sm);
+    background: var(--set-control);
+    font-size: 13px;
+    color: var(--zinc-300);
+    font-variant-numeric: tabular-nums;
+}
+
+.hr-cost-provider-name {
+    color: var(--zinc-100);
+    text-transform: capitalize;
+}

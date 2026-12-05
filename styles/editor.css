@@ -1,0 +1,119 @@
+/* ════════════════════════════════════════════════════════════════════
+   HEARTBEAT.md — Special file explorer styling
+   ════════════════════════════════════════════════════════════════════ */
+
+.explorer-heartbeat-file {
+    color: #f87171;
+    font-weight: 600;
+    text-shadow: 0 0 6px rgba(248, 113, 113, 0.4);
+    animation: heartbeat-pulse 2s ease-in-out infinite;
+}
+
+@keyframes heartbeat-pulse {
+    0%, 100% {
+        text-shadow: 0 0 6px rgba(248, 113, 113, 0.4);
+        opacity: 1;
+    }
+    50% {
+        text-shadow: 0 0 12px rgba(248, 113, 113, 0.7), 0 0 20px rgba(248, 113, 113, 0.3);
+        opacity: 0.9;
+    }
+}
+
+/* Phase 30: Explorer Highlight Animation */
+.file-explorer-highlight {
+    animation: explorer-glow 2s ease-out forwards;
+}
+
+@keyframes explorer-glow {
+    0% {
+        background: rgba(139, 92, 246, 0.3);
+        box-shadow: inset 0 0 8px rgba(139, 92, 246, 0.2);
+    }
+
+    70% {
+        background: rgba(139, 92, 246, 0.15);
+        box-shadow: inset 0 0 4px rgba(139, 92, 246, 0.1);
+    }
+
+    100% {
+        background: transparent;
+        box-shadow: none;
+    }
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   CONTEXT WHEEL - Token Usage Visualization (P0)
+   ════════════════════════════════════════════════════════════════════ */
+
+.context-wheel-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.context-wheel-container:hover {
+    background: rgba(139, 92, 246, 0.2);
+    border-color: rgba(139, 92, 246, 0.3);
+}
+
+.context-wheel {
+    width: 28px;
+    height: 28px;
+    position: relative;
+}
+
+.context-wheel-ring {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: conic-gradient(#44ff44 0%, #333 0%);
+    transition: background 0.3s ease;
+}
+
+.context-wheel-inner {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 20px;
+    height: 20px;
+    background: #18181b;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+}
+
+.context-text {
+    font-size: 11px;
+    color: #888;
+    transition: color 0.2s ease;
+    white-space: nowrap;
+}
+
+.context-wheel-container:hover .context-text {
+    color: #fff;
+}
+
+.checkpoint-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 16px;
+    height: 16px;
+    background: #8b5cf6;
+    color: white;
+    border-radius: 50%;
+    font-size: 9px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

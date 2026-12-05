@@ -1,0 +1,3042 @@
+{
+  "oracleRev": "95b16327^1",
+  "oracleCommit": "e0c827d7ac14409b9a33c6ed423e3fef4d6e9268",
+  "note": "Frozen original settings surface. Generated once from 95b16327^1. Do not regenerate from the redesigned shell. PF-3b additive group/speech/plugins rows appended; original 351 untouched. telegramretire (2026-09-22, LA-directed): the 21 Telegram rows are kind 'retired', each naming the ruling and its plan; retiredKind keeps what they were.",
+  "rows": [
+    {
+      "id": "module:js/components/settings-tabs/a3-overseer-settings.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/a3-overseer-settings.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.security"
+    },
+    {
+      "id": "module:js/components/settings-tabs/agent-add-flow-local.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-local.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "module:js/components/settings-tabs/agent-add-flow-pick-lists.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-pick-lists.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "module:js/components/settings-tabs/agent-add-flow-shell.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-shell.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "aaf-branch-detect",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-shell.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "aaf-branch-manual",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-shell.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "aaf-detect-btn",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-shell.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "aaf-detect-custom-wrap",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-shell.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "aaf-detect-failed",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-shell.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "aaf-detect-failed-body",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-shell.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "aaf-detect-manual-model",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-shell.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "aaf-detect-manual-note",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-shell.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "aaf-detect-manual-select",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-shell.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "aaf-detect-manual-wrap",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-shell.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "aaf-detect-region",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-shell.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "aaf-detect-retry",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-shell.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "aaf-detect-to-manual",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-shell.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "aaf-detected",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-shell.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "aaf-detecting",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-shell.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "aaf-local-back",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-shell.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "aaf-local-note",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-shell.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "aaf-local-probe-btn",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-shell.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "aaf-local-region",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-shell.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "aaf-local-runtimes",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-shell.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "aaf-local-url",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-shell.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "aaf-manual-custom-wrap",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-shell.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "aaf-manual-model",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-shell.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "aaf-manual-model-note",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-shell.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "aaf-manual-model-select",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-shell.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "aaf-manual-model-wrap",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-shell.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "aaf-manual-region",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-shell.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "aaf-model-select",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-shell.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "aaf-model-select-wrap",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-shell.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "aaf-provider-chip",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-shell.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "aaf-provider-select",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-shell.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "aaf-resolving",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-shell.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "aaf-root",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-shell.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "aaf-to-local",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-shell.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "agent-apikey",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-shell.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "api-key-section-add",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-shell.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "existing-key-selector",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-shell.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "use-existing-key",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow-shell.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "module:js/components/settings-tabs/agent-add-flow.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-add-flow.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "module:js/components/settings-tabs/agent-capabilities-ui.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-capabilities-ui.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "module:js/components/settings-tabs/agent-claude-code.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-claude-code.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "module:js/components/settings-tabs/agent-crud.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-crud.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "agent-add-identity",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-crud.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "agent-add-save-btn",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-crud.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "agent-add-view",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-crud.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "agent-apikey",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-crud.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "agent-cc-budget-row",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-crud.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "agent-cc-effort",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-crud.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "agent-cc-fast-mode",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-crud.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "agent-cc-max-turns",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-crud.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "agent-cc-model",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-crud.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "agent-cc-thinking",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-crud.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "agent-cc-thinking-budget",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-crud.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "agent-nickname",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-crud.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "agent-slug",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-crud.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "agent-temperature",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-crud.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "cc-auth-msg-add",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-crud.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "cc-budget-val-add",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-crud.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "cc-login-btn-add",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-crud.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "cc-status-badge-add",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-crud.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "cc-turns-val-add",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-crud.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "claude-code-controls-add",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-crud.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "cognitive-params-add",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-crud.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "model-config-section-add",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-crud.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "settings-modal-footer",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-crud.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "temp-value-add",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-crud.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "temp-wrap-add",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-crud.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "module:js/components/settings-tabs/agent-edit.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-edit.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "agent-add-view",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-edit.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "agent-edit-view",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-edit.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "api-key-section-edit",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-edit.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "cc-auth-msg-edit",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-edit.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "cc-budget-val-edit",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-edit.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "cc-login-btn-edit",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-edit.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "cc-status-badge-edit",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-edit.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "cc-turns-val-edit",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-edit.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "edit-agent-apikey",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-edit.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "edit-agent-model",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-edit.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "edit-agent-name",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-edit.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "edit-agent-provider",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-edit.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "edit-agent-slug",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-edit.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "edit-cc-budget-row",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-edit.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "edit-cc-effort",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-edit.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "edit-cc-fast-mode",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-edit.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "edit-cc-max-turns",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-edit.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "edit-cc-model",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-edit.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "edit-cc-thinking",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-edit.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "edit-cc-thinking-budget",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-edit.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "edit-cortex-panel",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-edit.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "edit-existing-key-selector",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-edit.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "edit-max-tokens",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-edit.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "edit-temperature",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-edit.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "edit-use-existing-key",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-edit.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "edit-vocal-enabled",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-edit.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "edit-vocal-voice",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-edit.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "settings-modal-footer",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-edit.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "temp-value-edit",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-edit.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "temp-wrap-edit",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-edit.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "module:js/components/settings-tabs/agent-key-sharing.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-key-sharing.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.api-keys"
+    },
+    {
+      "id": "agent-apikey",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-key-sharing.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.api-keys"
+    },
+    {
+      "id": "edit-agent-apikey",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-key-sharing.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.api-keys"
+    },
+    {
+      "id": "edit-use-existing-key",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-key-sharing.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.api-keys"
+    },
+    {
+      "id": "use-existing-key",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-key-sharing.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.api-keys"
+    },
+    {
+      "id": "module:js/components/settings-tabs/agent-safety-editor.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/agent-safety-editor.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.safety"
+    },
+    {
+      "id": "ff-agentic-max-ticks-enabled",
+      "kind": "scalar",
+      "source": "js/components/settings-tabs/agent-safety-editor.js",
+      "section": "behaviour",
+      "registryId": "behaviour.tool-ceiling-enabled",
+      "storage": {
+        "store": "config",
+        "path": "feature_flags.agentic_max_ticks_enabled"
+      }
+    },
+    {
+      "id": "ff-agentic-max-ticks-override",
+      "kind": "scalar",
+      "source": "js/components/settings-tabs/agent-safety-editor.js",
+      "section": "behaviour",
+      "registryId": "behaviour.tool-ceiling-override",
+      "storage": {
+        "store": "config",
+        "path": "feature_flags.agentic_max_ticks_user_override"
+      }
+    },
+    {
+      "id": "ff-agentic-max-ticks-value",
+      "kind": "scalar",
+      "source": "js/components/settings-tabs/agent-safety-editor.js",
+      "section": "behaviour",
+      "registryId": "behaviour.tool-ceiling",
+      "storage": {
+        "store": "config",
+        "path": "feature_flags.agentic_max_ticks"
+      }
+    },
+    {
+      "id": "scan-llm-enabled",
+      "kind": "scalar",
+      "source": "js/components/settings-tabs/agent-safety-editor.js",
+      "section": "behaviour",
+      "registryId": "behaviour.skill-scan",
+      "storage": {
+        "store": "config",
+        "path": "security.skill_scanning.stage3_llm_review_enabled"
+      }
+    },
+    {
+      "id": "scan-provider-select",
+      "kind": "scalar",
+      "source": "js/components/settings-tabs/agent-safety-editor.js",
+      "section": "behaviour",
+      "registryId": "behaviour.skill-scan-provider",
+      "storage": {
+        "store": "config",
+        "path": "security.skill_scanning.scan_provider_id"
+      }
+    },
+    {
+      "id": "module:js/components/settings-tabs/cost-dashboard.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/cost-dashboard.js",
+      "section": "advanced",
+      "mountsAs": "advanced.cost"
+    },
+    {
+      "id": "cost-dashboard-content",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/cost-dashboard.js",
+      "section": "advanced",
+      "mountsAs": "advanced.cost"
+    },
+    {
+      "id": "cost-period-select",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/cost-dashboard.js",
+      "section": "advanced",
+      "mountsAs": "advanced.cost"
+    },
+    {
+      "id": "module:js/components/settings-tabs/customizations-tab.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations-tab.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "agent_safety",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations-tab.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "continuous_learning",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations-tab.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "cust-rules-enabled",
+      "kind": "scalar",
+      "source": "js/components/settings-tabs/customizations-tab.js",
+      "section": "behaviour",
+      "registryId": "behaviour.rules-enabled",
+      "storage": {
+        "store": "customizations",
+        "path": "rules.enabled"
+      }
+    },
+    {
+      "id": "cust-rules-text",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations-tab.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "cust-workflows-enabled",
+      "kind": "scalar",
+      "source": "js/components/settings-tabs/customizations-tab.js",
+      "section": "behaviour",
+      "registryId": "behaviour.workflows-enabled",
+      "storage": {
+        "store": "customizations",
+        "path": "workflows.enabled"
+      }
+    },
+    {
+      "id": "dreams",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations-tab.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "mcp",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations-tab.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "memories",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations-tab.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "p16-toast",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations-tab.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "rag",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations-tab.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "rag-api-key-input",
+      "kind": "scalar",
+      "source": "js/components/settings-tabs/customizations-tab.js",
+      "section": "advanced",
+      "registryId": "advanced.rag-api-key",
+      "storage": {
+        "store": "rag",
+        "path": "openai_api_key"
+      }
+    },
+    {
+      "id": "rag-delete-key-btn",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations-tab.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "rag-enabled-toggle",
+      "kind": "scalar",
+      "source": "js/components/settings-tabs/customizations-tab.js",
+      "section": "advanced",
+      "registryId": "advanced.rag-enabled",
+      "storage": {
+        "store": "rag",
+        "path": "enabled"
+      }
+    },
+    {
+      "id": "rag-save-key-btn",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations-tab.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "roles",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations-tab.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "rules",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations-tab.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "skills",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations-tab.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "soul",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations-tab.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "summarizer",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations-tab.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "workflows",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations-tab.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "module:js/components/settings-tabs/customizations/customizations-registry.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/customizations-registry.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "agent_safety",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/customizations-registry.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "continuous_learning",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/customizations-registry.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "dreams",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/customizations-registry.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "heartbeat_pins",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/customizations-registry.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "heartbeat_runtime",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/customizations-registry.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "mcp",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/customizations-registry.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "memories",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/customizations-registry.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "profile_library",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/customizations-registry.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "project_identity",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/customizations-registry.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "rag",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/customizations-registry.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "roles",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/customizations-registry.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "rules",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/customizations-registry.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "skills",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/customizations-registry.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "soul",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/customizations-registry.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "summarizer",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/customizations-registry.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "workflows",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/customizations-registry.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "module:js/components/settings-tabs/customizations/customizations-shared.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/customizations-shared.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "p16-toast",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/customizations-shared.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "module:js/components/settings-tabs/customizations/customizations-shell.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/customizations-shell.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "customizations-shell-content",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/customizations-shell.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "module:js/components/settings-tabs/customizations/customizations-ui-kit.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/customizations-ui-kit.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "module:js/components/settings-tabs/customizations/sections/heartbeat-pins-section.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/heartbeat-pins-section.js",
+      "section": "loop",
+      "mountsAs": "loop.heartbeat-pins"
+    },
+    {
+      "id": "module:js/components/settings-tabs/customizations/sections/heartbeat-pins-store.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/heartbeat-pins-store.js",
+      "section": "loop",
+      "mountsAs": "loop.heartbeat-pins"
+    },
+    {
+      "id": "module:js/components/settings-tabs/customizations/sections/heartbeat-runtime-config.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/heartbeat-runtime-config.js",
+      "section": "loop",
+      "mountsAs": "loop.heartbeat-runtime"
+    },
+    {
+      "id": "module:js/components/settings-tabs/customizations/sections/heartbeat-runtime-planner-controls.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/heartbeat-runtime-planner-controls.js",
+      "section": "loop",
+      "mountsAs": "loop.heartbeat-runtime"
+    },
+    {
+      "id": "heartbeat-planner-active-hours-enabled",
+      "kind": "scalar",
+      "source": "js/components/settings-tabs/customizations/sections/heartbeat-runtime-planner-controls.js",
+      "section": "loop",
+      "registryId": "loop.planner-active-hours",
+      "storage": {
+        "store": "config",
+        "path": "heartbeat.planner.active_hours.enabled"
+      }
+    },
+    {
+      "id": "heartbeat-planner-active-hours-end",
+      "kind": "scalar",
+      "source": "js/components/settings-tabs/customizations/sections/heartbeat-runtime-planner-controls.js",
+      "section": "loop",
+      "registryId": "loop.planner-end",
+      "storage": {
+        "store": "config",
+        "path": "heartbeat.planner.active_hours.end_local_time"
+      }
+    },
+    {
+      "id": "heartbeat-planner-active-hours-start",
+      "kind": "scalar",
+      "source": "js/components/settings-tabs/customizations/sections/heartbeat-runtime-planner-controls.js",
+      "section": "loop",
+      "registryId": "loop.planner-start",
+      "storage": {
+        "store": "config",
+        "path": "heartbeat.planner.active_hours.start_local_time"
+      }
+    },
+    {
+      "id": "heartbeat-planner-active-hours-timezone",
+      "kind": "scalar",
+      "source": "js/components/settings-tabs/customizations/sections/heartbeat-runtime-planner-controls.js",
+      "section": "loop",
+      "registryId": "loop.planner-timezone",
+      "storage": {
+        "store": "config",
+        "path": "heartbeat.planner.active_hours.timezone"
+      }
+    },
+    {
+      "id": "heartbeat-planner-context-mode-full",
+      "kind": "scalar",
+      "source": "js/components/settings-tabs/customizations/sections/heartbeat-runtime-planner-controls.js",
+      "section": "loop",
+      "registryId": "loop.planner-context-mode",
+      "storage": {
+        "store": "config",
+        "path": "heartbeat.planner.context_mode"
+      }
+    },
+    {
+      "id": "heartbeat-planner-context-mode-light",
+      "kind": "scalar",
+      "source": "js/components/settings-tabs/customizations/sections/heartbeat-runtime-planner-controls.js",
+      "section": "loop",
+      "registryId": "loop.planner-context-mode",
+      "storage": {
+        "store": "config",
+        "path": "heartbeat.planner.context_mode"
+      }
+    },
+    {
+      "id": "heartbeat-planner-model-override-agent-id",
+      "kind": "scalar",
+      "source": "js/components/settings-tabs/customizations/sections/heartbeat-runtime-planner-controls.js",
+      "section": "loop",
+      "registryId": "loop.planner-donor",
+      "storage": {
+        "store": "config",
+        "path": "heartbeat.planner.model_override.override_agent_id"
+      }
+    },
+    {
+      "id": "heartbeat-planner-model-override-mode",
+      "kind": "scalar",
+      "source": "js/components/settings-tabs/customizations/sections/heartbeat-runtime-planner-controls.js",
+      "section": "loop",
+      "registryId": "loop.planner-override-mode",
+      "storage": {
+        "store": "config",
+        "path": "heartbeat.planner.model_override.mode"
+      }
+    },
+    {
+      "id": "heartbeat-planner-proactivity-enabled",
+      "kind": "scalar",
+      "source": "js/components/settings-tabs/customizations/sections/heartbeat-runtime-planner-controls.js",
+      "section": "loop",
+      "registryId": "loop.planner-proactivity",
+      "storage": {
+        "store": "config",
+        "path": "heartbeat.planner.proactivity.enabled"
+      }
+    },
+    {
+      "id": "module:js/components/settings-tabs/customizations/sections/heartbeat-runtime-section.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/heartbeat-runtime-section.js",
+      "section": "loop",
+      "mountsAs": "loop.heartbeat-runtime"
+    },
+    {
+      "id": "heartbeat-enabled-toggle",
+      "kind": "scalar",
+      "source": "js/components/settings-tabs/customizations/sections/heartbeat-runtime-section.js",
+      "section": "loop",
+      "registryId": "loop.heartbeat-enabled",
+      "storage": {
+        "store": "config",
+        "path": "heartbeat.enabled"
+      }
+    },
+    {
+      "id": "heartbeat-interval-minutes",
+      "kind": "scalar",
+      "source": "js/components/settings-tabs/customizations/sections/heartbeat-runtime-section.js",
+      "section": "loop",
+      "registryId": "loop.heartbeat-interval",
+      "storage": {
+        "store": "config",
+        "path": "heartbeat.interval_minutes"
+      }
+    },
+    {
+      "id": "heartbeat-task-dispatch-toggle",
+      "kind": "scalar",
+      "source": "js/components/settings-tabs/customizations/sections/heartbeat-runtime-section.js",
+      "section": "loop",
+      "registryId": "loop.heartbeat-dispatch",
+      "storage": {
+        "store": "config",
+        "path": "heartbeat.task_dispatch_enabled"
+      }
+    },
+    {
+      "id": "module:js/components/settings-tabs/customizations/sections/identity-dreams-section.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/identity-dreams-section.js",
+      "section": "advanced",
+      "mountsAs": "advanced.dreams"
+    },
+    {
+      "id": "module:js/components/settings-tabs/customizations/sections/identity-profiles-dom.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/identity-profiles-dom.js",
+      "section": "advanced",
+      "mountsAs": "advanced.profile-library"
+    },
+    {
+      "id": "identity-import-bind-agent",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/identity-profiles-dom.js",
+      "section": "advanced",
+      "mountsAs": "advanced.profile-library"
+    },
+    {
+      "id": "identity-import-source-path",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/identity-profiles-dom.js",
+      "section": "advanced",
+      "mountsAs": "advanced.profile-library"
+    },
+    {
+      "id": "identity-import-source-profile",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/identity-profiles-dom.js",
+      "section": "advanced",
+      "mountsAs": "advanced.profile-library"
+    },
+    {
+      "id": "identity-import-target-mode",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/identity-profiles-dom.js",
+      "section": "advanced",
+      "mountsAs": "advanced.profile-library"
+    },
+    {
+      "id": "identity-import-target-profile",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/identity-profiles-dom.js",
+      "section": "advanced",
+      "mountsAs": "advanced.profile-library"
+    },
+    {
+      "id": "identity-profile-clone-description",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/identity-profiles-dom.js",
+      "section": "advanced",
+      "mountsAs": "advanced.profile-library"
+    },
+    {
+      "id": "identity-profile-clone-name",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/identity-profiles-dom.js",
+      "section": "advanced",
+      "mountsAs": "advanced.profile-library"
+    },
+    {
+      "id": "identity-profile-clone-source",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/identity-profiles-dom.js",
+      "section": "advanced",
+      "mountsAs": "advanced.profile-library"
+    },
+    {
+      "id": "identity-profile-clone-target-id",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/identity-profiles-dom.js",
+      "section": "advanced",
+      "mountsAs": "advanced.profile-library"
+    },
+    {
+      "id": "identity-profile-create-description",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/identity-profiles-dom.js",
+      "section": "advanced",
+      "mountsAs": "advanced.profile-library"
+    },
+    {
+      "id": "identity-profile-create-id",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/identity-profiles-dom.js",
+      "section": "advanced",
+      "mountsAs": "advanced.profile-library"
+    },
+    {
+      "id": "identity-profile-create-name",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/identity-profiles-dom.js",
+      "section": "advanced",
+      "mountsAs": "advanced.profile-library"
+    },
+    {
+      "id": "identity-profile-document-text",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/identity-profiles-dom.js",
+      "section": "advanced",
+      "mountsAs": "advanced.profile-library"
+    },
+    {
+      "id": "module:js/components/settings-tabs/customizations/sections/identity-profiles-section.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/identity-profiles-section.js",
+      "section": "advanced",
+      "mountsAs": "advanced.profile-library"
+    },
+    {
+      "id": "identity-import-bind-agent",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/identity-profiles-section.js",
+      "section": "advanced",
+      "mountsAs": "advanced.profile-library"
+    },
+    {
+      "id": "identity-import-source-path",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/identity-profiles-section.js",
+      "section": "advanced",
+      "mountsAs": "advanced.profile-library"
+    },
+    {
+      "id": "identity-import-source-profile",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/identity-profiles-section.js",
+      "section": "advanced",
+      "mountsAs": "advanced.profile-library"
+    },
+    {
+      "id": "identity-import-target-mode",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/identity-profiles-section.js",
+      "section": "advanced",
+      "mountsAs": "advanced.profile-library"
+    },
+    {
+      "id": "identity-import-target-profile",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/identity-profiles-section.js",
+      "section": "advanced",
+      "mountsAs": "advanced.profile-library"
+    },
+    {
+      "id": "identity-profile-clone-description",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/identity-profiles-section.js",
+      "section": "advanced",
+      "mountsAs": "advanced.profile-library"
+    },
+    {
+      "id": "identity-profile-clone-name",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/identity-profiles-section.js",
+      "section": "advanced",
+      "mountsAs": "advanced.profile-library"
+    },
+    {
+      "id": "identity-profile-clone-source",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/identity-profiles-section.js",
+      "section": "advanced",
+      "mountsAs": "advanced.profile-library"
+    },
+    {
+      "id": "identity-profile-clone-target-id",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/identity-profiles-section.js",
+      "section": "advanced",
+      "mountsAs": "advanced.profile-library"
+    },
+    {
+      "id": "identity-profile-create-description",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/identity-profiles-section.js",
+      "section": "advanced",
+      "mountsAs": "advanced.profile-library"
+    },
+    {
+      "id": "identity-profile-create-id",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/identity-profiles-section.js",
+      "section": "advanced",
+      "mountsAs": "advanced.profile-library"
+    },
+    {
+      "id": "identity-profile-create-name",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/identity-profiles-section.js",
+      "section": "advanced",
+      "mountsAs": "advanced.profile-library"
+    },
+    {
+      "id": "identity-profile-document-text",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/identity-profiles-section.js",
+      "section": "advanced",
+      "mountsAs": "advanced.profile-library"
+    },
+    {
+      "id": "module:js/components/settings-tabs/customizations/sections/identity-profiles-store.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/identity-profiles-store.js",
+      "section": "advanced",
+      "mountsAs": "advanced.profile-library"
+    },
+    {
+      "id": "identity-import-source-path",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/identity-profiles-store.js",
+      "section": "advanced",
+      "mountsAs": "advanced.profile-library"
+    },
+    {
+      "id": "identity-import-source-profile",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/identity-profiles-store.js",
+      "section": "advanced",
+      "mountsAs": "advanced.profile-library"
+    },
+    {
+      "id": "identity-profile-document-text",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/identity-profiles-store.js",
+      "section": "advanced",
+      "mountsAs": "advanced.profile-library"
+    },
+    {
+      "id": "module:js/components/settings-tabs/customizations/sections/identity-project-section.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/identity-project-section.js",
+      "section": "advanced",
+      "mountsAs": "advanced.project-identity"
+    },
+    {
+      "id": "identity-project-facts",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/identity-project-section.js",
+      "section": "advanced",
+      "mountsAs": "advanced.project-identity"
+    },
+    {
+      "id": "identity-project-frameworks",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/identity-project-section.js",
+      "section": "advanced",
+      "mountsAs": "advanced.project-identity"
+    },
+    {
+      "id": "identity-project-language",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/identity-project-section.js",
+      "section": "advanced",
+      "mountsAs": "advanced.project-identity"
+    },
+    {
+      "id": "identity-project-name",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/identity-project-section.js",
+      "section": "advanced",
+      "mountsAs": "advanced.project-identity"
+    },
+    {
+      "id": "identity-project-type",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/identity-project-section.js",
+      "section": "advanced",
+      "mountsAs": "advanced.project-identity"
+    },
+    {
+      "id": "module:js/components/settings-tabs/customizations/sections/instructions-section.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/instructions-section.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "cust-rules-enabled",
+      "kind": "scalar",
+      "source": "js/components/settings-tabs/customizations/sections/instructions-section.js",
+      "section": "behaviour",
+      "registryId": "behaviour.rules-enabled",
+      "storage": {
+        "store": "customizations",
+        "path": "rules.enabled"
+      }
+    },
+    {
+      "id": "cust-rules-text",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/instructions-section.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "cust-workflows-enabled",
+      "kind": "scalar",
+      "source": "js/components/settings-tabs/customizations/sections/instructions-section.js",
+      "section": "behaviour",
+      "registryId": "behaviour.workflows-enabled",
+      "storage": {
+        "store": "customizations",
+        "path": "workflows.enabled"
+      }
+    },
+    {
+      "id": "module:js/components/settings-tabs/customizations/sections/knowledge-section.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/knowledge-section.js",
+      "section": "advanced",
+      "mountsAs": "advanced.rag"
+    },
+    {
+      "id": "rag-api-key-input",
+      "kind": "scalar",
+      "source": "js/components/settings-tabs/customizations/sections/knowledge-section.js",
+      "section": "advanced",
+      "registryId": "advanced.rag-api-key",
+      "storage": {
+        "store": "rag",
+        "path": "openai_api_key"
+      }
+    },
+    {
+      "id": "rag-delete-key-btn",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/knowledge-section.js",
+      "section": "advanced",
+      "mountsAs": "advanced.rag"
+    },
+    {
+      "id": "rag-enabled-toggle",
+      "kind": "scalar",
+      "source": "js/components/settings-tabs/customizations/sections/knowledge-section.js",
+      "section": "advanced",
+      "registryId": "advanced.rag-enabled",
+      "storage": {
+        "store": "rag",
+        "path": "enabled"
+      }
+    },
+    {
+      "id": "rag-save-key-btn",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/knowledge-section.js",
+      "section": "advanced",
+      "mountsAs": "advanced.rag"
+    },
+    {
+      "id": "module:js/components/settings-tabs/customizations/sections/safety-runtime-section.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/customizations/sections/safety-runtime-section.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.safety"
+    },
+    {
+      "id": "module:js/components/settings-tabs/dreams-editor.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/dreams-editor.js",
+      "section": "advanced",
+      "mountsAs": "advanced.dreams"
+    },
+    {
+      "id": "dreams-audit-entries",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/dreams-editor.js",
+      "section": "advanced",
+      "mountsAs": "advanced.dreams"
+    },
+    {
+      "id": "dreams-audit-panel",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/dreams-editor.js",
+      "section": "advanced",
+      "mountsAs": "advanced.dreams"
+    },
+    {
+      "id": "dreams-charcount",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/dreams-editor.js",
+      "section": "advanced",
+      "mountsAs": "advanced.dreams"
+    },
+    {
+      "id": "dreams-markdown-text",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/dreams-editor.js",
+      "section": "advanced",
+      "mountsAs": "advanced.dreams"
+    },
+    {
+      "id": "module:js/components/settings-tabs/identity-profile-selector.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/identity-profile-selector.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "module:js/components/settings-tabs/memories-learning-editor.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/memories-learning-editor.js",
+      "section": "chat-history",
+      "mountsAs": "chat-history.memories"
+    },
+    {
+      "id": "p17-memories-list",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/memories-learning-editor.js",
+      "section": "chat-history",
+      "mountsAs": "chat-history.memories"
+    },
+    {
+      "id": "p17-new-category",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/memories-learning-editor.js",
+      "section": "chat-history",
+      "mountsAs": "chat-history.memories"
+    },
+    {
+      "id": "p17-new-text",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/memories-learning-editor.js",
+      "section": "chat-history",
+      "mountsAs": "chat-history.memories"
+    },
+    {
+      "id": "p19-enabled-",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/memories-learning-editor.js",
+      "section": "chat-history",
+      "mountsAs": "chat-history.memories"
+    },
+    {
+      "id": "p19-learning-list",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/memories-learning-editor.js",
+      "section": "chat-history",
+      "mountsAs": "chat-history.memories"
+    },
+    {
+      "id": "p19-new-tags",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/memories-learning-editor.js",
+      "section": "chat-history",
+      "mountsAs": "chat-history.memories"
+    },
+    {
+      "id": "p19-new-text",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/memories-learning-editor.js",
+      "section": "chat-history",
+      "mountsAs": "chat-history.memories"
+    },
+    {
+      "id": "p19-new-title",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/memories-learning-editor.js",
+      "section": "chat-history",
+      "mountsAs": "chat-history.memories"
+    },
+    {
+      "id": "p19-tags-",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/memories-learning-editor.js",
+      "section": "chat-history",
+      "mountsAs": "chat-history.memories"
+    },
+    {
+      "id": "p19-text-",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/memories-learning-editor.js",
+      "section": "chat-history",
+      "mountsAs": "chat-history.memories"
+    },
+    {
+      "id": "p19-title-",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/memories-learning-editor.js",
+      "section": "chat-history",
+      "mountsAs": "chat-history.memories"
+    },
+    {
+      "id": "module:js/components/settings-tabs/presets-tab.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/presets-tab.js",
+      "section": "advanced",
+      "mountsAs": "advanced.preset-pinpals"
+    },
+    {
+      "id": "preset-select",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/presets-tab.js",
+      "section": "advanced",
+      "mountsAs": "advanced.preset-pinpals"
+    },
+    {
+      "id": "module:js/components/settings-tabs/roles-editor.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/roles-editor.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.roles"
+    },
+    {
+      "id": "p20-edit-color",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/roles-editor.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.roles"
+    },
+    {
+      "id": "p20-edit-color-picker",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/roles-editor.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.roles"
+    },
+    {
+      "id": "p20-edit-desc",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/roles-editor.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.roles"
+    },
+    {
+      "id": "p20-edit-icon",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/roles-editor.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.roles"
+    },
+    {
+      "id": "p20-edit-icon-picker",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/roles-editor.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.roles"
+    },
+    {
+      "id": "p20-edit-name",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/roles-editor.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.roles"
+    },
+    {
+      "id": "p20-new-role-color",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/roles-editor.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.roles"
+    },
+    {
+      "id": "p20-new-role-color-picker",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/roles-editor.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.roles"
+    },
+    {
+      "id": "p20-new-role-desc",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/roles-editor.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.roles"
+    },
+    {
+      "id": "p20-new-role-icon",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/roles-editor.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.roles"
+    },
+    {
+      "id": "p20-new-role-icon-picker",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/roles-editor.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.roles"
+    },
+    {
+      "id": "p20-new-role-id",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/roles-editor.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.roles"
+    },
+    {
+      "id": "p20-new-role-instruction",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/roles-editor.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.roles"
+    },
+    {
+      "id": "p20-new-role-name",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/roles-editor.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.roles"
+    },
+    {
+      "id": "p20-prompt-content",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/roles-editor.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.roles"
+    },
+    {
+      "id": "p20-prompt-viewer",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/roles-editor.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.roles"
+    },
+    {
+      "id": "p20-role-editor-modal",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/roles-editor.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.roles"
+    },
+    {
+      "id": "module:js/components/settings-tabs/security-alert.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/security-alert.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.security"
+    },
+    {
+      "id": "security-alert-root",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/security-alert.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.security"
+    },
+    {
+      "id": "module:js/components/settings-tabs/security-tab.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/security-tab.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.security"
+    },
+    {
+      "id": "a3-overseer-mount",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/security-tab.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.security"
+    },
+    {
+      "id": "module:js/components/settings-tabs/security-warning-modal.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/security-warning-modal.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.security"
+    },
+    {
+      "id": "security-warning-root",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/security-warning-modal.js",
+      "section": "behaviour",
+      "mountsAs": "behaviour.security"
+    },
+    {
+      "id": "module:js/components/settings-tabs/settings-ui.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/settings-ui.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "audio-toggle",
+      "kind": "scalar",
+      "source": "js/components/settings-tabs/settings-ui.js",
+      "section": "appearance",
+      "registryId": "appearance.audio-notifications",
+      "storage": {
+        "store": "local",
+        "path": "audioNotificationsEnabled"
+      }
+    },
+    {
+      "id": "btn-exec-cleanup",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/settings-ui.js",
+      "section": "chat-history",
+      "mountsAs": "chat-history.storage-cleanup"
+    },
+    {
+      "id": "btn-exec-sidecar-cleanup",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/settings-ui.js",
+      "section": "chat-history",
+      "mountsAs": "chat-history.storage-cleanup"
+    },
+    {
+      "id": "prompt-version-select",
+      "kind": "scalar",
+      "source": "js/components/settings-tabs/settings-ui.js",
+      "section": "advanced",
+      "registryId": "advanced.prompt-version",
+      "storage": {
+        "store": "config",
+        "path": "feature_flags.prompt_version"
+      }
+    },
+    {
+      "id": "target-selector",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/settings-ui.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "tool-ceiling-enabled",
+      "kind": "scalar",
+      "source": "js/components/settings-tabs/settings-ui.js",
+      "section": "behaviour",
+      "registryId": "behaviour.tool-ceiling-enabled",
+      "storage": {
+        "store": "config",
+        "path": "feature_flags.agentic_max_ticks_enabled"
+      }
+    },
+    {
+      "id": "tool-ceiling-value",
+      "kind": "scalar",
+      "source": "js/components/settings-tabs/settings-ui.js",
+      "section": "behaviour",
+      "registryId": "behaviour.tool-ceiling",
+      "storage": {
+        "store": "config",
+        "path": "feature_flags.agentic_max_ticks"
+      }
+    },
+    {
+      "id": "tools-terminal-enabled",
+      "kind": "scalar",
+      "source": "js/components/settings-tabs/settings-ui.js",
+      "section": "behaviour",
+      "registryId": "behaviour.terminal-tool",
+      "storage": {
+        "store": "config",
+        "path": "tools.terminal_enabled"
+      }
+    },
+    {
+      "id": "web-search-delegate-select",
+      "kind": "scalar",
+      "source": "js/components/settings-tabs/settings-ui.js",
+      "section": "model-providers",
+      "registryId": "model-providers.web-search-delegate",
+      "storage": {
+        "store": "config",
+        "path": "web_search.delegate_agent_id"
+      }
+    },
+    {
+      "id": "module:js/components/settings-tabs/skills-crud.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/skills-crud.js",
+      "section": "advanced",
+      "mountsAs": "advanced.skills"
+    },
+    {
+      "id": "cust-skills-enabled",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/skills-crud.js",
+      "section": "advanced",
+      "mountsAs": "advanced.skills"
+    },
+    {
+      "id": "skill-",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/skills-crud.js",
+      "section": "advanced",
+      "mountsAs": "advanced.skills"
+    },
+    {
+      "id": "skill-form-author",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/skills-crud.js",
+      "section": "advanced",
+      "mountsAs": "advanced.skills"
+    },
+    {
+      "id": "skill-form-desc",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/skills-crud.js",
+      "section": "advanced",
+      "mountsAs": "advanced.skills"
+    },
+    {
+      "id": "skill-form-instructions",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/skills-crud.js",
+      "section": "advanced",
+      "mountsAs": "advanced.skills"
+    },
+    {
+      "id": "skill-form-name",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/skills-crud.js",
+      "section": "advanced",
+      "mountsAs": "advanced.skills"
+    },
+    {
+      "id": "skill-form-tags",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/skills-crud.js",
+      "section": "advanced",
+      "mountsAs": "advanced.skills"
+    },
+    {
+      "id": "skill-form-tools",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/skills-crud.js",
+      "section": "advanced",
+      "mountsAs": "advanced.skills"
+    },
+    {
+      "id": "skill-form-version",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/skills-crud.js",
+      "section": "advanced",
+      "mountsAs": "advanced.skills"
+    },
+    {
+      "id": "skill-import-preview",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/skills-crud.js",
+      "section": "advanced",
+      "mountsAs": "advanced.skills"
+    },
+    {
+      "id": "skill-import-raw",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/skills-crud.js",
+      "section": "advanced",
+      "mountsAs": "advanced.skills"
+    },
+    {
+      "id": "module:js/components/settings-tabs/skills-editor.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/skills-editor.js",
+      "section": "advanced",
+      "mountsAs": "advanced.skills"
+    },
+    {
+      "id": "cust-section-skills",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/skills-editor.js",
+      "section": "advanced",
+      "mountsAs": "advanced.skills"
+    },
+    {
+      "id": "cust-skills-enabled",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/skills-editor.js",
+      "section": "advanced",
+      "mountsAs": "advanced.skills"
+    },
+    {
+      "id": "my-skills",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/skills-editor.js",
+      "section": "advanced",
+      "mountsAs": "advanced.skills"
+    },
+    {
+      "id": "quarantine",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/skills-editor.js",
+      "section": "advanced",
+      "mountsAs": "advanced.skills"
+    },
+    {
+      "id": "skill-store",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/skills-editor.js",
+      "section": "advanced",
+      "mountsAs": "advanced.skills"
+    },
+    {
+      "id": "skill-store-search",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/skills-editor.js",
+      "section": "advanced",
+      "mountsAs": "advanced.skills"
+    },
+    {
+      "id": "skills-count-badge",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/skills-editor.js",
+      "section": "advanced",
+      "mountsAs": "advanced.skills"
+    },
+    {
+      "id": "module:js/components/settings-tabs/skills-quarantine.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/skills-quarantine.js",
+      "section": "advanced",
+      "mountsAs": "advanced.skills"
+    },
+    {
+      "id": "install-btn-",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/skills-quarantine.js",
+      "section": "advanced",
+      "mountsAs": "advanced.skills"
+    },
+    {
+      "id": "scan-progress-overlay",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/skills-quarantine.js",
+      "section": "advanced",
+      "mountsAs": "advanced.skills"
+    },
+    {
+      "id": "scan-result-overlay",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/skills-quarantine.js",
+      "section": "advanced",
+      "mountsAs": "advanced.skills"
+    },
+    {
+      "id": "skill-install-overlay",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/skills-quarantine.js",
+      "section": "advanced",
+      "mountsAs": "advanced.skills"
+    },
+    {
+      "id": "module:js/components/settings-tabs/skills-store.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/skills-store.js",
+      "section": "advanced",
+      "mountsAs": "advanced.skills"
+    },
+    {
+      "id": "skill-detail-overlay",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/skills-store.js",
+      "section": "advanced",
+      "mountsAs": "advanced.skills"
+    },
+    {
+      "id": "skill-store-search",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/skills-store.js",
+      "section": "advanced",
+      "mountsAs": "advanced.skills"
+    },
+    {
+      "id": "module:js/components/settings-tabs/soul-editor.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/soul-editor.js",
+      "section": "advanced",
+      "mountsAs": "advanced.soul"
+    },
+    {
+      "id": "soul-fact-",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/soul-editor.js",
+      "section": "advanced",
+      "mountsAs": "advanced.soul"
+    },
+    {
+      "id": "soul-new-fact",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/soul-editor.js",
+      "section": "advanced",
+      "mountsAs": "advanced.soul"
+    },
+    {
+      "id": "soul-new-pref-key",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/soul-editor.js",
+      "section": "advanced",
+      "mountsAs": "advanced.soul"
+    },
+    {
+      "id": "soul-new-pref-val",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/soul-editor.js",
+      "section": "advanced",
+      "mountsAs": "advanced.soul"
+    },
+    {
+      "id": "soul-new-rule",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/soul-editor.js",
+      "section": "advanced",
+      "mountsAs": "advanced.soul"
+    },
+    {
+      "id": "soul-pref-val-",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/soul-editor.js",
+      "section": "advanced",
+      "mountsAs": "advanced.soul"
+    },
+    {
+      "id": "soul-project-lang",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/soul-editor.js",
+      "section": "advanced",
+      "mountsAs": "advanced.soul"
+    },
+    {
+      "id": "soul-project-name",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/soul-editor.js",
+      "section": "advanced",
+      "mountsAs": "advanced.soul"
+    },
+    {
+      "id": "soul-project-type",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/soul-editor.js",
+      "section": "advanced",
+      "mountsAs": "advanced.soul"
+    },
+    {
+      "id": "soul-rule-",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/soul-editor.js",
+      "section": "advanced",
+      "mountsAs": "advanced.soul"
+    },
+    {
+      "id": "soul-version",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/soul-editor.js",
+      "section": "advanced",
+      "mountsAs": "advanced.soul"
+    },
+    {
+      "id": "module:js/components/settings-tabs/summarizer-editor.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/summarizer-editor.js",
+      "section": "chat-history",
+      "mountsAs": "chat-history.summarizer"
+    },
+    {
+      "id": "summarizer-enabled",
+      "kind": "scalar",
+      "source": "js/components/settings-tabs/summarizer-editor.js",
+      "section": "chat-history",
+      "registryId": "chat-history.summarizer-enabled",
+      "storage": {
+        "store": "config",
+        "path": "summarizer.enabled"
+      }
+    },
+    {
+      "id": "module:js/components/settings-tabs/telegram-bridge-sync.js",
+      "kind": "retired",
+      "source": "js/components/settings-tabs/telegram-bridge-sync.js",
+      "section": "advanced",
+      "mountsAs": "advanced.telegram",
+      "retiredKind": "panel",
+      "retiredBy": {
+        "ruling": "LA 2026-09-22: Telegram is retired; Tailscale took its place.",
+        "plan": "docs/PLANS/done/ide-phone/2026-09-22-telegramretire-remove-telegram-tailscale-replaced-it.md"
+      }
+    },
+    {
+      "id": "target-selector",
+      "kind": "retired",
+      "source": "js/components/settings-tabs/telegram-bridge-sync.js",
+      "section": "advanced",
+      "mountsAs": "advanced.telegram",
+      "retiredKind": "panel",
+      "retiredBy": {
+        "ruling": "LA 2026-09-22: Telegram is retired; Tailscale took its place.",
+        "plan": "docs/PLANS/done/ide-phone/2026-09-22-telegramretire-remove-telegram-tailscale-replaced-it.md"
+      }
+    },
+    {
+      "id": "toggle-relay",
+      "kind": "retired",
+      "source": "js/components/settings-tabs/telegram-bridge-sync.js",
+      "section": "advanced",
+      "mountsAs": "advanced.telegram",
+      "retiredKind": "panel",
+      "retiredBy": {
+        "ruling": "LA 2026-09-22: Telegram is retired; Tailscale took its place.",
+        "plan": "docs/PLANS/done/ide-phone/2026-09-22-telegramretire-remove-telegram-tailscale-replaced-it.md"
+      }
+    },
+    {
+      "id": "module:js/components/settings-tabs/telegram-settings-manager.js",
+      "kind": "retired",
+      "source": "js/components/settings-tabs/telegram-settings-manager.js",
+      "section": "advanced",
+      "mountsAs": "advanced.telegram",
+      "retiredKind": "panel",
+      "retiredBy": {
+        "ruling": "LA 2026-09-22: Telegram is retired; Tailscale took its place.",
+        "plan": "docs/PLANS/done/ide-phone/2026-09-22-telegramretire-remove-telegram-tailscale-replaced-it.md"
+      }
+    },
+    {
+      "id": "tg-bot-token",
+      "kind": "retired",
+      "source": "js/components/settings-tabs/telegram-settings-manager.js",
+      "section": "advanced",
+      "registryId": "advanced.telegram-bot-token",
+      "storage": {
+        "store": "telegram",
+        "path": "bot_token"
+      },
+      "retiredKind": "scalar",
+      "retiredBy": {
+        "ruling": "LA 2026-09-22: Telegram is retired; Tailscale took its place.",
+        "plan": "docs/PLANS/done/ide-phone/2026-09-22-telegramretire-remove-telegram-tailscale-replaced-it.md"
+      }
+    },
+    {
+      "id": "tg-bridge-btn",
+      "kind": "retired",
+      "source": "js/components/settings-tabs/telegram-settings-manager.js",
+      "section": "advanced",
+      "mountsAs": "advanced.telegram",
+      "retiredKind": "panel",
+      "retiredBy": {
+        "ruling": "LA 2026-09-22: Telegram is retired; Tailscale took its place.",
+        "plan": "docs/PLANS/done/ide-phone/2026-09-22-telegramretire-remove-telegram-tailscale-replaced-it.md"
+      }
+    },
+    {
+      "id": "tg-chunk-interval",
+      "kind": "retired",
+      "source": "js/components/settings-tabs/telegram-settings-manager.js",
+      "section": "advanced",
+      "registryId": "advanced.telegram-chunk-interval",
+      "storage": {
+        "store": "telegram",
+        "path": "chunk_interval_ms"
+      },
+      "retiredKind": "scalar",
+      "retiredBy": {
+        "ruling": "LA 2026-09-22: Telegram is retired; Tailscale took its place.",
+        "plan": "docs/PLANS/done/ide-phone/2026-09-22-telegramretire-remove-telegram-tailscale-replaced-it.md"
+      }
+    },
+    {
+      "id": "tg-chunk-max",
+      "kind": "retired",
+      "source": "js/components/settings-tabs/telegram-settings-manager.js",
+      "section": "advanced",
+      "registryId": "advanced.telegram-chunk-max",
+      "storage": {
+        "store": "telegram",
+        "path": "chunk_max_chars"
+      },
+      "retiredKind": "scalar",
+      "retiredBy": {
+        "ruling": "LA 2026-09-22: Telegram is retired; Tailscale took its place.",
+        "plan": "docs/PLANS/done/ide-phone/2026-09-22-telegramretire-remove-telegram-tailscale-replaced-it.md"
+      }
+    },
+    {
+      "id": "tg-delete-token-btn",
+      "kind": "retired",
+      "source": "js/components/settings-tabs/telegram-settings-manager.js",
+      "section": "advanced",
+      "mountsAs": "advanced.telegram",
+      "retiredKind": "panel",
+      "retiredBy": {
+        "ruling": "LA 2026-09-22: Telegram is retired; Tailscale took its place.",
+        "plan": "docs/PLANS/done/ide-phone/2026-09-22-telegramretire-remove-telegram-tailscale-replaced-it.md"
+      }
+    },
+    {
+      "id": "tg-enabled",
+      "kind": "retired",
+      "source": "js/components/settings-tabs/telegram-settings-manager.js",
+      "section": "advanced",
+      "registryId": "advanced.telegram-enabled",
+      "storage": {
+        "store": "telegram",
+        "path": "enabled"
+      },
+      "retiredKind": "scalar",
+      "retiredBy": {
+        "ruling": "LA 2026-09-22: Telegram is retired; Tailscale took its place.",
+        "plan": "docs/PLANS/done/ide-phone/2026-09-22-telegramretire-remove-telegram-tailscale-replaced-it.md"
+      }
+    },
+    {
+      "id": "tg-factory-reset-btn",
+      "kind": "retired",
+      "source": "js/components/settings-tabs/telegram-settings-manager.js",
+      "section": "advanced",
+      "mountsAs": "advanced.telegram",
+      "retiredKind": "panel",
+      "retiredBy": {
+        "ruling": "LA 2026-09-22: Telegram is retired; Tailscale took its place.",
+        "plan": "docs/PLANS/done/ide-phone/2026-09-22-telegramretire-remove-telegram-tailscale-replaced-it.md"
+      }
+    },
+    {
+      "id": "tg-gen-totp-btn",
+      "kind": "retired",
+      "source": "js/components/settings-tabs/telegram-settings-manager.js",
+      "section": "advanced",
+      "mountsAs": "advanced.telegram",
+      "retiredKind": "panel",
+      "retiredBy": {
+        "ruling": "LA 2026-09-22: Telegram is retired; Tailscale took its place.",
+        "plan": "docs/PLANS/done/ide-phone/2026-09-22-telegramretire-remove-telegram-tailscale-replaced-it.md"
+      }
+    },
+    {
+      "id": "tg-save-token-btn",
+      "kind": "retired",
+      "source": "js/components/settings-tabs/telegram-settings-manager.js",
+      "section": "advanced",
+      "mountsAs": "advanced.telegram",
+      "retiredKind": "panel",
+      "retiredBy": {
+        "ruling": "LA 2026-09-22: Telegram is retired; Tailscale took its place.",
+        "plan": "docs/PLANS/done/ide-phone/2026-09-22-telegramretire-remove-telegram-tailscale-replaced-it.md"
+      }
+    },
+    {
+      "id": "tg-show-qr-btn",
+      "kind": "retired",
+      "source": "js/components/settings-tabs/telegram-settings-manager.js",
+      "section": "advanced",
+      "mountsAs": "advanced.telegram",
+      "retiredKind": "panel",
+      "retiredBy": {
+        "ruling": "LA 2026-09-22: Telegram is retired; Tailscale took its place.",
+        "plan": "docs/PLANS/done/ide-phone/2026-09-22-telegramretire-remove-telegram-tailscale-replaced-it.md"
+      }
+    },
+    {
+      "id": "tg:chunk_interval_ms",
+      "kind": "retired",
+      "source": "js/components/settings-tabs/telegram-settings-manager.js",
+      "section": "advanced",
+      "mountsAs": "advanced.telegram",
+      "retiredKind": "panel",
+      "retiredBy": {
+        "ruling": "LA 2026-09-22: Telegram is retired; Tailscale took its place.",
+        "plan": "docs/PLANS/done/ide-phone/2026-09-22-telegramretire-remove-telegram-tailscale-replaced-it.md"
+      }
+    },
+    {
+      "id": "tg:chunk_max_chars",
+      "kind": "retired",
+      "source": "js/components/settings-tabs/telegram-settings-manager.js",
+      "section": "advanced",
+      "mountsAs": "advanced.telegram",
+      "retiredKind": "panel",
+      "retiredBy": {
+        "ruling": "LA 2026-09-22: Telegram is retired; Tailscale took its place.",
+        "plan": "docs/PLANS/done/ide-phone/2026-09-22-telegramretire-remove-telegram-tailscale-replaced-it.md"
+      }
+    },
+    {
+      "id": "module:js/components/settings-tabs/temperature-control.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/temperature-control.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "module:js/components/settings-tabs/tool-timeout-settings.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/tool-timeout-settings.js",
+      "section": "advanced",
+      "mountsAs": "advanced.timeouts"
+    },
+    {
+      "id": "module:js/components/settings-tabs/web-search-delegate-settings.js",
+      "kind": "panel",
+      "source": "js/components/settings-tabs/web-search-delegate-settings.js",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "tg:show_thoughts",
+      "kind": "retired",
+      "source": "js/components/settings-tabs/telegram-settings-manager.js",
+      "section": "advanced",
+      "registryId": "advanced.telegram-show-thoughts",
+      "storage": {
+        "store": "telegram",
+        "path": "show_thoughts"
+      },
+      "retiredKind": "scalar",
+      "retiredBy": {
+        "ruling": "LA 2026-09-22: Telegram is retired; Tailscale took its place.",
+        "plan": "docs/PLANS/done/ide-phone/2026-09-22-telegramretire-remove-telegram-tailscale-replaced-it.md"
+      }
+    },
+    {
+      "id": "tg:show_tool_calls",
+      "kind": "retired",
+      "source": "js/components/settings-tabs/telegram-settings-manager.js",
+      "section": "advanced",
+      "registryId": "advanced.telegram-show-tool-calls",
+      "storage": {
+        "store": "telegram",
+        "path": "show_tool_calls"
+      },
+      "retiredKind": "scalar",
+      "retiredBy": {
+        "ruling": "LA 2026-09-22: Telegram is retired; Tailscale took its place.",
+        "plan": "docs/PLANS/done/ide-phone/2026-09-22-telegramretire-remove-telegram-tailscale-replaced-it.md"
+      }
+    },
+    {
+      "id": "tg:notification_sound",
+      "kind": "retired",
+      "source": "js/components/settings-tabs/telegram-settings-manager.js",
+      "section": "advanced",
+      "registryId": "advanced.telegram-notification-sound",
+      "storage": {
+        "store": "telegram",
+        "path": "notification_sound"
+      },
+      "retiredKind": "scalar",
+      "retiredBy": {
+        "ruling": "LA 2026-09-22: Telegram is retired; Tailscale took its place.",
+        "plan": "docs/PLANS/done/ide-phone/2026-09-22-telegramretire-remove-telegram-tailscale-replaced-it.md"
+      }
+    },
+    {
+      "id": "tg:auto_approve_in_auto_mode",
+      "kind": "retired",
+      "source": "js/components/settings-tabs/telegram-settings-manager.js",
+      "section": "advanced",
+      "registryId": "advanced.telegram-auto-approve",
+      "storage": {
+        "store": "telegram",
+        "path": "auto_approve_in_auto_mode"
+      },
+      "retiredKind": "scalar",
+      "retiredBy": {
+        "ruling": "LA 2026-09-22: Telegram is retired; Tailscale took its place.",
+        "plan": "docs/PLANS/done/ide-phone/2026-09-22-telegramretire-remove-telegram-tailscale-replaced-it.md"
+      }
+    },
+    {
+      "id": "heartbeat-planner-active-hours-weekday-1",
+      "kind": "scalar",
+      "source": "js/components/settings-tabs/customizations/sections/heartbeat-runtime-planner-controls.js",
+      "section": "loop",
+      "registryId": "loop.planner-weekdays",
+      "storage": {
+        "store": "config",
+        "path": "heartbeat.planner.active_hours.allowed_weekdays"
+      }
+    },
+    {
+      "id": "heartbeat-planner-active-hours-weekday-2",
+      "kind": "scalar",
+      "source": "js/components/settings-tabs/customizations/sections/heartbeat-runtime-planner-controls.js",
+      "section": "loop",
+      "registryId": "loop.planner-weekdays",
+      "storage": {
+        "store": "config",
+        "path": "heartbeat.planner.active_hours.allowed_weekdays"
+      }
+    },
+    {
+      "id": "heartbeat-planner-active-hours-weekday-3",
+      "kind": "scalar",
+      "source": "js/components/settings-tabs/customizations/sections/heartbeat-runtime-planner-controls.js",
+      "section": "loop",
+      "registryId": "loop.planner-weekdays",
+      "storage": {
+        "store": "config",
+        "path": "heartbeat.planner.active_hours.allowed_weekdays"
+      }
+    },
+    {
+      "id": "heartbeat-planner-active-hours-weekday-4",
+      "kind": "scalar",
+      "source": "js/components/settings-tabs/customizations/sections/heartbeat-runtime-planner-controls.js",
+      "section": "loop",
+      "registryId": "loop.planner-weekdays",
+      "storage": {
+        "store": "config",
+        "path": "heartbeat.planner.active_hours.allowed_weekdays"
+      }
+    },
+    {
+      "id": "heartbeat-planner-active-hours-weekday-5",
+      "kind": "scalar",
+      "source": "js/components/settings-tabs/customizations/sections/heartbeat-runtime-planner-controls.js",
+      "section": "loop",
+      "registryId": "loop.planner-weekdays",
+      "storage": {
+        "store": "config",
+        "path": "heartbeat.planner.active_hours.allowed_weekdays"
+      }
+    },
+    {
+      "id": "heartbeat-planner-active-hours-weekday-6",
+      "kind": "scalar",
+      "source": "js/components/settings-tabs/customizations/sections/heartbeat-runtime-planner-controls.js",
+      "section": "loop",
+      "registryId": "loop.planner-weekdays",
+      "storage": {
+        "store": "config",
+        "path": "heartbeat.planner.active_hours.allowed_weekdays"
+      }
+    },
+    {
+      "id": "heartbeat-planner-active-hours-weekday-7",
+      "kind": "scalar",
+      "source": "js/components/settings-tabs/customizations/sections/heartbeat-runtime-planner-controls.js",
+      "section": "loop",
+      "registryId": "loop.planner-weekdays",
+      "storage": {
+        "store": "config",
+        "path": "heartbeat.planner.active_hours.allowed_weekdays"
+      }
+    },
+    {
+      "id": "group:model-providers.roster",
+      "kind": "panel",
+      "source": "pf3b-groups",
+      "section": "model-providers",
+      "mountsAs": "model-providers.roster"
+    },
+    {
+      "id": "group:model-providers.api-keys",
+      "kind": "panel",
+      "source": "pf3b-groups",
+      "section": "model-providers",
+      "mountsAs": "model-providers.api-keys"
+    },
+    {
+      "id": "group:model-providers.web-search",
+      "kind": "scalar",
+      "source": "pf3b-groups",
+      "section": "model-providers",
+      "registryId": "model-providers.web-search-delegate",
+      "storage": {
+        "store": "config",
+        "path": "web_search.delegate_agent_id"
+      }
+    },
+    {
+      "id": "group:behaviour.overseer",
+      "kind": "panel",
+      "source": "pf3b-groups",
+      "section": "behaviour",
+      "mountsAs": "behaviour.security"
+    },
+    {
+      "id": "group:behaviour.tools",
+      "kind": "panel",
+      "source": "pf3b-groups",
+      "section": "behaviour",
+      "mountsAs": "behaviour.safety"
+    },
+    {
+      "id": "group:behaviour.rules-workflows-roles",
+      "kind": "panel",
+      "source": "pf3b-groups",
+      "section": "behaviour",
+      "mountsAs": "behaviour.rules"
+    },
+    {
+      "id": "group:chat-history.summaries",
+      "kind": "panel",
+      "source": "pf3b-groups",
+      "section": "chat-history",
+      "mountsAs": "chat-history.summarizer"
+    },
+    {
+      "id": "group:chat-history.memory-learning",
+      "kind": "panel",
+      "source": "pf3b-groups",
+      "section": "chat-history",
+      "mountsAs": "chat-history.memories"
+    },
+    {
+      "id": "group:chat-history.storage",
+      "kind": "panel",
+      "source": "pf3b-groups",
+      "section": "chat-history",
+      "mountsAs": "chat-history.storage-cleanup"
+    },
+    {
+      "id": "group:compaction.compaction",
+      "kind": "panel",
+      "source": "pf3b-groups",
+      "section": "compaction",
+      "mountsAs": "compaction.context-usage"
+    },
+    {
+      "id": "group:speech.speech",
+      "kind": "scalar",
+      "source": "pf3b-groups",
+      "section": "speech",
+      "registryId": "speech.speed",
+      "storage": {
+        "store": "readaloud",
+        "path": "rate"
+      }
+    },
+    {
+      "id": "group:appearance.sound",
+      "kind": "scalar",
+      "source": "pf3b-groups",
+      "section": "appearance",
+      "registryId": "appearance.audio-notifications",
+      "storage": {
+        "store": "local",
+        "path": "audioNotificationsEnabled"
+      }
+    },
+    {
+      "id": "group:loop.heartbeat",
+      "kind": "panel",
+      "source": "pf3b-groups",
+      "section": "loop",
+      "mountsAs": "loop.heartbeat-runtime"
+    },
+    {
+      "id": "group:loop.schedule",
+      "kind": "panel",
+      "source": "pf3b-groups",
+      "section": "loop",
+      "mountsAs": "loop.heartbeat-pins"
+    },
+    {
+      "id": "group:loop.runtime-pins",
+      "kind": "panel",
+      "source": "pf3b-groups",
+      "section": "loop",
+      "mountsAs": "loop.heartbeat-pins"
+    },
+    {
+      "id": "group:integrations.telegram",
+      "kind": "retired",
+      "source": "pf3b-groups",
+      "section": "integrations",
+      "mountsAs": "advanced.telegram",
+      "retiredKind": "panel",
+      "retiredBy": {
+        "ruling": "LA 2026-09-22: Telegram is retired; Tailscale took its place.",
+        "plan": "docs/PLANS/done/ide-phone/2026-09-22-telegramretire-remove-telegram-tailscale-replaced-it.md"
+      }
+    },
+    {
+      "id": "group:integrations.mcp",
+      "kind": "panel",
+      "source": "pf3b-groups",
+      "section": "integrations",
+      "mountsAs": "advanced.mcp"
+    },
+    {
+      "id": "group:integrations.skills",
+      "kind": "panel",
+      "source": "pf3b-groups",
+      "section": "integrations",
+      "mountsAs": "advanced.skills"
+    },
+    {
+      "id": "group:integrations.rag",
+      "kind": "panel",
+      "source": "pf3b-groups",
+      "section": "integrations",
+      "mountsAs": "advanced.rag"
+    },
+    {
+      "id": "group:integrations.coming-later",
+      "kind": "panel",
+      "source": "pf3b-groups",
+      "section": "integrations",
+      "mountsAs": "integrations.plugins"
+    },
+    {
+      "id": "group:agent-identity.profile-library",
+      "kind": "panel",
+      "source": "pf3b-groups",
+      "section": "agent-identity",
+      "mountsAs": "advanced.profile-library"
+    },
+    {
+      "id": "group:agent-identity.project-identity",
+      "kind": "panel",
+      "source": "pf3b-groups",
+      "section": "agent-identity",
+      "mountsAs": "advanced.project-identity"
+    },
+    {
+      "id": "group:agent-identity.soul",
+      "kind": "panel",
+      "source": "pf3b-groups",
+      "section": "agent-identity",
+      "mountsAs": "advanced.soul"
+    },
+    {
+      "id": "group:agent-identity.dreams",
+      "kind": "panel",
+      "source": "pf3b-groups",
+      "section": "agent-identity",
+      "mountsAs": "advanced.dreams"
+    },
+    {
+      "id": "group:usage-cost.cost",
+      "kind": "panel",
+      "source": "pf3b-groups",
+      "section": "usage-cost",
+      "mountsAs": "advanced.cost"
+    },
+    {
+      "id": "group:advanced.timeouts",
+      "kind": "panel",
+      "source": "pf3b-groups",
+      "section": "advanced",
+      "mountsAs": "advanced.timeouts"
+    },
+    {
+      "id": "group:advanced.prompt-version",
+      "kind": "scalar",
+      "source": "pf3b-groups",
+      "section": "advanced",
+      "registryId": "advanced.prompt-version",
+      "storage": {
+        "store": "config",
+        "path": "feature_flags.prompt_version"
+      }
+    },
+    {
+      "id": "group:advanced.presets",
+      "kind": "panel",
+      "source": "pf3b-groups",
+      "section": "advanced",
+      "mountsAs": "advanced.preset-pinpals"
+    },
+    {
+      "id": "hr-readaloud-voice",
+      "kind": "scalar",
+      "source": "js/components/read-aloud-settings.js",
+      "section": "speech",
+      "registryId": "speech.voice",
+      "storage": {
+        "store": "readaloud",
+        "path": "voiceURI"
+      }
+    },
+    {
+      "id": "hr-readaloud-rate",
+      "kind": "scalar",
+      "source": "js/components/read-aloud-settings.js",
+      "section": "speech",
+      "registryId": "speech.speed",
+      "storage": {
+        "store": "readaloud",
+        "path": "rate"
+      }
+    },
+    {
+      "id": "hr-readaloud-pitch",
+      "kind": "scalar",
+      "source": "js/components/read-aloud-settings.js",
+      "section": "speech",
+      "registryId": "speech.pitch",
+      "storage": {
+        "store": "readaloud",
+        "path": "pitch"
+      }
+    },
+    {
+      "id": "hr-readaloud-volume",
+      "kind": "scalar",
+      "source": "js/components/read-aloud-settings.js",
+      "section": "speech",
+      "registryId": "speech.volume",
+      "storage": {
+        "store": "readaloud",
+        "path": "volume"
+      }
+    },
+    {
+      "id": "hr-readaloud-include-thinking",
+      "kind": "scalar",
+      "source": "js/components/read-aloud-settings.js",
+      "section": "speech",
+      "registryId": "speech.read-thinking",
+      "storage": {
+        "store": "readaloud",
+        "path": "includeThinking"
+      }
+    },
+    {
+      "id": "hr-readaloud-include-tools",
+      "kind": "scalar",
+      "source": "js/components/read-aloud-settings.js",
+      "section": "speech",
+      "registryId": "speech.read-tools",
+      "storage": {
+        "store": "readaloud",
+        "path": "includeTools"
+      }
+    },
+    {
+      "id": "integrations.plugins",
+      "kind": "panel",
+      "source": "pf3b-groups",
+      "section": "integrations",
+      "mountsAs": "integrations.plugins"
+    }
+  ]
+}

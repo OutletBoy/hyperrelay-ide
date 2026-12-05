@@ -1,0 +1,134 @@
+/*
+ * roster-order.css -- reordering the model roster (rosterdrag, 2026-09-26):
+ * roster-sortable.js sets data-sorting on the list, data-dragging on the
+ * lifted card and data-shift on the cards moving out of its way.
+ * Loads after roster.css (index.html). The grip itself is styled there.
+ */
+
+/* ---- reordering (roster-sortable.js) ---------------------------------- */
+
+/* The lifted card rides above the list; the others slide out of its way. */
+.hr-roster-list[data-sorting="1"] {
+    cursor: grabbing;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.hr-roster-list[data-sorting="1"] .hr-roster-row:not([data-dragging]) {
+    transition: transform 150ms ease;
+}
+
+.hr-roster-row[data-dragging="1"] {
+    z-index: 2;
+    background: var(--zinc-850);
+    border-radius: 10px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--zinc-700);
+}
+
+.hr-roster-list[data-sorting="1"] .hr-roster-grip {
+    cursor: grabbing;
+    opacity: 1;
+}
+
+.hr-roster-grip[aria-disabled="true"] {
+    cursor: default;
+}
+
+/* ---- Move up / Move down (persona-b2s, 2026-12-03) ----------------------
+ * Two quiet chevrons on every card, beside the switch. The end ones stay in
+ * place, dimmed, focusable, and say "Already at the top / bottom". */
+.hr-roster-row {
+    grid-template-columns: 14px 36px minmax(0, 1fr) auto auto auto auto;
+    grid-template-areas: "grip mark main chip moves switch menu";
+}
+
+.hr-roster-moves {
+    grid-area: moves;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.hr-roster-move {
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--zinc-300);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.hr-roster-move:hover {
+    background: var(--zinc-800);
+    color: var(--zinc-100);
+}
+
+.hr-roster-move:focus-visible {
+    outline: 2px solid var(--set-focus-ring);
+    outline-offset: 2px;
+}
+
+.hr-roster-move[aria-disabled="true"] {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.hr-roster-move[aria-disabled="true"]:hover {
+    background: none;
+    color: var(--zinc-300);
+}
+
+/* read by a screen reader, not drawn */
+.hr-roster-say {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* The phone: the two 44 px buttons sit under the switch and the menu, on the
+ * row's second line beside the status, so the model's name keeps its width. */
+@media (max-width: 600px) {
+    .hr-roster-row {
+        grid-template-columns: 44px 36px 8px minmax(0, 1fr) 4px 44px 44px;
+        grid-template-areas:
+            "grip mark . main . switch menu"
+            "grip mark . chip . moves moves";
+    }
+
+    .hr-roster-moves {
+        gap: 0;
+    }
+
+    .hr-roster-move {
+        width: 44px;
+        height: 44px;
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 359px) {
+    .hr-roster-row {
+        grid-template-columns: 44px minmax(0, 1fr) 4px 44px 44px;
+        grid-template-areas:
+            "grip main . switch menu"
+            "grip chip . moves moves";
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hr-roster-list[data-sorting="1"] .hr-roster-row:not([data-dragging]) {
+        transition: none;
+    }
+}

@@ -1,0 +1,563 @@
+/**
+ * cognitive-params.css -- Styles for the Cognitive Parameters Settings Component
+ *
+ * Wave 3a Task 2 (SB-5.23). Premium aesthetics per ADR-004:
+ *   - Custom listbox effort dropdown (replaces native <select>)
+ *   - Visually-distinct disabled MAX state (lock + muted tone, NOT browser default)
+ *   - Tooltip fade-in on disabled MAX
+ *   - Focus accent-glow ring on numeric thinking-budget input
+ *   - Validation-state transitions (success / warning / error)
+ *   - Per-provider conditional surface crossfade (200-300 ms)
+ *   - Skeleton loader during fetch
+ *   - Error card with retry recovery
+ *   - prefers-reduced-motion fallback preserves aesthetic intent
+ *
+ * Design vocabulary:
+ *   - Tokens prefixed with --cog- (component-scoped, no global pollution)
+ *   - Selectors prefixed with .cog- (BEM-flavored attribute scoping)
+ *   - Animations: ease-out entrances 200-260 ms, ease-in exits 160-200 ms
+ *   - Spring feel via cubic-bezier(0.22, 1, 0.36, 1) on listbox open
+ *
+ * The JS module (cognitive-params.js) injects this stylesheet idempotently
+ * via ensureCogParamsStyles(); the .css file is the canonical authoring
+ * source. Both must remain byte-identical at the styles section -- if one
+ * is edited, copy the change to the other.
+ */
+
+/* ============================================================
+ * Component-scoped design tokens
+ * ============================================================ */
+
+.cog-params-root {
+    --cog-bg-panel: #16161a;
+    --cog-bg-elev: #1c1c22;
+    --cog-bg-elev-2: #232329;
+    --cog-border: rgba(127, 127, 145, 0.18);
+    --cog-border-strong: rgba(159, 159, 179, 0.30);
+    --cog-text-primary: #e6e6ec;
+    --cog-text-secondary: #a8a8b3;
+    --cog-text-muted: #6b6b78;
+    --cog-accent: #8b5cf6;       /* violet-500 family */
+    --cog-accent-soft: rgba(139, 92, 246, 0.18);
+    --cog-accent-glow: rgba(139, 92, 246, 0.42);
+    --cog-success: #34d399;       /* emerald-400 */
+    --cog-warning: #fbbf24;       /* amber-400 */
+    --cog-error:   #f43f5e;       /* rose-500 */
+    --cog-radius: 10px;
+    --cog-radius-sm: 6px;
+    --cog-shadow-elev: 0 6px 24px rgba(0, 0, 0, 0.32);
+    --cog-shadow-glow: 0 0 0 3px var(--cog-accent-soft);
+    --cog-trans-fast: 160ms;
+    --cog-trans-base: 220ms;
+    --cog-trans-slow: 280ms;
+    --cog-spring: cubic-bezier(0.22, 1, 0.36, 1);
+
+    color: var(--cog-text-primary);
+    font-family: inherit;
+}
+
+/* ============================================================
+ * Container + section layout
+ * ============================================================ */
+
+.cog-params-root {
+    display: block;
+    margin-top: 1rem;
+    padding: 14px;
+    background: linear-gradient(180deg, var(--cog-bg-panel) 0%, var(--cog-bg-elev) 100%);
+    border: 1px solid var(--cog-border);
+    border-radius: var(--cog-radius);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
+}
+
+.cog-section {
+    border-top: 1px solid var(--cog-border);
+    margin-top: 12px;
+    padding-top: 12px;
+}
+
+.cog-section:first-of-type {
+    border-top: none;
+    margin-top: 0;
+    padding-top: 0;
+}
+
+.cog-section-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 8px 0;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: var(--cog-accent);
+}
+
+.cog-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cog-row + .cog-row {
+    margin-top: 10px;
+}
+
+.cog-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--cog-text-secondary);
+    line-height: 1.35;
+}
+
+.cog-help {
+    font-size: 10.5px;
+    color: var(--cog-text-muted);
+    line-height: 1.45;
+}
+
+/* ============================================================
+ * Custom listbox (effort dropdown -- replaces native <select>)
+ * ============================================================ */
+
+.cog-effort-listbox {
+    position: relative;
+    user-select: none;
+}
+
+.cog-effort-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    background: var(--cog-bg-elev-2);
+    border: 1px solid var(--cog-border-strong);
+    border-radius: var(--cog-radius-sm);
+    color: var(--cog-text-primary);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+        border-color var(--cog-trans-fast) ease-out,
+        box-shadow   var(--cog-trans-fast) ease-out,
+        transform    var(--cog-trans-fast) ease-out,
+        background-color var(--cog-trans-fast) ease-out;
+}
+
+.cog-effort-trigger:hover {
+    background: var(--cog-bg-elev-2);
+    border-color: var(--cog-accent);
+    transform: scale(1.005);
+}
+
+.cog-effort-trigger:focus-visible,
+.cog-effort-trigger[aria-expanded="true"] {
+    outline: none;
+    border-color: var(--cog-accent);
+    box-shadow: var(--cog-shadow-glow);
+}
+
+.cog-effort-trigger-caret {
+    transition: transform var(--cog-trans-base) var(--cog-spring);
+    color: var(--cog-text-muted);
+    font-size: 10px;
+}
+
+.cog-effort-trigger[aria-expanded="true"] .cog-effort-trigger-caret {
+    transform: rotate(180deg);
+    color: var(--cog-accent);
+}
+
+.cog-effort-options {
+    position: absolute;
+    z-index: 50;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 4px;
+    list-style: none;
+    background: rgba(28, 28, 34, 0.92);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid var(--cog-border-strong);
+    border-radius: var(--cog-radius-sm);
+    box-shadow: var(--cog-shadow-elev);
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+    pointer-events: none;
+    transition:
+        opacity   var(--cog-trans-base) ease-out,
+        transform var(--cog-trans-base) var(--cog-spring);
+}
+
+.cog-effort-listbox[data-open="true"] .cog-effort-options {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+.cog-effort-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 10px;
+    margin: 2px 0;
+    border-radius: var(--cog-radius-sm);
+    color: var(--cog-text-primary);
+    font-size: 13px;
+    cursor: pointer;
+    transition:
+        background-color var(--cog-trans-fast) ease-out,
+        color            var(--cog-trans-fast) ease-out,
+        transform        var(--cog-trans-fast) ease-out;
+}
+
+.cog-effort-option-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cog-effort-option-sublabel {
+    font-size: 10.5px;
+    color: var(--cog-text-muted);
+    font-weight: 400;
+}
+
+.cog-effort-option:hover:not(.cog-effort-option--disabled),
+.cog-effort-option[aria-selected="true"]:not(.cog-effort-option--disabled) {
+    background: var(--cog-accent-soft);
+    color: var(--cog-text-primary);
+    transform: translateX(2px);
+}
+
+.cog-effort-option[aria-selected="true"]::after {
+    content: "\f00c"; /* fa-check */
+    font-family: "Font Awesome 6 Free", "Font Awesome 5 Free", sans-serif;
+    font-weight: 900;
+    font-size: 10px;
+    color: var(--cog-accent);
+}
+
+/* ===== Disabled MAX option ===== */
+
+.cog-effort-option--disabled {
+    cursor: not-allowed;
+    color: var(--cog-text-muted);
+    opacity: 0.55;
+    position: relative;
+}
+
+.cog-effort-option--disabled .cog-effort-option-label::before {
+    content: "\f023"; /* fa-lock */
+    font-family: "Font Awesome 6 Free", "Font Awesome 5 Free", sans-serif;
+    font-weight: 900;
+    font-size: 10px;
+    margin-right: 4px;
+    color: var(--cog-text-muted);
+}
+
+.cog-effort-option--disabled:hover .cog-effort-tooltip {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.cog-effort-tooltip {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    right: 0;
+    padding: 6px 10px;
+    background: rgba(20, 20, 24, 0.96);
+    border: 1px solid var(--cog-border-strong);
+    border-radius: var(--cog-radius-sm);
+    color: var(--cog-text-primary);
+    font-size: 11px;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(4px);
+    pointer-events: none;
+    box-shadow: var(--cog-shadow-elev);
+    transition:
+        opacity   var(--cog-trans-base) ease-out,
+        transform var(--cog-trans-base) ease-out;
+}
+
+/* ============================================================
+ * Thinking-budget numeric input
+ * ============================================================ */
+
+.cog-budget-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cog-budget-input-wrap {
+    position: relative;
+}
+
+.cog-budget-input {
+    width: 100%;
+    padding: 10px 60px 10px 12px;
+    background: var(--cog-bg-elev-2);
+    border: 1px solid var(--cog-border-strong);
+    border-radius: var(--cog-radius-sm);
+    color: var(--cog-text-primary);
+    font-size: 13px;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    transition:
+        border-color var(--cog-trans-fast) ease-out,
+        box-shadow   var(--cog-trans-fast) ease-out,
+        background-color var(--cog-trans-fast) ease-out;
+}
+
+.cog-budget-input:hover {
+    border-color: var(--cog-border-strong);
+    background: var(--cog-bg-elev-2);
+}
+
+.cog-budget-input:focus,
+.cog-budget-input:focus-visible {
+    outline: none;
+    border-color: var(--cog-accent);
+    box-shadow: var(--cog-shadow-glow);
+}
+
+.cog-budget-suffix {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 11px;
+    color: var(--cog-text-muted);
+    pointer-events: none;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+/* ============================================================
+ * Validation states (success / warning / error)
+ * ============================================================ */
+
+.cog-budget-row[data-validation="success"] .cog-budget-input {
+    border-color: var(--cog-success);
+}
+
+.cog-budget-row[data-validation="warning"] .cog-budget-input {
+    border-color: var(--cog-warning);
+}
+
+.cog-budget-row[data-validation="error"] .cog-budget-input {
+    border-color: var(--cog-error);
+}
+
+.cog-validation-msg {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    line-height: 1.4;
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition:
+        opacity    var(--cog-trans-base) ease-out,
+        max-height var(--cog-trans-base) ease-out;
+}
+
+.cog-budget-row[data-validation] .cog-validation-msg {
+    opacity: 1;
+    max-height: 36px;
+}
+
+.cog-budget-row[data-validation="success"] .cog-validation-msg { color: var(--cog-success); }
+.cog-budget-row[data-validation="warning"] .cog-validation-msg { color: var(--cog-warning); }
+.cog-budget-row[data-validation="error"]   .cog-validation-msg { color: var(--cog-error);   }
+
+.cog-validation-msg .cog-validation-icon {
+    animation: cogIconPop var(--cog-trans-base) var(--cog-spring) both;
+}
+
+@keyframes cogIconPop {
+    0%   { transform: scale(0.6); opacity: 0; }
+    60%  { transform: scale(1.18); opacity: 1; }
+    100% { transform: scale(1.0);  opacity: 1; }
+}
+
+/* ============================================================
+ * Per-provider conditional sub-panels (crossfade reveal)
+ * ============================================================ */
+
+.cog-provider-panel {
+    overflow: hidden;
+    opacity: 0;
+    max-height: 0;
+    transform: translateY(-4px);
+    transition:
+        opacity    var(--cog-trans-slow) ease-out,
+        max-height var(--cog-trans-slow) ease-out,
+        transform  var(--cog-trans-slow) ease-out;
+}
+
+.cog-provider-panel[data-visible="true"] {
+    opacity: 1;
+    max-height: 800px;
+    transform: translateY(0);
+}
+
+/* ============================================================
+ * Skeleton loader (shown while capability fetch in flight)
+ * ============================================================ */
+
+.cog-skeleton {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+    background: var(--cog-bg-panel);
+    border: 1px solid var(--cog-border);
+    border-radius: var(--cog-radius);
+}
+
+.cog-skeleton-bar {
+    height: 14px;
+    border-radius: 4px;
+    background: linear-gradient(
+        90deg,
+        rgba(127, 127, 145, 0.06) 0%,
+        rgba(159, 159, 179, 0.16) 50%,
+        rgba(127, 127, 145, 0.06) 100%
+    );
+    background-size: 200% 100%;
+    animation: cogShimmer 1400ms linear infinite;
+}
+
+.cog-skeleton-bar--short { width: 40%; }
+.cog-skeleton-bar--mid   { width: 70%; }
+.cog-skeleton-bar--long  { width: 100%; }
+
+@keyframes cogShimmer {
+    from { background-position: 200% 0; }
+    to   { background-position: -200% 0; }
+}
+
+/* ============================================================
+ * Error card (capability fetch failed)
+ * ============================================================ */
+
+.cog-error-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px;
+    background: rgba(244, 63, 94, 0.06);
+    border: 1px solid rgba(244, 63, 94, 0.32);
+    border-radius: var(--cog-radius);
+    color: var(--cog-text-primary);
+    animation: cogFadeIn var(--cog-trans-base) ease-out both;
+}
+
+.cog-error-icon {
+    flex-shrink: 0;
+    color: var(--cog-error);
+    font-size: 18px;
+    margin-top: 2px;
+}
+
+.cog-error-body {
+    flex: 1;
+}
+
+.cog-error-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cog-error);
+    margin-bottom: 4px;
+}
+
+.cog-error-msg {
+    font-size: 11.5px;
+    color: var(--cog-text-secondary);
+    line-height: 1.45;
+    margin-bottom: 10px;
+    word-break: break-word;
+}
+
+.cog-retry-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    background: var(--cog-error);
+    color: #fff;
+    border: none;
+    border-radius: var(--cog-radius-sm);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color var(--cog-trans-fast) ease-out,
+        transform        var(--cog-trans-fast) ease-out,
+        box-shadow       var(--cog-trans-fast) ease-out;
+}
+
+.cog-retry-btn:hover {
+    background: #fb5d75;
+    transform: scale(1.03);
+    box-shadow: 0 4px 14px rgba(244, 63, 94, 0.32);
+}
+
+.cog-retry-btn:active {
+    transform: scale(0.97);
+}
+
+@keyframes cogFadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+ * Reduced-motion fallback (preserves aesthetic intent)
+ * ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .cog-params-root,
+    .cog-effort-trigger,
+    .cog-effort-options,
+    .cog-effort-option,
+    .cog-effort-tooltip,
+    .cog-budget-input,
+    .cog-validation-msg,
+    .cog-provider-panel,
+    .cog-skeleton-bar,
+    .cog-error-card,
+    .cog-retry-btn {
+        transition-duration: 0.001ms !important;
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+    }
+
+    /* Preserve aesthetic intent: cross-fade still occurs (just instant);
+     * skeleton loader holds a static shimmer end-state; spring caret rotates
+     * via opacity binding rather than transform. */
+    .cog-effort-listbox[data-open="true"] .cog-effort-options {
+        opacity: 1;
+        transform: none;
+    }
+    .cog-skeleton-bar {
+        background: rgba(127, 127, 145, 0.12);
+    }
+    .cog-effort-option:hover:not(.cog-effort-option--disabled) {
+        transform: none;
+    }
+    .cog-retry-btn:hover {
+        transform: none;
+    }
+}

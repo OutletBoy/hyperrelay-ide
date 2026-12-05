@@ -1,0 +1,219 @@
+/* auto-mode-dialog.css -- realauto-b (K8, K11, ADR-177).
+ *
+ * Dark-only styles for:
+ *   * B4 / K9: Auto-mode pause banner on approval cards (.rac-card-autopause)
+ *   * B5 / K10: Auto-mode in-page explainer dialog (.amc-overlay / .amc-modal)
+ *   * B6: Auto-mode Settings rows (.amc-settings-row)
+ *
+ * Split out of auto-blocked-indicator.css so the chip stylesheet stays focused
+ * on the Blocked chip and panel. Desktop (1280px) and phone (390px) share one
+ * dark theme; phone buttons are at least 44px.
+ */
+
+/* -- B4 / K9: Auto mode pause heading & notice on approval cards -- */
+.rac-card-autopause {
+    border-color: var(--abi-amber-border);
+}
+
+.rac-card-autopause .rac-title-text {
+    color: var(--amber-400);
+    text-transform: none;
+    letter-spacing: 0.01em;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.rac-autopause-banner {
+    padding: 8px 16px;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--abi-amber-ink);
+    background: var(--abi-amber-bg);
+    border-bottom: 1px solid var(--abi-amber-border);
+}
+
+/* -- B5 / K10: Auto mode in-page explainer dialog -- */
+.amc-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: var(--abi-scrim);
+    backdrop-filter: blur(2px);
+    box-sizing: border-box;
+}
+
+.amc-modal {
+    width: 100%;
+    max-width: 31rem;
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    padding: 22px 24px 20px;
+    border: 1px solid var(--abi-amber-border);
+    border-radius: 12px;
+    background: var(--abi-panel-bg);
+    color: var(--abi-ink-body);
+    box-shadow: var(--abi-shadow);
+}
+
+.amc-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--abi-amber);
+}
+
+.amc-title {
+    margin: 0 0 10px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--abi-ink);
+}
+
+.amc-body {
+    margin: 0 0 18px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--abi-ink-body);
+}
+
+.amc-intro {
+    margin: 0 0 12px;
+    color: var(--abi-ink-muted);
+}
+
+.amc-points {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.amc-point {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--abi-border-subtle);
+    background: var(--abi-card-bg);
+}
+
+.amc-point-icon {
+    flex: 0 0 auto;
+    margin-top: 3px;
+    font-size: 12px;
+    color: var(--abi-amber);
+}
+
+.amc-point-text {
+    color: var(--abi-ink-body);
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.amc-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.amc-btn {
+    padding: 9px 18px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.amc-btn-cancel {
+    background: transparent;
+    border-color: var(--abi-border);
+    color: var(--abi-ink-body);
+}
+
+.amc-btn-cancel:hover {
+    background: var(--abi-bg-hover);
+}
+
+.amc-btn-confirm {
+    background: var(--abi-amber-btn);
+    border-color: var(--abi-amber-btn);
+    color: var(--abi-on-amber);
+}
+
+.amc-btn-confirm:hover {
+    background: var(--abi-amber-btn-hover);
+    border-color: var(--abi-amber-btn-hover);
+}
+
+.amc-btn:focus-visible {
+    outline: 2px solid var(--abi-amber);
+    outline-offset: 2px;
+}
+
+/* -- B6: Auto mode rows in Settings -> Behaviour & permissions -- */
+.amc-settings-row {
+    min-height: 0;
+}
+
+.amc-settings-icon {
+    flex: 0 0 auto;
+    margin-right: 8px;
+    font-size: 13px;
+    color: var(--abi-amber);
+}
+
+.amc-settings-point {
+    font-weight: 400;
+    line-height: 1.45;
+}
+
+/* -- Phone 390px sizing: >= 44px tap targets and zero horizontal overflow -- */
+@media (max-width: 640px) {
+    .amc-overlay {
+        padding: 12px;
+    }
+    .amc-modal {
+        padding: 18px 16px 16px;
+    }
+    .amc-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+    .amc-btn {
+        min-height: 44px;
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .amc-btn {
+        transition-duration: 0ms;
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .amc-overlay {
+        backdrop-filter: none;
+    }
+}

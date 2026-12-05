@@ -1,0 +1,232 @@
+# ============================================================
+# HyperRelay .gitignore — Open Source Edition (AGPL-3.0)
+# ============================================================
+# CRITICAL: This file protects API keys, user data, sessions,
+# and internal strategy documents from being committed.
+# Review this file before EVERY public push.
+# ============================================================
+
+# ──────────────────────────────────────────────────────────────
+# 🚨 SENSITIVE — Runtime data with API keys and user content
+# ──────────────────────────────────────────────────────────────
+
+# Relay directory — contains config.json with LIVE API KEYS,
+# sessions, chats, debug payloads, roster, roles, metrics, etc.
+# NEVER commit this directory. Use relay/config.example.json as template.
+relay/
+
+# Legacy user data directory
+.hyperrelay/
+
+# Project-specific user data (artifacts, customizations, checkpoints)
+.pinpals/
+
+# Root-level roster/roles — contain API keys and user-specific data
+roster.json
+roles.json
+
+# ──────────────────────────────────────────────────────────────
+# 📋 INTERNAL — Strategy and AI memory (not for public)
+# ──────────────────────────────────────────────────────────────
+
+# Internal competitive strategy (not for public consumption)
+docs/COMPETITIVE-RESPONSE-PLAN.md
+docs/OPEN-SOURCE-PREP-CHECKLIST.md
+docs/LAUNCH_GUIDE.md
+docs/PROJECT-MASTER-GUIDE.md
+docs/GITHUB-GUIDE.md
+
+# Internal reference material — contains third-party source templates,
+# competitive analysis, and internal strategy docs. NEVER commit.
+docs/implementation-plans/Important/
+
+# Files containing direct references to third-party source code
+docs/implementation-plans/T0-finish-started/SKILL_ECOSYSTEM_IMPLEMENTATION_PLAN.md
+docs/implementation-plans/T0-finish-started/SKILL_ECOSYSTEM_ROADMAP.md
+
+# AI-specific memory and changelog (per-project, not generalizable)
+docs/AI_SHARED_MEMORY/
+
+# Legacy documentation archive (may reference sensitive data)
+docs/Old_Not_needed/
+
+# ──────────────────────────────────────────────────────────────
+# 🐍 Python
+# ──────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+.pytest_cache/
+*.egg
+dist/
+build/
+.tox/
+
+# ──────────────────────────────────────────────────────────────
+# 🔧 IDE / Editor
+# ──────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+.windsurf/
+
+# ──────────────────────────────────────────────────────────────
+# 💻 OS
+# ──────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+
+# ──────────────────────────────────────────────────────────────
+# 📁 Misc
+# ──────────────────────────────────────────────────────────────
+
+# Backup files (created by file writes)
+*.bak
+*.deleted.bak
+
+# Temp / audit scripts
+_audit_sizes.py
+_cleanup.py
+
+# Environment files (if ever created)
+.env
+.env.local
+.env.production
+.env.*.local
+
+# Node modules (if ever used for tooling)
+node_modules/
+
+# Stray / personal files
+testing123.txt
+USER FILES/
+.agent/
+global/
+# root only (2026-10-22): a bare scripts/ swallowed every skill and fixture scripts/ folder
+/scripts/
+
+# Cloned reference repositories (re-clone on demand)
+
+# Archived codebase reference (private, never distributed)
+
+# Project instructions (contains IP sanitization rules and competitive strategy)
+CLAUDE.md
+
+# Clone-code raw extractions (read-only reference material, §4.5.8)
+# Keep ignored: bulky, not authored, consulted via Read only.
+
+# CC identifier names + file:line throughout). Reference-only per sec.4.5 extraction-
+# artifact rules -- NEVER commit; consume into audits then discard.
+docs/FABEL_RESPONCE
+
+# Third-party code reviews and reference analysis
+docs/OPEN_CLAUDE_REVIEWS/refrence/
+
+# Verification and test suites (private, not for distribution)
+verification/
+
+# Claude Code agent configuration (local, per-machine)
+.claude/
+
+# Agent rules and profiles (internal engineering rules)
+.agents/
+
+# Documentation tree — now TRACKED locally per Fresh Repo Maneuver.
+# This private repo is never published; V3 release copies clean production
+# files into a virgin repo. Local git tracking gives rollback for plan edits.
+# (Specific sensitive docs/* paths above remain ignored.)
+
+# Unused / archived assets (large generated images)
+assets/unused/
+
+# Internal test suite: tracked in full (ADR-130 slice 1, testrot, 2026-09-15 --
+# the prior `tests/*` ignore hid 107 real test files from the repo). Only
+# bytecode caches are ignored; the sprint-subdir whitelist that used to
+# re-include specific paths is gone with the wholesale ignore it existed to
+# route around.
+tests/**/__pycache__/
+
+# Backup source files (not for public)
+server/engine/llm_bridge_backup.py
+
+# Playwright MCP browser controller capture traces.
+# *.yml page snapshots and *.log console captures may embed plaintext API
+# response bodies (e.g., /api/config). Never commit; clean periodically.
+.playwright-mcp/
+
+# Transient CLAUDE.md sec21 planning scratchpads -- disposable, 14-day-cleanup-eligible;
+# NEVER enter the repo (the carve-out from the Fresh Repo Maneuver's durable-docs tracking).
+docs/superpowers/working-context/
+
+# ──────────────────────────────────────────────────────────────
+# ✅ EXPLICITLY TRACKED (override ignores above)
+# ──────────────────────────────────────────────────────────────
+# These example/template files inside relay/ ARE committed:
+!relay/config.example.json
+!relay/roster.example.json
+
+# LA-directed pre-edit backup folders (2026-08-02): hold copies of gitignored rulebooks
+# (CLAUDE.md) that must never become committable via a backup sweep (sec-15.8).
+BACKUP-*/
+
+# runner runtime state + relocated backups (2026-08-05, r39)
+claudemdwork/
+docs/superpowers/handbacks/runner-logs/
+docs/superpowers/handbacks/runner-selftest.md
+docs/superpowers/dispatch-queue/.RUNNING
+tools/cc-relay/runtime/
+
+# plantracker's generated page: rebuilt fresh every run, never committed.
+tools/plantracker/out/
+
+# Worker transcripts: the runner writes these beside the handbacks. MEASURED
+# 2026-08-26: 48 files = 267 MB, 1.3% of tracked files carrying most of the
+# repo's bulk. Tracking them made every `git worktree add` copy 267 MB (13
+# worktrees live at the time) and put 267 MB in front of every repo-wide
+# grep -- 142 of 204 worker searches were repo-wide. They stay ON DISK for
+# forensics and are readable exactly as before; the HANDBACK is the record
+# that belongs in git.
+#
+# WHAT IT DID TO THE RUNNER'S OWN AUTO-COMMIT, stated exactly because the
+# first version of this line had the verb backwards: untracking did not
+# STOP that commit, it made it FAIL. `git add` on an ignored path exits 1,
+# and `runner.collect` caught the failure into a `commit_error` field that
+# no reader consumed -- so every run after this change failed silently.
+# MEASURED: the auto-commit succeeded 49 times, 2026-08-19 to 2026-08-26,
+# and once -- `0c69c09e` -- its missing pathspec swept two unrelated review
+# files into a transcript commit, so the hazard was real and not
+# hypothetical. The attempt itself was DELETED in the D23 runner-commit
+# slice; nothing fights this rule any more, and this rule was never the bug.
+docs/superpowers/handbacks/*transcript*.md
+docs/superpowers/handbacks/*.prompt.txt
+
+# phonemode: the key the phone carries. A secret inside the thing it protects
+# protects nothing -- the same rule that keeps the key out of the served bytes
+# (server/phoneaccess.py) keeps the FILE out of the repo.
+#
+# By default it is not here at all: server/phonekey.py puts it on the
+# platform's own per-user state path, OUTSIDE this tree, beside where the loop
+# keeps its runtime state. This entry is the SECOND wall, and it is not
+# decorative: HYPERRELAY_STATE_DIR can point the store anywhere, a worktree
+# included, and the day somebody points it at a checkout the key must not
+# become committable. Unanchored on purpose, so it matches at any depth.
+phone-key
+# The record beside it (phonelink D3): when the key was made. Same wall.
+phone-key.meta
+.hyperrelay-state/
+.hyperrelay
+
+
+# IDE per-workspace runtime state (context engine); never tracked (a test leak landed via da6cd632)
+/workspaces/

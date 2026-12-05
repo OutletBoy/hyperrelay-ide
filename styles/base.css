@@ -1,0 +1,79 @@
+/* Sprint 12.7 F2 -- global scrollbar default (was 8px hex; now 6px token) */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+    background: transparent;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--zinc-600);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--zinc-500);
+}
+
+@keyframes pulse-glow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 5px rgba(139, 92, 246, 0.2);
+    }
+
+    50% {
+        box-shadow: 0 0 15px rgba(139, 92, 246, 0.5);
+    }
+}
+
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fade-in-up 0.3s ease-out;
+}
+
+.animate-fade-in {
+    animation: fade-in-up 0.3s ease-out;
+}
+
+.ai-glow {
+    animation: pulse-glow 2s infinite;
+}
+
+pre[class*="language-"] {
+    background: #0f0f11 !important;
+    border-radius: 8px;
+    padding: 1rem;
+    margin: 0.5rem 0;
+    font-size: 0.85rem;
+    border: 1px solid #3f3f46;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+code[class*="language-"] {
+    font-family: 'Fira Code', Consolas, Monaco, monospace;
+}
+
+:not(pre)>code {
+    background: #1e1e1e;
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+    font-family: 'Fira Code', Consolas, Monaco, monospace;
+    font-size: 0.85em;
+    color: #e5c07b;
+}

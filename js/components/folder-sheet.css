@@ -1,0 +1,235 @@
+/*
+ * folder-sheet.css -- "Open a project" on a device that is not the PC (phonefolder).
+ * A file explorer's folder picker: path bar, Quick access pane (the phone's first
+ * screen), explorer rows. Every rule is named #hr-folder-sheet / .hr-folder- so it
+ * cannot restyle the IDE. Colours come from the IDE's tokens (styles/main.css) the
+ * way the Files pane uses them (js/components/file-explorer.css); a light theme
+ * follows <html data-theme="light"> when the IDE sets it. Phone targets are 44 px+,
+ * rows 48 px. The tail styles the "project changed on another device" bar.
+ */
+
+#hr-folder-sheet {
+    --fs-bg: var(--zinc-950); --fs-panel: var(--zinc-900); --fs-line: var(--zinc-800);
+    --fs-text: var(--zinc-200); --fs-strong: var(--zinc-100); --fs-dim: var(--zinc-500);
+    --fs-hover: var(--zinc-880); --fs-sel: var(--zinc-850); --fs-sel-line: var(--zinc-600);
+    --fs-focus: var(--zinc-400); --fs-folder: var(--amber-400); --fs-error: var(--rose-300);
+    --fs-primary-bg: var(--zinc-200); --fs-primary-fg: var(--zinc-950);
+    width: min(880px, calc(100vw - 32px));
+    height: min(620px, calc(100dvh - 64px));
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: 1px solid var(--fs-line);
+    border-radius: 12px;
+    background: var(--fs-bg);
+    color: var(--fs-text);
+    font: 14px/1.35 var(--sans, system-ui, sans-serif);
+}
+:root[data-theme="light"] #hr-folder-sheet {
+    --fs-bg: var(--zinc-100); --fs-panel: #fff; --fs-line: var(--zinc-300);
+    --fs-text: var(--zinc-800); --fs-strong: var(--zinc-950); --fs-dim: var(--zinc-600);
+    --fs-hover: var(--zinc-200); --fs-sel: var(--zinc-300); --fs-sel-line: var(--zinc-500);
+    --fs-focus: var(--zinc-700); --fs-error: var(--rose-600);
+    --fs-primary-bg: var(--zinc-900); --fs-primary-fg: var(--zinc-100);
+}
+#hr-folder-sheet[open] { display: flex; flex-direction: column; }
+#hr-folder-sheet::backdrop { background: rgba(0, 0, 0, 0.6); }
+#hr-folder-sheet [hidden] { display: none !important; }
+#hr-folder-sheet :focus-visible { outline: 2px solid var(--fs-focus); outline-offset: 1px; }
+
+.hr-folder-head { padding: 14px 16px 6px; }
+.hr-folder-title { margin: 0; font-size: 17px; font-weight: 600; color: var(--fs-strong); }
+
+.hr-folder-icon {
+    flex: none; width: 18px; height: 18px;
+    fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
+}
+.hr-folder-icon-folder, .hr-folder-icon-newFolder { color: var(--fs-folder); }
+.hr-folder-icon-folder { fill: color-mix(in srgb, var(--fs-folder) 24%, transparent); }
+
+/* --- the toolbar: back arrow, breadcrumbs (or the path box), tools --- */
+.hr-folder-toolbar {
+    display: flex; align-items: center; gap: 4px; padding: 4px 12px 10px;
+    border-bottom: 1px solid var(--fs-line);
+}
+.hr-folder-tool {
+    flex: none; display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; padding: 0; border: 0; border-radius: 8px;
+    background: transparent; color: var(--fs-dim); cursor: pointer;
+}
+.hr-folder-tool:hover:not(:disabled), .hr-folder-tool[aria-expanded="true"] { background: var(--fs-hover); color: var(--fs-text); }
+.hr-folder-tool:disabled { opacity: 0.4; cursor: default; }
+.hr-folder-pathbox { flex: 1 1 auto; min-width: 0; display: flex; }
+.hr-folder-crumbs {
+    flex: 1 1 auto; min-width: 0; display: flex; align-items: center; height: 36px;
+    border: 1px solid var(--fs-line); border-radius: 8px; background: var(--fs-panel);
+    overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
+}
+.hr-folder-crumbs::-webkit-scrollbar { display: none; }
+.hr-folder-crumb-list { flex: none; display: flex; align-items: center; margin: 0; padding: 0 4px; list-style: none; }
+.hr-folder-crumb-list li { flex: none; display: flex; align-items: center; }
+.hr-folder-crumb-list li + li::before { content: "\203A"; padding: 0 1px; color: var(--fs-dim); }
+.hr-folder-crumb {
+    max-width: 220px; padding: 4px 6px; border: 0; border-radius: 6px; background: transparent;
+    color: var(--fs-text); font: inherit; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
+}
+.hr-folder-crumb:hover { background: var(--fs-hover); }
+.hr-folder-crumb.is-here { font-weight: 600; color: var(--fs-strong); }
+.hr-folder-crumb-end { flex: 1 1 auto; min-width: 24px; align-self: stretch; border: 0; background: transparent; cursor: text; }
+.hr-folder-path-form { flex: 1 1 auto; min-width: 0; display: flex; }
+.hr-folder-path-input, .hr-folder-filter, .hr-folder-new-input {
+    box-sizing: border-box; flex: 1 1 auto; min-width: 0; height: 36px; padding: 0 10px;
+    border: 1px solid var(--fs-focus); border-radius: 8px; background: var(--fs-panel);
+    color: var(--fs-strong); font: 14px/1.2 var(--mono, ui-monospace, monospace);
+}
+.hr-folder-filter, .hr-folder-new-input { font-family: var(--sans, system-ui, sans-serif); }
+.hr-folder-inline-error { margin: 0; padding: 6px 16px; color: var(--fs-error); font-size: 13px; overflow-wrap: anywhere; }
+.hr-folder-menu-wrap { position: relative; flex: none; }
+.hr-folder-menu {
+    position: absolute; top: calc(100% + 4px); right: 0; z-index: 2; min-width: 220px; padding: 6px;
+    border: 1px solid var(--fs-line); border-radius: 10px; background: var(--fs-panel);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+.hr-folder-menu-head {
+    margin: 8px 8px 2px; font: 600 11px/1.3 var(--mono, ui-monospace, monospace);
+    letter-spacing: 0.06em; text-transform: uppercase; color: var(--fs-dim);
+}
+.hr-folder-menu-item { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 8px; border-radius: 6px; cursor: pointer; }
+.hr-folder-menu-item:hover { background: var(--fs-hover); }
+.hr-folder-menu input { width: 18px; height: 18px; margin: 0; accent-color: var(--fs-focus); }
+.hr-folder-searchbar { display: flex; align-items: center; gap: 6px; padding: 8px; border-bottom: 1px solid var(--fs-line); }
+
+/* --- the body: Quick access pane + the folder view --- */
+.hr-folder-body { flex: 1 1 auto; min-height: 0; display: flex; }
+.hr-folder-places { flex: none; width: 210px; padding: 4px 8px 8px; overflow-y: auto; border-right: 1px solid var(--fs-line); }
+.hr-folder-heading {
+    margin: 12px 8px 4px; font: 600 11px/1.3 var(--mono, ui-monospace, monospace);
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--fs-dim);
+}
+.hr-folder-places-list, .hr-folder-list { margin: 0; padding: 0; list-style: none; }
+.hr-folder-place {
+    width: 100%; display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 4px 8px;
+    border: 0; border-radius: 6px; background: transparent; color: var(--fs-text); font: inherit; text-align: left; cursor: pointer;
+}
+.hr-folder-place:hover { background: var(--fs-hover); }
+.hr-folder-place-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.hr-folder-place.is-gone .hr-folder-name { color: var(--fs-dim); }
+.hr-folder-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hr-folder-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.5px; color: var(--fs-dim); }
+.hr-folder-tag {
+    flex: none; padding: 0 6px; border: 1px solid var(--fs-line); border-radius: 6px;
+    font-size: 11px; line-height: 18px; color: var(--fs-dim);
+}
+.hr-folder-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.hr-folder-cols, .hr-folder-row {
+    display: grid; grid-template-columns: 22px minmax(0, 1fr) 168px 104px; align-items: center; gap: 8px;
+}
+.hr-folder-cols { padding: 6px 17px; border-bottom: 1px solid var(--fs-line); font-size: 12px; color: var(--fs-dim); }
+.hr-folder-col { padding: 2px 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.hr-folder-col-type { cursor: default; }
+.hr-folder-col[aria-sort="ascending"], .hr-folder-col[aria-sort="descending"] { color: var(--fs-text); font-weight: 600; }
+.hr-folder-list { flex: 1 1 auto; min-height: 0; padding: 4px 8px; overflow: auto; }
+.hr-folder-item { display: flex; align-items: stretch; }
+.hr-folder-row {
+    flex: 1 1 auto; min-width: 0; min-height: 30px; padding: 0 8px; border: 1px solid transparent; border-radius: 6px;
+    background: transparent; color: var(--fs-text); font: inherit; text-align: left; cursor: default;
+}
+.hr-folder-row:hover { background: var(--fs-hover); }
+.hr-folder-row.is-selected { border-color: var(--fs-sel-line); background: var(--fs-sel); color: var(--fs-strong); }
+.hr-folder-item.is-file .hr-folder-row { opacity: 0.5; cursor: not-allowed; }
+.hr-folder-item.is-file .hr-folder-row:hover { background: transparent; }
+.hr-folder-cell-name { min-width: 0; display: flex; align-items: center; gap: 6px; }
+.hr-folder-cell-date, .hr-folder-cell-type {
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--fs-dim);
+}
+.hr-folder-go { display: none; }
+.hr-folder-item.is-new { flex-direction: column; }
+.hr-folder-new { display: flex; align-items: center; gap: 8px; padding: 3px 8px; }
+.hr-folder-note { margin: 0; padding: 6px 16px; border-top: 1px solid var(--fs-line); font-size: 12.5px; color: var(--fs-dim); }
+.hr-folder-places .hr-folder-note { border: 0; padding: 2px 8px 6px; }
+.hr-folder-skel { display: flex; align-items: center; gap: 10px; height: 30px; padding: 0 9px; }
+.hr-folder-skel span { border-radius: 4px; background: var(--fs-hover); animation: hr-folder-pulse 1.2s ease-in-out infinite; }
+.hr-folder-skel span:first-child { width: 18px; height: 18px; }
+.hr-folder-skel span:last-child { flex: 0 1 42%; height: 10px; }
+@keyframes hr-folder-pulse { 50% { opacity: 0.45; } }
+.hr-folder-state {
+    display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 56px 16px;
+    text-align: center; color: var(--fs-dim);
+}
+.hr-folder-state .hr-folder-icon { width: 40px; height: 40px; stroke-width: 1.4; }
+.hr-folder-state-title { margin: 0; font-size: 15px; font-weight: 600; color: var(--fs-text); }
+.hr-folder-state-detail { max-width: 42ch; margin: 0; }
+
+/* --- the foot: Cancel left, Open right --- */
+.hr-folder-error { margin: 0; padding: 8px 16px; border-top: 1px solid var(--fs-line); color: var(--fs-error); overflow-wrap: anywhere; }
+.hr-folder-ask { padding: 10px 16px; border-top: 1px solid var(--fs-line); background: var(--fs-panel); }
+.hr-folder-ask[hidden] { display: none; }
+.hr-folder-ask-text { margin: 0 0 8px; color: var(--fs-text); overflow-wrap: anywhere; }
+.hr-folder-ask-btns { display: flex; justify-content: flex-end; gap: 8px; }
+.hr-folder-foot {
+    display: flex; justify-content: space-between; gap: 8px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--fs-line);
+}
+.hr-folder-btn {
+    min-width: 0; max-width: 62%; min-height: 36px; padding: 0 16px; border: 1px solid var(--fs-line); border-radius: 8px;
+    background: var(--fs-panel); color: var(--fs-text); font: inherit; white-space: nowrap; overflow: hidden;
+    text-overflow: ellipsis; cursor: pointer;
+}
+.hr-folder-btn:hover:not(:disabled) { border-color: var(--fs-sel-line); }
+.hr-folder-btn:disabled { opacity: 0.45; cursor: default; }
+.hr-folder-primary { border-color: var(--fs-primary-bg); background: var(--fs-primary-bg); color: var(--fs-primary-fg); font-weight: 600; }
+
+@media (max-width: 599px) {
+    #hr-folder-sheet { width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0; }
+    #hr-folder-sheet[data-screen="locations"] .hr-folder-toolbar,
+    #hr-folder-sheet[data-screen="locations"] .hr-folder-main,
+    #hr-folder-sheet[data-screen="folder"] .hr-folder-places { display: none; }
+    .hr-folder-toolbar { gap: 0; padding: 0 4px 6px; }
+    .hr-folder-tool { width: 44px; height: 44px; }
+    .hr-folder-crumbs { height: 46px; }
+    .hr-folder-path-input, .hr-folder-filter, .hr-folder-new-input { height: 46px; }
+    .hr-folder-path-input, .hr-folder-filter, .hr-folder-new-input { font-size: 16px; }
+    .hr-folder-crumb { min-height: 44px; }
+    .hr-folder-places { width: auto; flex: 1 1 auto; border-right: 0; }
+    .hr-folder-place { min-height: 48px; }
+    .hr-folder-cols { display: none; }
+    .hr-folder-row { grid-template-columns: 24px minmax(0, 1fr); grid-template-rows: auto auto; row-gap: 0; min-height: 48px; padding: 4px 8px; }
+    .hr-folder-row .hr-folder-icon { grid-row: 1 / span 2; width: 22px; height: 22px; }
+    .hr-folder-cell-date { grid-column: 2; }
+    .hr-folder-cell-type { display: none; }
+    .hr-folder-go {
+        flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; min-height: 48px;
+        border: 0; border-radius: 6px; background: transparent; color: var(--fs-dim); cursor: pointer;
+    }
+    .hr-folder-menu-item { min-height: 44px; }
+    .hr-folder-btn { flex: 1 1 0; max-width: none; min-height: 48px; }
+    .hr-folder-primary { flex-grow: 2; }
+}
+@media (prefers-reduced-motion: reduce) { .hr-folder-skel span { animation: none; } }
+
+/* --- "This project was changed on another device" and "unsaved files kept"
+ * (js/components/stale-page-bar.js): one fixed column at the top, so the two never overlap. --- */
+.hr-page-bars {
+    position: fixed; top: 12px; left: 50%; z-index: 10000; transform: translateX(-50%);
+    display: flex; flex-direction: column; gap: 8px; width: max-content; max-width: calc(100vw - 24px);
+}
+.hr-project-changed {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 8px 8px 16px;
+    border: 1px solid var(--rose-rule); border-radius: 10px; background: var(--zinc-900); color: var(--zinc-100);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45); font: 14px/1.35 var(--sans, system-ui, sans-serif);
+}
+.hr-unsaved-kept { border-color: var(--zinc-700); }
+.hr-project-changed[hidden], .hr-project-changed [hidden] { display: none; }
+.hr-project-changed-text { margin: 0; flex: 1 1 220px; }
+.hr-project-changed-reload, .hr-project-changed-btn, .hr-unsaved-kept-file {
+    flex: none; min-height: 44px; padding: 0 16px; border: 1px solid var(--zinc-200); border-radius: 8px;
+    background: var(--zinc-200); color: var(--zinc-950); font: inherit; font-weight: 600; cursor: pointer;
+}
+.hr-project-changed-btn { background: transparent; color: var(--zinc-100); border-color: var(--zinc-600); }
+.hr-unsaved-kept-file {
+    max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    background: transparent; color: var(--zinc-100); border-color: var(--zinc-700); font-weight: 500;
+}
+.hr-unsaved-kept-more { color: var(--zinc-400); }
+.hr-project-changed button:focus-visible { outline: 2px solid var(--zinc-300); outline-offset: 2px; }
+.hr-project-changed button:disabled { opacity: 0.6; cursor: default; }

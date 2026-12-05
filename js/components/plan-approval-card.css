@@ -1,0 +1,201 @@
+/* plan-approval-card.css -- the plan card (toolsfirst S5).
+ *
+ * Built on the approval card (.rac-card, rebuild-approval-card.css): same zinc
+ * surface, radius and title-bar rhythm, so it reads as one family. Plan mode's
+ * own colour is violet (the mode selector's border for Plan, interaction-mode.js),
+ * used for the icon and the card's edge only. The IDE is dark-first; these rules
+ * use its zinc tokens and need no second theme. Loaded by plan-approval-card.js. */
+
+.pac-card {
+    border-color: color-mix(in srgb, var(--violet-400, #a78bfa) 45%, var(--zinc-700));
+}
+
+.pac-card:hover {
+    border-color: color-mix(in srgb, var(--violet-400, #a78bfa) 65%, var(--zinc-600));
+}
+
+.pac-title-icon {
+    color: var(--violet-400, #a78bfa);
+}
+
+.pac-return {
+    font-family: inherit;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 45%;
+}
+
+.pac-lead {
+    margin: 0;
+    padding: 12px 16px 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--zinc-300);
+}
+
+/* The plan scrolls inside the card: a long plan never pushes the answer off screen. */
+.pac-plan-scroll {
+    margin: 10px 16px 0;
+    max-height: min(52vh, 520px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 10px 14px;
+    border: 1px solid var(--zinc-800);
+    border-radius: 8px;
+    background: var(--zinc-900, #18181b);
+    overscroll-behavior: contain;
+}
+
+.pac-plan-scroll:focus-visible {
+    outline: 2px solid var(--violet-400, #a78bfa);
+    outline-offset: 2px;
+}
+
+.pac-plan {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--zinc-200);
+    overflow-wrap: anywhere;
+}
+
+.pac-plan h1, .pac-plan h2, .pac-plan h3, .pac-plan h4 {
+    margin: 12px 0 6px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--zinc-100);
+}
+
+.pac-plan p { margin: 6px 0; }
+.pac-plan ul, .pac-plan ol { margin: 6px 0; padding-left: 22px; }
+.pac-plan ul { list-style: disc; }      /* the page's reset strips list markers */
+.pac-plan ol { list-style: decimal; }
+.pac-plan li::marker { color: var(--zinc-400); }
+.pac-plan li { margin: 2px 0; }
+
+.pac-plan pre {
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: var(--zinc-950, #09090b);
+    font-size: 12px;
+}
+
+.pac-plan code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px;
+}
+
+.pac-plan a { color: var(--cyan-400, #22d3ee); text-decoration: underline; }
+
+.pac-note {
+    margin: 0;
+    padding: 10px 16px 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--zinc-400);
+}
+
+.pac-words {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 16px 0;
+}
+
+.pac-words[hidden] { display: none; }
+
+.pac-words-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--zinc-300);
+}
+
+.pac-words-input {
+    width: 100%;
+    min-height: 72px;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    border: 1px solid var(--zinc-700);
+    border-radius: 6px;
+    background: var(--zinc-900, #18181b);
+    color: var(--zinc-100);
+    font: inherit;
+    font-size: 14px;   /* 14px+ keeps the phone from zooming on focus */
+    line-height: 1.5;
+    resize: vertical;
+}
+
+.pac-words-input:focus-visible {
+    outline: 2px solid var(--violet-400, #a78bfa);
+    outline-offset: 1px;
+}
+
+.pac-words-input[aria-invalid="true"] {
+    border-color: color-mix(in srgb, var(--amber-400) 70%, transparent);
+}
+
+.pac-words-hint {
+    font-size: 11.5px;
+    color: var(--zinc-500);
+}
+
+.pac-error {
+    margin: 0;
+    padding: 8px 16px 0;
+    font-size: 12.5px;
+    color: var(--amber-400);
+}
+
+.pac-error[hidden] { display: none; }
+
+.pac-actions .pac-btn {
+    min-height: 36px;
+}
+
+.pac-actions .pac-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+/* fix-1: words typed but never sent stay readable after the card closes. */
+.pac-words-kept .pac-words-input {
+    max-height: 30vh;
+    resize: none;
+    color: var(--zinc-300);
+    border-style: dashed;
+}
+
+.pac-copy {
+    align-self: flex-start;
+    min-height: 36px;
+    padding: 6px 12px;
+    border: 1px solid var(--zinc-600, #52525b);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--zinc-100);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.pac-copy:hover { background: color-mix(in srgb, var(--zinc-500, #71717a) 18%, transparent); }
+
+.pac-copy:focus-visible {
+    outline: 2px solid var(--violet-400, #a78bfa);
+    outline-offset: 1px;
+}
+
+.pac-status { font-size: 12.5px; color: var(--zinc-300); }
+.pac-status-ok i { color: var(--green-500, #22c55e); }
+.pac-status-muted { color: var(--zinc-400); }
+
+@media (max-width: 600px) {
+    .pac-plan-scroll { margin: 10px 12px 0; max-height: 46vh; }
+    .pac-lead, .pac-note { padding-left: 12px; padding-right: 12px; }
+    .pac-words { padding-left: 12px; padding-right: 12px; }
+    .pac-words-hint { display: none; }   /* keyboard shortcuts; a phone has no Ctrl or Esc */
+    .pac-actions .pac-btn { min-height: 44px; flex: 1 1 auto; }
+    .pac-copy { min-height: 44px; align-self: stretch; }
+}

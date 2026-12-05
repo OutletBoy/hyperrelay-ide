@@ -1,0 +1,91 @@
+/*
+ * settings-tokens.css -- the Settings layer of design tokens (settingslift S1).
+ *
+ * Spec: docs/superpowers/audits/2026-09-22/settingslift/spec.md, "## Tokens"
+ * and "## Revision 2 > Tokens: every change". Loaded right after
+ * styles/main.css and before every Settings stylesheet (index.html).
+ *
+ * Every colour value Settings uses lives in the ONE :root block below; rules in
+ * settings.css reference these names and the July ramp (styles/main.css) only.
+ * tests/settings_redesign/test_settingslift_s1.js fails on a colour literal
+ * anywhere outside :root, here or in the S1 block of settings.css.
+ *
+ * The accent is the IDE's own violet (the `accent` colour of the tailwind
+ * config in index.html), the one family Revision 2 adds. It marks only what can
+ * be acted on or where the person is: the selected nav item, the primary
+ * button, a toggle when on, the active segment, focus rings, links, slider
+ * fill, search-match underlines. It never marks status -- status stays green,
+ * rose and zinc.
+ */
+
+:root {
+    /* accent ramp (Revision 2) */
+    --set-accent: #8b5cf6;
+    --set-accent-strong: #7c3aed;
+    --set-accent-hover: #6d28d9;
+    --set-accent-ring: #a78bfa;
+    --set-accent-text: #c4b5fd;
+    --set-accent-soft: rgba(139, 92, 246, 0.14);
+    --set-accent-soft-2: rgba(139, 92, 246, 0.22);
+    --set-on-accent: #fff;
+
+    /* status tints: a pill reads as a word, not a code */
+    --set-ok-soft: rgba(134, 239, 172, 0.12);
+    --set-err-soft: rgba(244, 63, 94, 0.12);
+
+    /* surfaces: one calm plane, lifted cards */
+    --set-canvas: var(--zinc-900);
+    --set-card: var(--zinc-850);
+    --set-control: var(--zinc-900);
+    --set-raise: var(--zinc-800);
+    --set-line: var(--zinc-800);
+    --set-control-line: var(--zinc-600);
+    --set-ink: #fafafa;
+    --set-row-hover: rgba(255, 255, 255, 0.018);
+    --set-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 8px 24px rgba(0, 0, 0, 0.18);
+    --set-frame-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+    --set-toast-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    --set-welcome-glow: linear-gradient(135deg, rgba(139, 92, 246, 0.16), rgba(139, 92, 246, 0.04) 55%, transparent);
+    --set-scrim: rgba(13, 13, 15, 0.72);
+    --set-scrim-solid: rgba(13, 13, 15, 0.92);
+
+    /* focus: the accent ring; rose-300 stays the ring inside a danger zone */
+    --set-focus-ring: var(--set-accent-ring);
+
+    /* space: the only spacing values in Settings CSS */
+    --set-space-1: 4px;
+    --set-space-2: 8px;
+    --set-space-3: 12px;
+    --set-space-4: 16px;
+    --set-space-5: 20px;
+    --set-space-6: 24px;
+    --set-space-7: 32px;
+    --set-space-8: 48px;
+
+    /* shape */
+    --set-radius-lg: 14px;
+    --set-radius: 10px;
+    --set-radius-sm: 8px;
+    --set-radius-tile: 12px;
+    --set-pill: 999px;
+    --set-hair: 1px solid var(--set-line);
+
+    /* size: the frame never changes size between sections */
+    --set-frame-w: min(1040px, calc(100vw - 64px));
+    --set-frame-h: min(720px, calc(100vh - 64px));
+    --set-frame-h: min(720px, calc(100dvh - 64px));   /* the visible screen on a phone */
+    --set-nav-w: 236px;
+    --set-nav-item-h: 38px;
+    --set-head-h: 64px;
+    --set-row-min-h: 60px;
+    --set-ctl-h: 36px;
+    --set-tap: 44px;
+    --set-phone-cell-h: 56px;
+}
+
+@media (max-width: 640px) {
+    :root {
+        --set-row-min-h: 64px;
+        --set-ctl-h: 44px;
+    }
+}

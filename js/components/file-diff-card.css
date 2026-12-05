@@ -1,0 +1,1501 @@
+/* ============================================================================
+ * File Diff Card -- scoped stylesheet for the rich file_edit / file_write
+ * body branch delegated from tool-result-card.js. Companion to
+ * js/components/file-diff-card.js.
+ *
+ * All rules are rooted at the `.file-diff-card` (alias `.fdc-root`) class.
+ * The disambiguating `.file-diff-card` segment prevents collision with the
+ * Stable engine's `.diff-widget` rendering surface (js/ui/diff-viewer.js).
+ *
+ * Token palette mirrors the host TRC's `--trc-*` convention with a `--fdc-*`
+ * prefix; tweaking a token here propagates to every rule below without
+ * per-class edits. ADR-004 design vocabulary signals are sectioned for
+ * audit visibility.
+ * ============================================================================ */
+
+
+/* ----------------------------------------------------------------------------
+ * Design tokens
+ *
+ * Geometry, motion, surfaces, typography, and the semantic line palette all
+ * live as custom properties on the root so a parent theme can override them
+ * without touching the per-class rules below.
+ * ---------------------------------------------------------------------------- */
+
+.file-diff-card {
+    /* Geometry */
+    --fdc-radius-outer: 0.875rem;
+    --fdc-radius-inner: 0.625rem;
+    --fdc-radius-chip: 999px;
+    --fdc-padding-block: 0.75rem;
+    --fdc-padding-inline: 0.875rem;
+    --fdc-line-height: 1.55;
+    --fdc-gap-row: 0.375rem;
+    --fdc-gutter-width: 2.25rem;      /* 36px per DESIGN-SPEC §12; C6 ratifies divergence from Stable engine rhythm (2026-05-23) */
+
+    /* Motion */
+    --fdc-transition-fast: 150ms;
+    --fdc-transition-mid: 220ms;
+    --fdc-easing-entrance: cubic-bezier(0.22, 1, 0.36, 1);
+    --fdc-easing-interaction: cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Surfaces -- glassmorphic body sits over a layered base */
+    --fdc-surface-base: rgba(13, 17, 23, 0.55);
+    --fdc-surface-body: rgba(13, 17, 23, 0.62);
+    --fdc-surface-line-hover: rgba(255, 255, 255, 0.04);
+    --fdc-border-base: rgba(255, 255, 255, 0.06);
+    --fdc-border-body: rgba(255, 255, 255, 0.045);
+    --fdc-border-soft: rgba(255, 255, 255, 0.035);
+    --fdc-shadow-card: 0 8px 24px -16px rgba(0, 0, 0, 0.55);
+    --fdc-shadow-chip-glow: 0 0 0 1px currentColor, 0 6px 16px -8px currentColor;
+
+    /* Typography */
+    --fdc-mono: ui-monospace, "Fira Code", "JetBrains Mono", Consolas, Monaco, monospace;
+    --fdc-text-primary: rgba(244, 244, 245, 0.96);
+    --fdc-text-secondary: rgba(212, 212, 216, 0.78);
+    --fdc-text-muted: rgba(161, 161, 170, 0.72);
+    --fdc-text-faint: rgba(113, 113, 122, 0.78);
+
+    /* Semantic line palette
+     *
+     * Foreground / background / gutter pairs. Background opacities are kept
+     * low (0.08-0.10) so long stretches of additions / deletions do not
+     * become eye-fatiguing; the marker glyph carries the strong color cue.
+     */
+    --fdc-add-fg: #6ee7b7;            /* emerald-300 */
+    --fdc-add-marker: #34d399;        /* emerald-400 */
+    --fdc-add-bg: rgba(16, 185, 129, 0.10);
+    --fdc-add-bg-hover: rgba(16, 185, 129, 0.18);
+    --fdc-add-gutter: rgba(110, 231, 183, 0.55);
+
+    --fdc-del-fg: #fda4af;            /* rose-300 */
+    --fdc-del-marker: #fb7185;        /* rose-400 */
+    --fdc-del-bg: rgba(244, 63, 94, 0.10);
+    --fdc-del-bg-hover: rgba(244, 63, 94, 0.18);
+    --fdc-del-gutter: rgba(253, 164, 175, 0.55);
+
+    --fdc-ctx-fg: rgba(212, 212, 216, 0.88);
+    --fdc-ctx-bg: transparent;
+    --fdc-ctx-bg-hover: rgba(255, 255, 255, 0.035);
+    --fdc-ctx-gutter: rgba(113, 113, 122, 0.78);
+
+    --fdc-hunk-fg: #fbbf24;           /* amber-400 */
+    --fdc-hunk-bg: rgba(245, 158, 11, 0.08);
+    --fdc-hunk-border: rgba(245, 158, 11, 0.18);
+
+    /* Operation chip palette
+     *
+     * CREATE adopts a sky/cyan accent (creation is a fresh-canvas semantic);
+     * EDIT adopts a violet accent (mutation in place); WRITE adopts an amber
+     * accent (overwrite carries a "be careful" weight). Each token triplet
+     * carries fg / bg / glow for hover.
+     */
+    --fdc-chip-default: rgba(161, 161, 170, 0.92);
+    --fdc-chip-default-bg: rgba(63, 63, 70, 0.55);
+
+    --fdc-chip-create: #67e8f9;
+    --fdc-chip-create-bg: rgba(103, 232, 249, 0.14);
+    --fdc-chip-create-glow: rgba(103, 232, 249, 0.32);
+
+    --fdc-chip-edit: #c4b5fd;
+    --fdc-chip-edit-bg: rgba(196, 181, 253, 0.14);
+    --fdc-chip-edit-glow: rgba(196, 181, 253, 0.32);
+
+    --fdc-chip-write: #fcd34d;
+    --fdc-chip-write-bg: rgba(252, 211, 77, 0.14);
+    --fdc-chip-write-glow: rgba(252, 211, 77, 0.32);
+
+    /* Accent rail color resolves per data-fdc-operation attribute below */
+    --fdc-rail-color: var(--fdc-chip-default);
+}
+
+
+/* ----------------------------------------------------------------------------
+ * Outer surface
+ *
+ * Glassmorphism: translucent base with a backdrop-filter blur, layered atop
+ * the host TRC body so the diff card reads as nested depth. Mount animation
+ * mirrors the host TRC enter-from-below pattern; reduced-motion fallback at
+ * the bottom of this file disables it.
+ *
+ * ADR-004 signal #2 (glassmorphism / depth-layering): backdrop-filter blur
+ * + saturate on the card. Signal #1 (micro-animations): @keyframes fdcEnter
+ * runs once on mount.
+ * ---------------------------------------------------------------------------- */
+
+.file-diff-card {
+    margin-top: 0.625rem;
+    border-radius: var(--fdc-radius-outer);
+    background: linear-gradient(
+        180deg,
+        rgba(39, 39, 42, 0.55) 0%,
+        rgba(13, 17, 23, 0.65) 100%
+    );
+    border: 1px solid var(--fdc-border-base);
+    backdrop-filter: blur(8px) saturate(120%);
+    -webkit-backdrop-filter: blur(8px) saturate(120%);
+    color: var(--fdc-text-primary);
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.025) inset,
+        var(--fdc-shadow-card);
+    overflow: hidden;
+    animation: fdcEnter var(--fdc-transition-mid) var(--fdc-easing-entrance) both;
+    position: relative;
+}
+
+/* Accent rail along the top edge -- color picks up the operation. The rail
+   re-enforces the operation chip's semantic at-a-glance from across the chat
+   stream. */
+.file-diff-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        var(--fdc-rail-color) 18%,
+        var(--fdc-rail-color) 82%,
+        transparent 100%
+    );
+    opacity: 0.62;
+    pointer-events: none;
+}
+
+.file-diff-card[data-fdc-operation="create"] { --fdc-rail-color: var(--fdc-chip-create); }
+.file-diff-card[data-fdc-operation="edit"]   { --fdc-rail-color: var(--fdc-chip-edit); }
+.file-diff-card[data-fdc-operation="write"]  { --fdc-rail-color: var(--fdc-chip-write); }
+
+
+/* ----------------------------------------------------------------------------
+ * Header band
+ *
+ * Three flex cells: file path (basename foregrounded; dirname muted), then a
+ * meta cluster carrying the +/- counts and the operation chip. The header
+ * sits above the body inside the same card; a faint divider separates them.
+ *
+ * ADR-004 signal #5 (typography hierarchy): basename uses semibold sans;
+ * dirname uses muted regular sans; counts use mono with semantic color;
+ * chip uses uppercase tracked mono.
+ * ---------------------------------------------------------------------------- */
+
+.fdc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.5625rem 0.75rem;
+    border-bottom: 1px solid var(--fdc-border-base);
+}
+
+.fdc-header__path-cell {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.fdc-header__glyph {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.375rem;
+    height: 1.375rem;
+    border-radius: 0.375rem;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--fdc-text-secondary);
+    font-size: 0.75rem;
+    flex-shrink: 0;
+    transition:
+        background-color var(--fdc-transition-fast) var(--fdc-easing-interaction),
+        color var(--fdc-transition-fast) var(--fdc-easing-interaction);
+}
+
+.file-diff-card:hover .fdc-header__glyph {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--fdc-text-primary);
+}
+
+.fdc-path {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.0625rem;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.fdc-path__dir {
+    font-family: var(--fdc-mono);
+    font-size: 0.6875rem;       /* 11px */
+    color: var(--fdc-text-faint);
+    flex-shrink: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 220px;
+}
+
+.fdc-path__base {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.8125rem;       /* 13px */
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--fdc-text-primary);
+    flex-shrink: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* ----------------------------------------------------------------------------
+ * Q1 -- Clickable header path-cell
+ *
+ * The header path cell becomes an interactive role=button under Q1 so users
+ * can jump from a diff card to the affected file in the editor pane. The
+ * aesthetic mirrors the host TRC PATH chip for cross-file parity:
+ *   - cursor: pointer telegraphs clickability
+ *   - hover: gentle background lift + border halo (~150ms via the token
+ *     `--fdc-transition-fast` already in scope so the timing matches the
+ *     surrounding chrome)
+ *   - :focus-visible: 2px violet halo, reusing the same accent
+ *     (rgba(196, 181, 253, 0.55)) the revert button uses so the focus
+ *     vocabulary stays consistent within this module
+ *   - :active: a 1px translate + slight surface deepening to acknowledge
+ *     the press without an outright depression that would feel heavy
+ *
+ * Reduced-motion fallback in the dedicated media query at the foot of the
+ * file collapses transitions to opacity-only and removes the translate.
+ *
+ * Anti-aesthetic guards (matching the host TRC chip):
+ *   - no underline-on-hover; the cell is a button, not a link
+ *   - no cursor swap between hover and keyboard focus
+ * ---------------------------------------------------------------------------- */
+
+.fdc-header__path-cell[data-fdc-path-chip] {
+    cursor: pointer;
+    border-radius: 0.375rem;
+    padding: 0.125rem 0.375rem;
+    margin: -0.125rem -0.375rem;       /* compensate so layout is unchanged */
+    transition:
+        background-color var(--fdc-transition-fast) var(--fdc-easing-interaction),
+        border-color var(--fdc-transition-fast) var(--fdc-easing-interaction),
+        box-shadow var(--fdc-transition-fast) var(--fdc-easing-interaction),
+        transform 120ms var(--fdc-easing-interaction);
+    border: 1px solid transparent;
+}
+
+.fdc-header__path-cell[data-fdc-path-chip]:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.10);
+}
+
+.fdc-header__path-cell[data-fdc-path-chip]:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(196, 181, 253, 0.55);
+    border-color: rgba(196, 181, 253, 0.45);
+}
+
+.fdc-header__path-cell[data-fdc-path-chip]:active {
+    background-color: rgba(255, 255, 255, 0.08);
+    transform: translateY(1px);
+}
+
+
+.fdc-header__meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+.fdc-counts {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-family: var(--fdc-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.375rem;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--fdc-border-soft);
+}
+
+.fdc-counts__add { color: var(--fdc-add-marker); }
+.fdc-counts__del { color: var(--fdc-del-marker); }
+.fdc-counts__zero { color: var(--fdc-text-faint); font-weight: 500; }
+
+
+/* ----------------------------------------------------------------------------
+ * Operation chip
+ *
+ * Pill carrying CREATE / EDIT / WRITE with a semantic accent. Hover lifts +
+ * accent-glow per ADR-004 signal #3. Color modifier classes pull from the
+ * per-operation token triple.
+ * ---------------------------------------------------------------------------- */
+
+.fdc-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.1875rem 0.5rem;
+    border-radius: var(--fdc-radius-chip);
+    background: var(--fdc-chip-default-bg);
+    color: var(--fdc-chip-default);
+    border: 1px solid var(--fdc-border-base);
+    font-family: var(--fdc-mono);
+    font-size: 0.625rem;        /* 10px */
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    flex-shrink: 0;
+    transition:
+        background-color var(--fdc-transition-fast) var(--fdc-easing-interaction),
+        color var(--fdc-transition-fast) var(--fdc-easing-interaction),
+        box-shadow var(--fdc-transition-fast) var(--fdc-easing-interaction),
+        transform var(--fdc-transition-fast) var(--fdc-easing-interaction);
+}
+
+.fdc-chip__dot {
+    display: inline-block;
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 6px currentColor;
+}
+
+.fdc-chip:hover {
+    transform: translateY(-1px);
+}
+
+.fdc-chip--create { color: var(--fdc-chip-create); background: var(--fdc-chip-create-bg); }
+.fdc-chip--create:hover {
+    box-shadow: 0 0 0 1px var(--fdc-chip-create), 0 6px 16px -8px var(--fdc-chip-create-glow);
+}
+
+.fdc-chip--edit { color: var(--fdc-chip-edit); background: var(--fdc-chip-edit-bg); }
+.fdc-chip--edit:hover {
+    box-shadow: 0 0 0 1px var(--fdc-chip-edit), 0 6px 16px -8px var(--fdc-chip-edit-glow);
+}
+
+.fdc-chip--write { color: var(--fdc-chip-write); background: var(--fdc-chip-write-bg); }
+.fdc-chip--write:hover {
+    box-shadow: 0 0 0 1px var(--fdc-chip-write), 0 6px 16px -8px var(--fdc-chip-write-glow);
+}
+
+
+/* ----------------------------------------------------------------------------
+ * Diff body
+ *
+ * Container is a glassmorphic-tinted region holding per-line rows. Rows are
+ * grid-laid (two gutter columns + marker + text) so vertical alignment of
+ * line numbers across all rows is exact.
+ *
+ * is_create variant collapses the old-side gutter to zero width so the user
+ * is not given the false impression the file had a previous version.
+ *
+ * ADR-004 signal #6 (considered color palette): semantic add / del / context
+ * / hunk colors with low-opacity backgrounds and high-contrast text.
+ * ---------------------------------------------------------------------------- */
+
+.fdc-body {
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.018) 0%,
+        rgba(0, 0, 0, 0.22) 100%
+    );
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    max-height: 22rem;
+    overflow: auto;
+    border-bottom: 1px solid var(--fdc-border-soft);
+}
+
+.fdc-body::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+.fdc-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+.fdc-body::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 4px;
+}
+.fdc-body::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+
+/* ----------------------------------------------------------------------------
+ * Diff line row
+ *
+ * Grid template: [old-gutter] [new-gutter] [marker] [text]. Marker column is
+ * fixed-width so the +/- alignment is rock-solid even when text wraps. Text
+ * column wraps via white-space: pre-wrap for long content but the visual
+ * rhythm stays intact.
+ *
+ * ADR-004 signal #3 (responsive hover states): each line has a subtle
+ * background brighten on hover. Signal #4 (smooth transitions): the line
+ * background is CSS-transitioned -- no instant flicker.
+ * ---------------------------------------------------------------------------- */
+
+.fdc-line {
+    display: grid;
+    grid-template-columns: var(--fdc-gutter-width) var(--fdc-gutter-width) 18px 1fr;
+    align-items: stretch;
+    min-height: 1.4rem;
+    line-height: var(--fdc-line-height);
+    font-family: var(--fdc-mono);
+    font-size: 0.75rem;         /* 12px -- matches Stable engine baseline */
+    transition: background-color var(--fdc-transition-fast) var(--fdc-easing-interaction);
+}
+
+.fdc-body--is-create .fdc-line {
+    /* Suppress the old-gutter column; preserve the rest of the rhythm. */
+    grid-template-columns: 0 var(--fdc-gutter-width) 18px 1fr;
+}
+
+.fdc-body--is-create .fdc-gutter--old {
+    display: none;
+}
+
+.fdc-gutter {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 0.125rem 0.5rem 0 0;
+    user-select: none;
+    -webkit-user-select: none;
+    color: var(--fdc-text-faint);
+    font-size: 0.6875rem;       /* 11px */
+    font-variant-numeric: tabular-nums;
+    border-right: 1px solid rgba(255, 255, 255, 0.025);
+}
+
+.fdc-gutter--new {
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.fdc-line__marker {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 0.125rem;
+    font-weight: 600;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.fdc-line__text {
+    grid-column: 4;
+    padding: 0.125rem 0.625rem;
+    white-space: pre;
+    color: var(--fdc-text-primary);
+}
+
+
+/* Context line */
+
+.fdc-line--context {
+    background: var(--fdc-ctx-bg);
+}
+
+.fdc-line--context .fdc-line__text {
+    color: var(--fdc-ctx-fg);
+}
+
+.fdc-line--context .fdc-line__marker--context {
+    color: var(--fdc-text-faint);
+}
+
+.fdc-line--context:hover {
+    background: var(--fdc-ctx-bg-hover);
+}
+
+
+/* Addition line */
+
+.fdc-line--add {
+    background: var(--fdc-add-bg);
+}
+
+.fdc-line--add .fdc-line__text {
+    color: var(--fdc-add-fg);
+}
+
+.fdc-line--add .fdc-gutter--new {
+    color: var(--fdc-add-gutter);
+}
+
+.fdc-line--add .fdc-line__marker--add {
+    color: var(--fdc-add-marker);
+    text-shadow: 0 0 6px rgba(52, 211, 153, 0.32);
+}
+
+.fdc-line--add:hover {
+    background: var(--fdc-add-bg-hover);
+}
+
+
+/* Deletion line */
+
+.fdc-line--del {
+    background: var(--fdc-del-bg);
+}
+
+.fdc-line--del .fdc-line__text {
+    color: var(--fdc-del-fg);
+}
+
+.fdc-line--del .fdc-gutter--old {
+    color: var(--fdc-del-gutter);
+}
+
+.fdc-line--del .fdc-line__marker--del {
+    color: var(--fdc-del-marker);
+    text-shadow: 0 0 6px rgba(251, 113, 133, 0.32);
+}
+
+.fdc-line--del:hover {
+    background: var(--fdc-del-bg-hover);
+}
+
+
+/* Hunk-header line
+ *
+ * Spans the full grid width; carries the literal `@@ -A,B +C,D @@` text
+ * with an amber accent. Distinct top + bottom rules separate it from the
+ * surrounding context so the eye reads it as a section break.
+ */
+
+.fdc-line--hunk {
+    grid-template-columns: 1fr;
+    background: var(--fdc-hunk-bg);
+    border-top: 1px solid var(--fdc-hunk-border);
+    border-bottom: 1px solid var(--fdc-hunk-border);
+    padding: 0.25rem 0.875rem;
+    color: var(--fdc-hunk-fg);
+}
+
+.fdc-line--hunk .fdc-gutter,
+.fdc-line--hunk .fdc-line__marker--hunk {
+    display: none;
+}
+
+.fdc-body--is-create .fdc-line--hunk {
+    grid-template-columns: 1fr;
+}
+
+.fdc-line__text--hunk {
+    font-family: var(--fdc-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--fdc-hunk-fg);
+    padding: 0;
+    background: transparent;
+}
+
+
+/* ----------------------------------------------------------------------------
+ * Collapse affordance
+ *
+ * Long diffs render the first 8 lines inline followed by a `<details>` block
+ * that holds the rest. The summary chevron rotates on `:open` -- mirrors the
+ * host TRC's expand pattern so the user does not learn two affordances.
+ *
+ * ADR-004 signal #1 (micro-animations): the chevron rotation transitions
+ * over --fdc-transition-fast.
+ * ---------------------------------------------------------------------------- */
+
+.fdc-expand {
+    border-top: 1px solid var(--fdc-border-soft);
+    background: rgba(0, 0, 0, 0.18);
+}
+
+.fdc-expand__summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4375rem 0.875rem;
+    cursor: pointer;
+    font-family: var(--fdc-mono);
+    font-size: 0.625rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--fdc-text-muted);
+    user-select: none;
+    -webkit-user-select: none;
+    list-style: none;
+    transition:
+        background-color var(--fdc-transition-fast) var(--fdc-easing-interaction),
+        color var(--fdc-transition-fast) var(--fdc-easing-interaction);
+}
+
+.fdc-expand__summary::-webkit-details-marker {
+    display: none;
+}
+
+.fdc-expand__summary:hover {
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--fdc-text-primary);
+}
+
+.fdc-expand__chevron {
+    font-size: 0.5625rem;
+    color: var(--fdc-text-faint);
+    transition:
+        transform var(--fdc-transition-fast) var(--fdc-easing-interaction),
+        color var(--fdc-transition-fast) var(--fdc-easing-interaction);
+}
+
+.fdc-expand[open] .fdc-expand__chevron {
+    transform: rotate(90deg);
+    color: var(--fdc-text-primary);
+}
+
+.fdc-expand__count {
+    margin-left: auto;
+    color: var(--fdc-text-faint);
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 0.6875rem;
+}
+
+.fdc-expand__body {
+    border-top: 1px solid var(--fdc-border-soft);
+}
+
+
+/* ----------------------------------------------------------------------------
+ * Empty state -- "No changes produced"
+ *
+ * ADR-004 signal #7. Designed visual with check icon + path echo so the
+ * user reads "we tried but nothing actually changed" rather than "broken".
+ * ---------------------------------------------------------------------------- */
+
+.fdc-empty {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem var(--fdc-padding-inline);
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.018),
+        rgba(255, 255, 255, 0.008)
+    );
+    border-bottom: 1px solid var(--fdc-border-soft);
+}
+
+.fdc-empty__glyph {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.5rem;
+    background: rgba(110, 231, 183, 0.10);
+    color: var(--fdc-add-fg);
+    font-size: 0.9375rem;
+    flex-shrink: 0;
+}
+
+.fdc-empty__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1875rem;
+    min-width: 0;
+}
+
+.fdc-empty__title {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--fdc-text-primary);
+    letter-spacing: -0.005em;
+}
+
+.fdc-empty__hint {
+    font-size: 0.6875rem;
+    color: var(--fdc-text-muted);
+    font-family: var(--fdc-mono);
+    line-height: 1.45;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.fdc-empty__dir {
+    color: var(--fdc-text-faint);
+}
+
+.fdc-empty__base {
+    color: var(--fdc-text-secondary);
+    font-weight: 600;
+}
+
+
+/* ----------------------------------------------------------------------------
+ * Footer slot (Wave 3d-beta extension point)
+ *
+ * Reserved for the revert affordance in the next slice. Renders with zero
+ * height when empty so this slice does not introduce visual mass below the
+ * body. When 3d-beta populates the slot it can override these properties to
+ * become a normal flow element.
+ * ---------------------------------------------------------------------------- */
+
+.fdc-footer:empty {
+    height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.fdc-footer:not(:empty) {
+    padding: 0.5625rem 0.75rem;
+    background: rgba(0, 0, 0, 0.22);
+}
+
+
+/* ----------------------------------------------------------------------------
+ * Mount animation
+ *
+ * Subtle settle from below + opacity fade-in. Matches the host TRC enter
+ * pattern so a freshly resolved card and its diff body land in lockstep.
+ *
+ * ADR-004 signal #1 -- reduced-motion fallback at the bottom of this file
+ * disables the animation; aesthetic intent (state visibility) is preserved
+ * via opacity-only transitions.
+ * ---------------------------------------------------------------------------- */
+
+@keyframes fdcEnter {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ----------------------------------------------------------------------------
+ * Revert affordance -- design tokens
+ *
+ * Wave 3d-beta-i Task 4 populates the reserved footer slot with a multi-state
+ * revert surface. Tokens live alongside the existing --fdc-* family so the
+ * footer inherits the card's typography, motion, and color rhythm without
+ * introducing a parallel scale.
+ *
+ * Palette intent:
+ *   - Default revert button: neutral chrome (no alarm before intent declared).
+ *   - Confirmation surface: amber/warning (about to do a destructive thing).
+ *   - Out-of-band block + generic error: rose/error (something went wrong).
+ *   - "Already reverted": muted/neutral (benign no-op).
+ *   - Reverted-state visual: the entire card de-emphasizes (opacity 0.5,
+ *     strike-through diff markers) so the user reads "this card no longer
+ *     reflects current state" at a glance.
+ * ---------------------------------------------------------------------------- */
+
+.file-diff-card {
+    /* Revert tokens */
+    --fdc-revert-neutral-fg: rgba(244, 244, 245, 0.92);
+    --fdc-revert-neutral-bg: rgba(63, 63, 70, 0.45);
+    --fdc-revert-neutral-bg-hover: rgba(82, 82, 91, 0.62);
+    --fdc-revert-neutral-border: rgba(255, 255, 255, 0.10);
+    --fdc-revert-neutral-glow: rgba(244, 244, 245, 0.14);
+
+    --fdc-revert-warn-fg: #fbbf24;
+    --fdc-revert-warn-bg: rgba(245, 158, 11, 0.16);
+    --fdc-revert-warn-bg-hover: rgba(245, 158, 11, 0.26);
+    --fdc-revert-warn-border: rgba(245, 158, 11, 0.42);
+    --fdc-revert-warn-glow: rgba(245, 158, 11, 0.42);
+
+    --fdc-revert-rose-fg: #fda4af;
+    --fdc-revert-rose-strong-fg: #fb7185;
+    --fdc-revert-rose-bg: rgba(244, 63, 94, 0.12);
+    --fdc-revert-rose-bg-strong: rgba(244, 63, 94, 0.20);
+    --fdc-revert-rose-border: rgba(244, 63, 94, 0.42);
+    --fdc-revert-rose-glow: rgba(244, 63, 94, 0.36);
+
+    --fdc-revert-success-fg: #6ee7b7;
+}
+
+
+/* ----------------------------------------------------------------------------
+ * Footer slot population
+ *
+ * Re-tunes the reserved-slot rule from the alpha pass: the slot now holds
+ * an interactive surface, so the empty rule is preserved (post-revert
+ * cleanup) but the populated rule gains an upper border for visual
+ * separation from the diff body. Padding stays consistent with the card.
+ * ---------------------------------------------------------------------------- */
+
+.fdc-footer:not(:empty) {
+    border-top: 1px solid var(--fdc-border-soft);
+}
+
+
+/* ----------------------------------------------------------------------------
+ * Default Revert button
+ *
+ * Glass-style chrome: neutral surface with a subtle border + counter-clockwise
+ * glyph. ADR-004 signal #3 (responsive hover): subtle scale + accent-glow.
+ * Signal #4 (smooth transitions): all properties CSS-transitioned.
+ *
+ * The button is the visual entry point to a destructive action -- the
+ * default state is deliberately calm so users must read the label rather
+ * than reflexively click an alarming red button.
+ * ---------------------------------------------------------------------------- */
+
+.fdc-revert-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4375rem;
+    padding: 0.3125rem 0.625rem;
+    border-radius: 0.4375rem;
+    background: var(--fdc-revert-neutral-bg);
+    color: var(--fdc-revert-neutral-fg);
+    border: 1px solid var(--fdc-revert-neutral-border);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    transition:
+        background-color var(--fdc-transition-fast) var(--fdc-easing-interaction),
+        color var(--fdc-transition-fast) var(--fdc-easing-interaction),
+        border-color var(--fdc-transition-fast) var(--fdc-easing-interaction),
+        box-shadow var(--fdc-transition-fast) var(--fdc-easing-interaction),
+        transform var(--fdc-transition-fast) var(--fdc-easing-interaction);
+}
+
+.fdc-revert-btn__glyph {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+    line-height: 1;
+    color: var(--fdc-text-secondary);
+    transition: color var(--fdc-transition-fast) var(--fdc-easing-interaction),
+                transform var(--fdc-transition-mid) var(--fdc-easing-interaction);
+}
+
+.fdc-revert-btn__label {
+    line-height: 1;
+}
+
+.fdc-revert-btn:hover {
+    background: var(--fdc-revert-neutral-bg-hover);
+    border-color: rgba(255, 255, 255, 0.18);
+    box-shadow: 0 0 0 1px var(--fdc-revert-neutral-border),
+                0 6px 14px -10px rgba(0, 0, 0, 0.6),
+                0 0 12px -4px var(--fdc-revert-neutral-glow);
+    transform: scale(1.02);
+}
+
+.fdc-revert-btn:hover .fdc-revert-btn__glyph {
+    color: var(--fdc-text-primary);
+    transform: rotate(-22deg);
+}
+
+.fdc-revert-btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(196, 181, 253, 0.55);
+}
+
+.fdc-revert-btn:active {
+    transform: scale(0.985);
+}
+
+
+/* ----------------------------------------------------------------------------
+ * Hotfix-10 -- Stale revert button (Defect C, LIFO/UI affordance)
+ *
+ * When a sibling card on the same path appears later in the chat history,
+ * this card's edit is no longer the most-recent one for that (session,
+ * path) tuple. The post-render walk in js/app.js sets data-fdc-stale="true"
+ * on every non-latest card; this rule chain de-emphasizes the revert
+ * affordance so the user reads the disabled state without the button
+ * looking outright broken. The click guard in file-diff-card.js's
+ * applyRevertAction is the second line of defense for any click that
+ * bypasses the visual gate (keyboard, accessibility tooling).
+ *
+ * ADR-004 signals: smooth opacity transition (~200ms cubic-bezier);
+ * preserved typography hierarchy; tooltip via title attribute keeps the
+ * affordance discoverable on hover and focus-visible. The forbidden
+ * surface markers (no strikethrough, no error-red tone) keep the visual
+ * tone neutral -- this is a benign "wait your turn" state, not an error.
+ * ---------------------------------------------------------------------------- */
+
+.file-diff-card[data-fdc-stale="true"] .fdc-revert-btn {
+    opacity: 0.45;
+    cursor: not-allowed;
+    /* Block pointer activation at the CSS layer; the JS click-guard
+       handles keyboard / accessibility paths that bypass pointer-events. */
+    pointer-events: none;
+    transition:
+        opacity var(--fdc-transition-mid) var(--fdc-easing-interaction),
+        background-color var(--fdc-transition-fast) var(--fdc-easing-interaction),
+        border-color var(--fdc-transition-fast) var(--fdc-easing-interaction);
+}
+
+/* Override the active-state hover affordances so the stale card neither
+   scales nor glows when the user lands the cursor on it. The opacity-only
+   visual ensures hover does NOT promise an action that will not fire. */
+.file-diff-card[data-fdc-stale="true"] .fdc-revert-btn:hover {
+    background: var(--fdc-revert-neutral-bg);
+    border-color: var(--fdc-revert-neutral-border);
+    box-shadow: none;
+    transform: none;
+}
+
+.file-diff-card[data-fdc-stale="true"] .fdc-revert-btn:hover .fdc-revert-btn__glyph {
+    color: var(--fdc-text-secondary);
+    transform: none;
+}
+
+/* Keyboard-accessible focus halo remains so users tabbing through the
+   card surface can still locate the disabled control; the focus ring is
+   muted to match the de-emphasized fill. */
+.file-diff-card[data-fdc-stale="true"] .fdc-revert-btn:focus-visible {
+    box-shadow: 0 0 0 2px rgba(196, 181, 253, 0.28);
+}
+
+/* Tooltip via .fdc-footer wrapper -- explains why the button is disabled.
+   Lives on the footer slot so it sits beside (rather than overlapping) the
+   button itself. Revealed on hover and on keyboard focus-within so screen
+   reader / keyboard users discover the explanation without a mouse. */
+.file-diff-card[data-fdc-stale="true"] .fdc-footer {
+    position: relative;
+}
+
+.file-diff-card[data-fdc-stale="true"] .fdc-footer::after {
+    content: "A later edit on this file must be reverted first.";
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 0.375rem);
+    padding: 0.3125rem 0.5rem;
+    border-radius: 0.375rem;
+    background: rgba(13, 17, 23, 0.92);
+    border: 1px solid var(--fdc-border-base);
+    color: var(--fdc-text-primary);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    line-height: 1.35;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(2px);
+    pointer-events: none;
+    box-shadow: 0 6px 14px -10px rgba(0, 0, 0, 0.7);
+    transition:
+        opacity var(--fdc-transition-mid) var(--fdc-easing-interaction),
+        transform var(--fdc-transition-mid) var(--fdc-easing-interaction);
+    z-index: 4;
+}
+
+.file-diff-card[data-fdc-stale="true"] .fdc-footer:hover::after,
+.file-diff-card[data-fdc-stale="true"] .fdc-footer:focus-within::after {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ----------------------------------------------------------------------------
+ * Confirmation surface (inline-in-footer-slot)
+ *
+ * Replaces the default button with a single-row layout: contextual copy on
+ * the left, two action buttons on the right. Glass-tinted background with
+ * backdrop blur layers the confirmation atop the card body's gradient.
+ *
+ * ADR-004 signals: #1 (entrance animation -- @keyframes fdcRevertEnter),
+ * #2 (glassmorphism -- backdrop-filter), #3 (hover states on Yes / Cancel),
+ * #6 (palette -- amber accent on Yes, neutral on Cancel).
+ * ---------------------------------------------------------------------------- */
+
+.fdc-revert-confirm {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.625rem 0.875rem;
+    padding: 0.4375rem 0.5rem;
+    border-radius: 0.5rem;
+    background: rgba(245, 158, 11, 0.06);
+    border: 1px solid var(--fdc-revert-warn-border);
+    backdrop-filter: blur(6px) saturate(120%);
+    -webkit-backdrop-filter: blur(6px) saturate(120%);
+    animation: fdcRevertEnter var(--fdc-transition-mid) var(--fdc-easing-entrance) both;
+}
+
+.fdc-revert-confirm__copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--fdc-text-primary);
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.fdc-revert-confirm__file {
+    font-family: var(--fdc-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: var(--fdc-revert-warn-fg);
+    padding: 0 0.1875rem;
+    border-radius: 0.25rem;
+    background: rgba(245, 158, 11, 0.10);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.fdc-revert-confirm__buttons {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    flex-shrink: 0;
+}
+
+.fdc-revert-confirm-yes,
+.fdc-revert-confirm-cancel {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3125rem 0.625rem;
+    border-radius: 0.375rem;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    border: 1px solid transparent;
+    transition:
+        background-color var(--fdc-transition-fast) var(--fdc-easing-interaction),
+        color var(--fdc-transition-fast) var(--fdc-easing-interaction),
+        border-color var(--fdc-transition-fast) var(--fdc-easing-interaction),
+        box-shadow var(--fdc-transition-fast) var(--fdc-easing-interaction),
+        transform var(--fdc-transition-fast) var(--fdc-easing-interaction);
+}
+
+.fdc-revert-confirm-yes {
+    background: var(--fdc-revert-warn-bg);
+    color: var(--fdc-revert-warn-fg);
+    border-color: var(--fdc-revert-warn-border);
+}
+
+.fdc-revert-confirm-yes:hover {
+    background: var(--fdc-revert-warn-bg-hover);
+    color: #fff;
+    box-shadow: 0 0 0 1px var(--fdc-revert-warn-fg),
+                0 8px 18px -10px var(--fdc-revert-warn-glow);
+    transform: translateY(-1px);
+}
+
+.fdc-revert-confirm-yes:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--fdc-revert-warn-fg);
+}
+
+.fdc-revert-confirm-cancel {
+    background: var(--fdc-revert-neutral-bg);
+    color: var(--fdc-text-secondary);
+    border-color: var(--fdc-revert-neutral-border);
+}
+
+.fdc-revert-confirm-cancel:hover {
+    background: var(--fdc-revert-neutral-bg-hover);
+    color: var(--fdc-text-primary);
+    transform: translateY(-1px);
+}
+
+.fdc-revert-confirm-cancel:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.32);
+}
+
+.fdc-revert-confirm-yes:active,
+.fdc-revert-confirm-cancel:active {
+    transform: translateY(0);
+}
+
+
+/* ----------------------------------------------------------------------------
+ * Loading surface
+ *
+ * In-flight POST: shows a spinner + "Reverting..." copy. The spinner
+ * rotates continuously; reduced-motion fallback strips the rotation
+ * animation but preserves the visual via a static glyph.
+ *
+ * ADR-004 signal #8 (loading + error states).
+ * ---------------------------------------------------------------------------- */
+
+.fdc-revert-loading {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4375rem 0.625rem;
+    border-radius: 0.4375rem;
+    background: var(--fdc-revert-neutral-bg);
+    color: var(--fdc-text-secondary);
+    border: 1px solid var(--fdc-revert-neutral-border);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    cursor: default;
+    user-select: none;
+    -webkit-user-select: none;
+    animation: fdcRevertEnter var(--fdc-transition-fast) var(--fdc-easing-entrance) both;
+}
+
+.fdc-revert-loading__spinner {
+    display: inline-block;
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 1.5px solid rgba(255, 255, 255, 0.18);
+    border-top-color: var(--fdc-revert-warn-fg);
+    border-radius: 50%;
+    animation: fdcRevertSpin 720ms linear infinite;
+}
+
+
+/* ----------------------------------------------------------------------------
+ * "Already reverted" surface (no_history kind)
+ *
+ * Muted neutral tone -- benign no-op, NOT an error. Brief presence then
+ * the slot remains until the next user action; the kind-switch dispatcher
+ * does not auto-restore (per dispatch spec the "remains empty" alternative
+ * is acceptable; we leave the muted message in place so the user has a
+ * persistent record of why the click was a no-op).
+ * ---------------------------------------------------------------------------- */
+
+.fdc-revert-no-history {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4375rem;
+    padding: 0.3125rem 0.625rem;
+    border-radius: 0.4375rem;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--fdc-text-muted);
+    border: 1px solid var(--fdc-border-soft);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    animation: fdcRevertEnter var(--fdc-transition-fast) var(--fdc-easing-entrance) both;
+}
+
+.fdc-revert-no-history__glyph {
+    color: var(--fdc-revert-success-fg);
+    font-size: 0.75rem;
+    line-height: 1;
+}
+
+
+/* ----------------------------------------------------------------------------
+ * Out-of-band block UI (hash_mismatch kind)
+ *
+ * Rose/error tone with icon + heading + body + Dismiss button. This is
+ * the deliberate dead-end UX: the Revert button does NOT auto-restore
+ * after Dismiss because re-clicking would hit the same hash mismatch.
+ * The user must trigger a fresh diff card via a new file_edit before
+ * the surface re-enters the idle state.
+ *
+ * ADR-004 signals: #2 (depth-layering -- backdrop blur), #6 (rose accent
+ * palette), #8 (error state with hierarchy: icon + heading + body + CTA).
+ * ---------------------------------------------------------------------------- */
+
+.fdc-revert-block,
+.fdc-revert-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    padding: 0.625rem 0.6875rem;
+    border-radius: 0.5rem;
+    background: var(--fdc-revert-rose-bg);
+    border: 1px solid var(--fdc-revert-rose-border);
+    backdrop-filter: blur(6px) saturate(120%);
+    -webkit-backdrop-filter: blur(6px) saturate(120%);
+    animation: fdcRevertEnter var(--fdc-transition-mid) var(--fdc-easing-entrance) both;
+}
+
+.fdc-revert-block__icon,
+.fdc-revert-error__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 0.375rem;
+    background: rgba(244, 63, 94, 0.18);
+    color: var(--fdc-revert-rose-strong-fg);
+    font-size: 0.875rem;
+    flex-shrink: 0;
+}
+
+.fdc-revert-block__body,
+.fdc-revert-error__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1875rem;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.fdc-revert-block__heading,
+.fdc-revert-error__heading {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--fdc-revert-rose-strong-fg);
+    letter-spacing: -0.005em;
+    line-height: 1.2;
+}
+
+.fdc-revert-block__copy,
+.fdc-revert-error__copy {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 400;
+    color: var(--fdc-revert-rose-fg);
+    line-height: 1.4;
+}
+
+.fdc-revert-block__file {
+    font-family: var(--fdc-mono);
+    font-weight: 600;
+    color: var(--fdc-revert-rose-strong-fg);
+    padding: 0 0.1875rem;
+    border-radius: 0.25rem;
+    background: rgba(244, 63, 94, 0.16);
+}
+
+.fdc-revert-block__dismiss,
+.fdc-revert-error__dismiss,
+.fdc-revert-error__retry {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.375rem;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    background: rgba(244, 63, 94, 0.16);
+    color: var(--fdc-revert-rose-fg);
+    border: 1px solid var(--fdc-revert-rose-border);
+    align-self: center;
+    flex-shrink: 0;
+    transition:
+        background-color var(--fdc-transition-fast) var(--fdc-easing-interaction),
+        color var(--fdc-transition-fast) var(--fdc-easing-interaction),
+        box-shadow var(--fdc-transition-fast) var(--fdc-easing-interaction),
+        transform var(--fdc-transition-fast) var(--fdc-easing-interaction);
+}
+
+.fdc-revert-block__dismiss:hover,
+.fdc-revert-error__dismiss:hover,
+.fdc-revert-error__retry:hover {
+    background: rgba(244, 63, 94, 0.28);
+    color: #fff;
+    box-shadow: 0 0 0 1px var(--fdc-revert-rose-strong-fg),
+                0 6px 14px -10px var(--fdc-revert-rose-glow);
+    transform: translateY(-1px);
+}
+
+.fdc-revert-block__dismiss:focus-visible,
+.fdc-revert-error__dismiss:focus-visible,
+.fdc-revert-error__retry:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--fdc-revert-rose-strong-fg);
+}
+
+.fdc-revert-error--missing {
+    background: rgba(252, 211, 77, 0.10);
+    border-color: rgba(252, 211, 77, 0.42);
+}
+
+.fdc-revert-error--missing .fdc-revert-error__icon {
+    background: rgba(252, 211, 77, 0.20);
+    color: #fcd34d;
+}
+
+.fdc-revert-error--missing .fdc-revert-error__heading {
+    color: #fcd34d;
+}
+
+.fdc-revert-error--missing .fdc-revert-error__copy {
+    color: rgba(252, 211, 77, 0.85);
+}
+
+
+/* ----------------------------------------------------------------------------
+ * Reverted-state visual (post-success card-root attribute)
+ *
+ * data-fdc-state="reverted" lands on the card root after the kind-switch
+ * dispatcher receives a 200 OK with kind=reverted. The visual contract:
+ * the card de-emphasizes overall (opacity 0.5), addition / deletion line
+ * markers gain a strike-through, the operation chip gains a "(Reverted)"
+ * suffix via CSS pseudo-element, and the footer slot is empty (cleared
+ * by the dispatcher). The user reads "this edit no longer reflects the
+ * file's current state" without further interaction.
+ *
+ * ADR-004 signal #7 (empty-state treatment): the footer empties
+ * gracefully via the existing `.fdc-footer:empty { height: 0 }` rule.
+ * ---------------------------------------------------------------------------- */
+
+.file-diff-card[data-fdc-state="reverted"] {
+    opacity: 0.5;
+    transition: opacity var(--fdc-transition-mid) var(--fdc-easing-interaction);
+}
+
+.file-diff-card[data-fdc-state="reverted"] .fdc-line__text {
+    text-decoration: line-through;
+    text-decoration-color: rgba(161, 161, 170, 0.55);
+}
+
+.file-diff-card[data-fdc-state="reverted"] .fdc-chip__label::after {
+    content: " (Reverted)";
+    font-weight: 500;
+    opacity: 0.78;
+    letter-spacing: 0.04em;
+}
+
+
+/* ----------------------------------------------------------------------------
+ * Mount animations
+ *
+ * Subtle settle for revert sub-surfaces: opacity fade-in plus a 2px upward
+ * translate. Reduced-motion fallback strips the translate.
+ * ---------------------------------------------------------------------------- */
+
+@keyframes fdcRevertEnter {
+    from {
+        opacity: 0;
+        transform: translateY(2px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fdcRevertSpin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+
+/* ----------------------------------------------------------------------------
+ * Reduced motion
+ *
+ * Honors `prefers-reduced-motion: reduce`. Strips translate / scale animations
+ * and replaces transitions with opacity-only crossfades. State changes remain
+ * perceivable; the movement does not.
+ * ---------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .file-diff-card {
+        animation: none !important;
+    }
+
+    .fdc-line,
+    .fdc-chip,
+    .fdc-expand__chevron,
+    .fdc-expand__summary,
+    .fdc-header__glyph {
+        transition: opacity 120ms linear !important;
+    }
+
+    .fdc-chip:hover,
+    .fdc-line:hover {
+        transform: none !important;
+    }
+
+    .fdc-expand[open] .fdc-expand__chevron {
+        transform: none !important;
+    }
+
+    /* Revert surfaces: strip transforms + spinner rotation. Crossfade
+       remains so state changes are still perceivable. */
+    .fdc-revert-btn,
+    .fdc-revert-confirm,
+    .fdc-revert-loading,
+    .fdc-revert-no-history,
+    .fdc-revert-block,
+    .fdc-revert-error,
+    .fdc-revert-confirm-yes,
+    .fdc-revert-confirm-cancel,
+    .fdc-revert-block__dismiss,
+    .fdc-revert-error__dismiss,
+    .fdc-revert-error__retry {
+        animation: none !important;
+        transition: opacity 120ms linear !important;
+    }
+
+    .fdc-revert-btn:hover,
+    .fdc-revert-confirm-yes:hover,
+    .fdc-revert-confirm-cancel:hover,
+    .fdc-revert-block__dismiss:hover,
+    .fdc-revert-error__dismiss:hover,
+    .fdc-revert-error__retry:hover {
+        transform: none !important;
+    }
+
+    .fdc-revert-btn:hover .fdc-revert-btn__glyph {
+        transform: none !important;
+    }
+
+    .fdc-revert-loading__spinner {
+        animation: none !important;
+        border-top-color: var(--fdc-revert-warn-fg);
+    }
+
+    .file-diff-card[data-fdc-state="reverted"] {
+        transition: opacity 120ms linear !important;
+    }
+
+    /* Hotfix-10 stale state: state still flips (opacity drops, cursor
+       changes), the transition simply collapses to an opacity-only
+       crossfade and the tooltip reveal loses its translate. */
+    .file-diff-card[data-fdc-stale="true"] .fdc-revert-btn {
+        transition: opacity 120ms linear !important;
+    }
+
+    /* Q1 path-chip: collapse motion to background-only. The focus halo
+       (box-shadow) is preserved because outlines are accessibility
+       affordance, not motion. */
+    .fdc-header__path-cell[data-fdc-path-chip] {
+        transition: background-color 100ms linear, border-color 100ms linear !important;
+    }
+
+    .fdc-header__path-cell[data-fdc-path-chip]:active {
+        transform: none !important;
+    }
+
+    .file-diff-card[data-fdc-stale="true"] .fdc-footer::after {
+        transform: none !important;
+        transition: opacity 120ms linear !important;
+    }
+
+    .file-diff-card[data-fdc-stale="true"] .fdc-footer:hover::after,
+    .file-diff-card[data-fdc-stale="true"] .fdc-footer:focus-within::after {
+        transform: none !important;
+    }
+}

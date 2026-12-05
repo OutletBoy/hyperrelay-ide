@@ -1,0 +1,312 @@
+/*
+ * provider-guide.css -- keypool-b2b: the provider setup guide under the key
+ * list (provider-guide.js) and its drawings (provider-guide-pictures.js).
+ *
+ * Tokens only (settings-tokens.css); no colour literal lives here. The row
+ * shape follows the key list (api-keys.css): one bordered list, a name line,
+ * the "How to set this up" link at the right. Fits 390 px with no sideways
+ * scroll: every line wraps, the drawings shrink to the column.
+ */
+
+.hr-guides [hidden] {
+    display: none !important;
+}
+
+.hr-guides {
+    display: flex;
+    flex-direction: column;
+    gap: var(--set-space-2);
+    margin-top: var(--set-space-4);
+    min-width: 0;
+}
+
+.hr-guides-title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--set-ink);
+}
+
+.hr-guides-sub {
+    margin: 0;
+    font-size: 12px;
+    color: var(--zinc-400);
+}
+
+.hr-guides-list {
+    display: flex;
+    flex-direction: column;
+    border: var(--set-hair);
+    border-radius: var(--set-radius);
+    background: var(--set-canvas);
+}
+
+.hr-guide + .hr-guide {
+    border-top: var(--set-hair);
+}
+
+.hr-guide-head {
+    display: flex;
+    align-items: center;
+    gap: var(--set-space-3);
+    padding: 10px 12px;
+    min-width: 0;
+}
+
+.hr-guide-name {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.hr-guide-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--set-ink);
+    overflow-wrap: anywhere;
+}
+
+.hr-guide-blurb {
+    font-size: 12px;
+    color: var(--zinc-400);
+    overflow-wrap: anywhere;
+}
+
+/* The highlighted link: the accent text on its soft wash, a 44 px target on
+ * a phone (--set-ctl-h grows there). */
+.hr-guide-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--set-space-1);
+    flex: 0 0 auto;
+    min-height: var(--set-ctl-h);
+    padding: 0 var(--set-space-3);
+    border: 0;
+    border-radius: var(--set-radius-sm);
+    background: var(--set-accent-soft);
+    color: var(--set-accent-text);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.hr-guide-toggle:hover {
+    background: var(--set-accent-soft-2);
+}
+
+.hr-guide-chevron {
+    transition: transform 120ms ease;
+}
+
+.hr-guide-toggle[aria-expanded="true"] .hr-guide-chevron {
+    transform: rotate(90deg);
+}
+
+.hr-guide-toggle:focus-visible,
+.hr-guide-tab:focus-visible,
+.hr-guide-close:focus-visible,
+.hr-guide-link:focus-visible {
+    outline: 2px solid var(--set-focus-ring);
+    outline-offset: 2px;
+}
+
+.hr-guide-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--set-space-3);
+    padding: 0 12px var(--set-space-3);
+    min-width: 0;
+}
+
+/* ---- tabs (Google Vertex AI: setup, free trial) ------------------------- */
+
+.hr-guide-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--set-space-1);
+    border-bottom: var(--set-hair);
+}
+
+.hr-guide-tab {
+    min-height: var(--set-ctl-h);
+    padding: 0 var(--set-space-3);
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: none;
+    color: var(--zinc-400);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.hr-guide-tab[aria-selected="true"] {
+    border-bottom-color: var(--set-accent);
+    color: var(--set-ink);
+}
+
+.hr-guide-intro {
+    margin: 0 0 var(--set-space-2);
+    font-size: 13px;
+    color: var(--zinc-300);
+}
+
+/* ---- the numbered steps --------------------------------------------------- */
+
+.hr-guide-steps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--set-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.hr-guide-step {
+    display: flex;
+    flex-direction: column;
+    gap: var(--set-space-2);
+    padding: var(--set-space-3);
+    border: var(--set-hair);
+    border-radius: var(--set-radius-sm);
+    background: var(--set-card);
+    min-width: 0;
+}
+
+.hr-guide-step[data-guide-target] {
+    border-color: var(--set-accent);
+    box-shadow: 0 0 0 1px var(--set-accent) inset;
+}
+
+.hr-guide-step-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--set-space-2);
+}
+
+.hr-guide-step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: var(--set-pill);
+    background: var(--set-raise);
+    color: var(--set-ink);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.hr-guide-step-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--set-ink);
+    overflow-wrap: anywhere;
+}
+
+.hr-guide-step-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--set-space-2);
+    padding-left: 30px;
+    min-width: 0;
+}
+
+.hr-guide-help,
+.hr-guide-note,
+.hr-guide-target-note {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--zinc-300);
+    overflow-wrap: anywhere;
+}
+
+.hr-guide-note {
+    font-size: 12px;
+    color: var(--zinc-400);
+}
+
+.hr-guide-target-note {
+    padding: var(--set-space-1) var(--set-space-2);
+    border-radius: var(--set-radius-sm);
+    background: var(--set-accent-soft);
+    color: var(--set-accent-text);
+}
+
+.hr-guide-link {
+    align-self: flex-start;
+    color: var(--set-accent-text);
+    font-size: 13px;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    overflow-wrap: anywhere;
+}
+
+.hr-guide-foot {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--set-space-3);
+    justify-content: space-between;
+}
+
+/* ---- the drawings: our own, colours from the tokens ---------------------- */
+
+.hr-guide-figure {
+    margin: 0;
+    max-width: 360px;
+}
+
+.hr-guide-pic {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    font-family: inherit;
+}
+
+.hr-pic-frame { fill: var(--set-canvas); stroke: var(--zinc-600); stroke-width: 1; }
+.hr-pic-frame-on { stroke: var(--set-accent); stroke-width: 2; }
+.hr-pic-line { fill: none; stroke: var(--zinc-600); stroke-width: 1; }
+.hr-pic-thick { stroke-width: 3; }
+.hr-pic-dot { fill: var(--zinc-600); }
+.hr-pic-dot-on { fill: var(--set-accent); }
+.hr-pic-field { fill: var(--set-control); stroke: var(--zinc-700); stroke-width: 1; }
+.hr-pic-field-on { stroke: var(--set-accent); stroke-width: 2; }
+.hr-pic-accent { fill: var(--set-accent-strong); }
+.hr-pic-raise { fill: var(--set-raise); stroke: var(--zinc-600); stroke-width: 1; }
+.hr-pic-ink { fill: var(--zinc-300); font-size: 11px; }
+.hr-pic-strong { fill: var(--set-ink); font-weight: 600; font-size: 12px; }
+.hr-pic-small { fill: var(--zinc-400); font-size: 10px; }
+.hr-pic-mono { fill: var(--zinc-300); font-size: 10px; font-family: ui-monospace, monospace; }
+.hr-pic-mark { fill: var(--set-accent-text); }
+.hr-pic-on-accent { fill: var(--set-on-accent); font-size: 11px; font-weight: 600; }
+.hr-pic-arrow { fill: none; stroke: var(--set-accent-ring); stroke-width: 2; }
+.hr-pic-dashed { stroke-dasharray: 4 4; }
+.hr-pic-pointer { fill: var(--set-ink); stroke: var(--zinc-900); stroke-width: 1; }
+
+/* ---- the phone ------------------------------------------------------------- */
+
+@media (max-width: 600px) {
+    .hr-guide-head {
+        flex-wrap: wrap;
+    }
+    .hr-guide-toggle {
+        min-height: var(--set-tap);
+    }
+    .hr-guide-tab {
+        min-height: var(--set-tap);
+    }
+    .hr-guide-step-body {
+        padding-left: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hr-guide-chevron { transition: none; }
+}

@@ -1,0 +1,122 @@
+/* js/components/provenance-pill.css
+ *
+ * ProvenancePill styles -- the "Forked from <Parent Chat Name>" affordance
+ * that renders above #chat-history in a fork chat. Two variants share the
+ * same shell:
+ *
+ *   .provenance-pill.provenance-pill-clickable  -- interactive; cursor
+ *       pointer; hover-state lift; focus-visible ring. The parent chat
+ *       still resolves in the dropdown's chat list.
+ *
+ *   .provenance-pill.provenance-pill-degraded   -- static informational
+ *       text; no hover, no pointer, no focus ring. The parent chat has
+ *       been deleted from disk.
+ *
+ * Spec §5.4 design language: subtle accent tone distinct from chat
+ * message bubbles; one font-size smaller than message text; counter-
+ * clockwise arrow glyph; event-level positioning (lives outside the
+ * chat-history container so the poller's innerHTML swap cannot clobber
+ * the pill DOM).
+ */
+
+.provenance-pill-host {
+    /* Sits flush above #chat-history. Inherits the parent panel's
+     * horizontal padding from the surrounding layout so the pill aligns
+     * with chat-message gutters without re-declaring the spacing. */
+    display: flex;
+    justify-content: center;
+    padding: 6px 16px 0 16px;
+    pointer-events: none; /* host is decorative; the pill itself opts in */
+}
+
+.provenance-pill {
+    pointer-events: auto;
+
+    /* Pill shell -- compact, rounded, distinct from message bubbles. */
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+
+    /* Subtle neutral palette per spec §5.4 + ADR-004 muted-accent
+     * convention. Mirrors the zinc family used by hover-revealed pills
+     * elsewhere in the IDE without competing with destructive (rose) or
+     * affirmative (sky) families. */
+    background: rgba(63, 63, 70, 0.55);   /* zinc-700 / 55% */
+    border: 1px solid rgba(82, 82, 91, 0.65); /* zinc-600 / 65% */
+    color: rgb(212, 212, 216);             /* zinc-300 */
+
+    /* Typography -- one notch smaller than message text per spec §5.4. */
+    font-size: 11px;
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+
+    /* Reset native button defaults so the clickable variant inherits
+     * the same shell rules as the static variant. */
+    appearance: none;
+    -webkit-appearance: none;
+    font-family: inherit;
+    cursor: default;
+    user-select: none;
+
+    transition: background-color 120ms ease, border-color 120ms ease, transform 120ms ease;
+}
+
+.provenance-pill-icon {
+    display: inline-flex;
+    align-items: center;
+    width: 12px;
+    height: 12px;
+    opacity: 0.85;
+}
+
+.provenance-pill-glyph {
+    width: 12px;
+    height: 12px;
+    display: block;
+}
+
+.provenance-pill-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 320px;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Clickable variant -- interactive, hover-lift, focus-visible ring.         */
+/* -------------------------------------------------------------------------- */
+
+.provenance-pill-clickable {
+    cursor: pointer;
+}
+
+.provenance-pill-clickable:hover {
+    background: rgba(82, 82, 91, 0.75);   /* zinc-600 / 75% */
+    border-color: rgba(113, 113, 122, 0.8); /* zinc-500 / 80% */
+    color: rgb(244, 244, 245);             /* zinc-100 */
+}
+
+.provenance-pill-clickable:active {
+    transform: translateY(1px);
+}
+
+.provenance-pill-clickable:focus-visible {
+    outline: 2px solid rgba(125, 211, 252, 0.7); /* sky-300 / 70% */
+    outline-offset: 2px;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Degraded variant -- parent chat deleted; static, unclickable text.        */
+/* -------------------------------------------------------------------------- */
+
+.provenance-pill-degraded {
+    opacity: 0.65;
+    cursor: default;
+}
+
+.provenance-pill-degraded .provenance-pill-icon {
+    opacity: 0.55;
+}

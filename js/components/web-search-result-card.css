@@ -1,0 +1,618 @@
+/* ============================================================================
+ * Web Search Result Card -- scoped stylesheet for the rich web-search body
+ * branch delegated from tool-result-card.js. Companion to
+ * js/components/web-search-result-card.js.
+ *
+ * All rules are rooted at the `.web-search-result-card` (alias `.wsrc-root`)
+ * class. The disambiguating `-result-` segment prevents collision with the
+ * Stable engine's `.web-search-card` and `.web-search-citations` rendering
+ * surfaces.
+ *
+ * Token palette mirrors the host TRC's `--trc-*` convention with a `--wsrc-*`
+ * prefix; tweaking a token here propagates to every rule below without
+ * per-class edits. ADR-004 design vocabulary commitments are sectioned for
+ * audit visibility.
+ * ============================================================================ */
+
+
+/* ----------------------------------------------------------------------------
+ * Design tokens
+ * ---------------------------------------------------------------------------- */
+
+.web-search-result-card {
+    /* Geometry */
+    --wsrc-radius-outer: 0.875rem;          /* card corner */
+    --wsrc-radius-inner: 0.625rem;          /* nested rows */
+    --wsrc-radius-chip: 999px;              /* pill chips */
+    --wsrc-padding-block: 0.75rem;
+    --wsrc-padding-inline: 0.875rem;
+    --wsrc-gap-row: 0.5rem;
+    --wsrc-gap-tight: 0.375rem;
+
+    /* Motion */
+    --wsrc-transition-fast: 150ms;
+    --wsrc-transition-mid: 220ms;
+    --wsrc-easing-entrance: cubic-bezier(0.22, 1, 0.36, 1);
+    --wsrc-easing-interaction: cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Surfaces */
+    --wsrc-surface-base: rgba(24, 24, 27, 0.55);
+    --wsrc-surface-row: rgba(255, 255, 255, 0.025);
+    --wsrc-surface-row-hover: rgba(255, 255, 255, 0.06);
+    --wsrc-border-base: rgba(255, 255, 255, 0.06);
+    --wsrc-border-row: rgba(255, 255, 255, 0.045);
+    --wsrc-border-row-hover: rgba(255, 255, 255, 0.12);
+    --wsrc-shadow-row-hover: 0 6px 18px -8px rgba(0, 0, 0, 0.55);
+
+    /* Typography */
+    --wsrc-mono: ui-monospace, "Fira Code", Consolas, Monaco, monospace;
+    --wsrc-text-primary: rgba(244, 244, 245, 0.96);
+    --wsrc-text-secondary: rgba(212, 212, 216, 0.78);
+    --wsrc-text-muted: rgba(161, 161, 170, 0.72);
+    --wsrc-text-faint: rgba(113, 113, 122, 0.78);
+
+    /* Provider accent palette -- chosen for harmony with the host TRC tones.
+       Each provider gets a hue + paired soft glow for hover treatment. */
+    --wsrc-chip-default: rgba(161, 161, 170, 0.92);
+    --wsrc-chip-default-bg: rgba(63, 63, 70, 0.55);
+    --wsrc-chip-default-glow: rgba(161, 161, 170, 0.20);
+
+    --wsrc-chip-gemini: #4285F4;
+    --wsrc-chip-gemini-bg: rgba(66, 133, 244, 0.14);
+    --wsrc-chip-gemini-glow: rgba(66, 133, 244, 0.32);
+
+    --wsrc-chip-openai: #10A37F;
+    --wsrc-chip-openai-bg: rgba(16, 163, 127, 0.14);
+    --wsrc-chip-openai-glow: rgba(16, 163, 127, 0.32);
+
+    --wsrc-chip-anthropic: #D97706;
+    --wsrc-chip-anthropic-bg: rgba(217, 119, 6, 0.16);
+    --wsrc-chip-anthropic-glow: rgba(217, 119, 6, 0.32);
+
+    --wsrc-chip-deepseek: #7C3AED;
+    --wsrc-chip-deepseek-bg: rgba(124, 58, 237, 0.14);
+    --wsrc-chip-deepseek-glow: rgba(124, 58, 237, 0.32);
+
+    --wsrc-chip-xai: #0EA5E9;
+    --wsrc-chip-xai-bg: rgba(14, 165, 233, 0.14);
+    --wsrc-chip-xai-glow: rgba(14, 165, 233, 0.32);
+}
+
+
+/* ----------------------------------------------------------------------------
+ * Outer surface
+ *
+ * Glassmorphism: translucent base with a backdrop-filter blur, layered atop
+ * the host TRC body so the card reads as nested depth. The mount animation
+ * mirrors the host's enter-from-below pattern; reduced-motion fallback at
+ * the bottom of this file disables it.
+ * ---------------------------------------------------------------------------- */
+
+.web-search-result-card {
+    margin-top: 0.625rem;
+    max-width: 100%; /* defensive: cap the card to its container regardless of padding edge cases */
+    padding: var(--wsrc-padding-block) var(--wsrc-padding-inline);
+    border-radius: var(--wsrc-radius-outer);
+    background: linear-gradient(
+        180deg,
+        rgba(39, 39, 42, 0.45) 0%,
+        rgba(24, 24, 27, 0.55) 100%
+    );
+    border: 1px solid var(--wsrc-border-base);
+    backdrop-filter: blur(8px) saturate(120%);
+    -webkit-backdrop-filter: blur(8px) saturate(120%);
+    color: var(--wsrc-text-primary);
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.025) inset,
+        0 8px 24px -16px rgba(0, 0, 0, 0.55);
+    animation: wsrcEnter var(--wsrc-transition-mid) var(--wsrc-easing-entrance) both;
+}
+
+
+/* ----------------------------------------------------------------------------
+ * Header band -- query echo + provider chip
+ * ---------------------------------------------------------------------------- */
+
+.wsrc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.625rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--wsrc-border-base);
+}
+
+.wsrc-header__query-cell {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--wsrc-gap-tight);
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.wsrc-header__glyph {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 0.375rem;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--wsrc-text-secondary);
+    font-size: 0.6875rem;
+    flex-shrink: 0;
+}
+
+.wsrc-header__query {
+    font-size: 0.8125rem;       /* 13px */
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--wsrc-text-primary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+}
+
+
+/* ----------------------------------------------------------------------------
+ * Provider chip
+ *
+ * A pill carrying provider name + optional model id. Color modifier classes
+ * pull from the per-provider token triple. Subtle dot glow communicates
+ * provenance without screaming.
+ * ---------------------------------------------------------------------------- */
+
+.wsrc-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.1875rem 0.5rem;
+    border-radius: var(--wsrc-radius-chip);
+    background: var(--wsrc-chip-default-bg);
+    color: var(--wsrc-chip-default);
+    border: 1px solid var(--wsrc-border-base);
+    font-family: var(--wsrc-mono);
+    font-size: 0.625rem;        /* 10px */
+    letter-spacing: 0.04em;
+    text-transform: lowercase;
+    flex-shrink: 0;
+    transition:
+        background-color var(--wsrc-transition-fast) var(--wsrc-easing-interaction),
+        color var(--wsrc-transition-fast) var(--wsrc-easing-interaction),
+        box-shadow var(--wsrc-transition-fast) var(--wsrc-easing-interaction),
+        transform var(--wsrc-transition-fast) var(--wsrc-easing-interaction);
+}
+
+.wsrc-chip__dot {
+    display: inline-block;
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 6px currentColor;
+}
+
+.wsrc-chip__model {
+    color: var(--wsrc-text-faint);
+    font-size: 0.5625rem;
+    padding-left: 0.375rem;
+    border-left: 1px solid currentColor;
+    margin-left: 0.0625rem;
+    opacity: 0.75;
+}
+
+.wsrc-chip:hover {
+    transform: translateY(-1px);
+}
+
+.wsrc-chip--gemini { color: var(--wsrc-chip-gemini); background: var(--wsrc-chip-gemini-bg); }
+.wsrc-chip--gemini:hover { box-shadow: 0 0 0 1px var(--wsrc-chip-gemini), 0 6px 16px -8px var(--wsrc-chip-gemini-glow); }
+
+.wsrc-chip--openai { color: var(--wsrc-chip-openai); background: var(--wsrc-chip-openai-bg); }
+.wsrc-chip--openai:hover { box-shadow: 0 0 0 1px var(--wsrc-chip-openai), 0 6px 16px -8px var(--wsrc-chip-openai-glow); }
+
+.wsrc-chip--anthropic { color: var(--wsrc-chip-anthropic); background: var(--wsrc-chip-anthropic-bg); }
+.wsrc-chip--anthropic:hover { box-shadow: 0 0 0 1px var(--wsrc-chip-anthropic), 0 6px 16px -8px var(--wsrc-chip-anthropic-glow); }
+
+.wsrc-chip--deepseek { color: var(--wsrc-chip-deepseek); background: var(--wsrc-chip-deepseek-bg); }
+.wsrc-chip--deepseek:hover { box-shadow: 0 0 0 1px var(--wsrc-chip-deepseek), 0 6px 16px -8px var(--wsrc-chip-deepseek-glow); }
+
+.wsrc-chip--xai { color: var(--wsrc-chip-xai); background: var(--wsrc-chip-xai-bg); }
+.wsrc-chip--xai:hover { box-shadow: 0 0 0 1px var(--wsrc-chip-xai), 0 6px 16px -8px var(--wsrc-chip-xai-glow); }
+
+.wsrc-chip--default:hover { box-shadow: 0 0 0 1px var(--wsrc-chip-default), 0 6px 16px -8px var(--wsrc-chip-default-glow); }
+
+
+/* ----------------------------------------------------------------------------
+ * Answer block
+ *
+ * Subtle gradient-tinted band, larger reading typography than source
+ * snippets. Left-rail accent color picks up the provider hue via inheritance
+ * from the parent's data attribute.
+ * ---------------------------------------------------------------------------- */
+
+.wsrc-answer {
+    position: relative;
+    margin: 0.5rem 0 0.625rem 0;
+    padding: 0.625rem 0.75rem 0.625rem 1rem;
+    border-radius: var(--wsrc-radius-inner);
+    background: linear-gradient(
+        180deg,
+        rgba(63, 63, 70, 0.18) 0%,
+        rgba(39, 39, 42, 0.32) 100%
+    );
+    border: 1px solid var(--wsrc-border-base);
+    overflow: hidden;
+}
+
+.wsrc-answer__rail {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0.1875rem;
+    background: linear-gradient(
+        180deg,
+        rgba(244, 244, 245, 0.20),
+        rgba(244, 244, 245, 0.08)
+    );
+}
+
+.web-search-result-card[data-wsrc-provider="gemini"]    .wsrc-answer__rail { background: linear-gradient(180deg, var(--wsrc-chip-gemini),    transparent); }
+.web-search-result-card[data-wsrc-provider="google"]    .wsrc-answer__rail { background: linear-gradient(180deg, var(--wsrc-chip-gemini),    transparent); }
+.web-search-result-card[data-wsrc-provider="openai"]    .wsrc-answer__rail { background: linear-gradient(180deg, var(--wsrc-chip-openai),    transparent); }
+.web-search-result-card[data-wsrc-provider="anthropic"] .wsrc-answer__rail { background: linear-gradient(180deg, var(--wsrc-chip-anthropic), transparent); }
+.web-search-result-card[data-wsrc-provider="claude"]    .wsrc-answer__rail { background: linear-gradient(180deg, var(--wsrc-chip-anthropic), transparent); }
+.web-search-result-card[data-wsrc-provider="deepseek"]  .wsrc-answer__rail { background: linear-gradient(180deg, var(--wsrc-chip-deepseek),  transparent); }
+.web-search-result-card[data-wsrc-provider="xai"]       .wsrc-answer__rail { background: linear-gradient(180deg, var(--wsrc-chip-xai),       transparent); }
+.web-search-result-card[data-wsrc-provider="grok"]      .wsrc-answer__rail { background: linear-gradient(180deg, var(--wsrc-chip-xai),       transparent); }
+
+.wsrc-answer__body {
+    font-size: 0.8125rem;       /* 13px -- larger than source snippets (11px) */
+    line-height: 1.55;
+    color: var(--wsrc-text-primary);
+}
+
+.wsrc-md-p { margin: 0 0 0.4rem 0; }
+.wsrc-md-p:last-child { margin-bottom: 0; }
+.wsrc-md-bold { font-weight: 700; color: var(--wsrc-text-primary); }
+.wsrc-md-italic { font-style: italic; }
+.wsrc-md-code {
+    font-family: var(--wsrc-mono);
+    font-size: 0.75rem;
+    padding: 0.0625rem 0.3125rem;
+    background: rgba(0, 0, 0, 0.32);
+    border-radius: 0.25rem;
+    color: rgba(244, 244, 245, 0.92);
+}
+.wsrc-md-ul, .wsrc-md-ol {
+    margin: 0.25rem 0 0.4rem 0;
+    padding-left: 1.25rem;
+}
+.wsrc-md-ul li, .wsrc-md-ol li {
+    margin-bottom: 0.125rem;
+    line-height: 1.5;
+}
+.wsrc-md-link {
+    color: var(--wsrc-chip-xai);     /* a tasteful link blue across providers */
+    text-decoration: none;
+    border-bottom: 1px dotted currentColor;
+    transition: color var(--wsrc-transition-fast) var(--wsrc-easing-interaction);
+}
+.wsrc-md-link:hover {
+    color: var(--wsrc-text-primary);
+    border-bottom-style: solid;
+}
+
+
+/* ----------------------------------------------------------------------------
+ * Source list
+ * ---------------------------------------------------------------------------- */
+
+.wsrc-sources {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--wsrc-gap-row);
+    margin-top: 0.5rem;
+}
+
+
+/* ----------------------------------------------------------------------------
+ * Source row
+ *
+ * Anchor element so the entire row is a click target. Three-column flex:
+ * favicon cell (fixed) + body (flex grow) + chevron cell (fixed). Hover
+ * scale + accent border-color shift + shadow lift per ADR-004.
+ * ---------------------------------------------------------------------------- */
+
+.wsrc-source {
+    display: flex;
+    align-items: flex-start;
+    /* LOAD-BEARING: this row is a grid item of .wsrc-sources (grid-template-columns:1fr).
+       Grid items default to min-width:auto and refuse to shrink below their min-content
+       (a long source URL), spilling past the card's right edge. min-width:0 lets the item
+       shrink to the 1fr track so the __body/__url/__path/__title ellipsis+clamp chain below
+       actually engages. Do NOT remove. (Containment via min-width, NOT overflow:hidden --
+       clipping would kill the :hover translateY/scale lift.) */
+    min-width: 0;
+    gap: 0.625rem;
+    padding: 0.5rem 0.625rem;
+    border-radius: var(--wsrc-radius-inner);
+    background: var(--wsrc-surface-row);
+    border: 1px solid var(--wsrc-border-row);
+    text-decoration: none;
+    color: inherit;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    transition:
+        background-color var(--wsrc-transition-fast) var(--wsrc-easing-interaction),
+        border-color var(--wsrc-transition-fast) var(--wsrc-easing-interaction),
+        box-shadow var(--wsrc-transition-fast) var(--wsrc-easing-interaction),
+        transform var(--wsrc-transition-fast) var(--wsrc-easing-interaction);
+}
+
+.wsrc-source:hover,
+.wsrc-source:focus-visible {
+    background: var(--wsrc-surface-row-hover);
+    border-color: var(--wsrc-border-row-hover);
+    box-shadow: var(--wsrc-shadow-row-hover);
+    transform: translateY(-1px) scale(1.005);
+    outline: none;
+}
+
+.web-search-result-card[data-wsrc-provider="gemini"]    .wsrc-source:hover { border-color: var(--wsrc-chip-gemini); }
+.web-search-result-card[data-wsrc-provider="google"]    .wsrc-source:hover { border-color: var(--wsrc-chip-gemini); }
+.web-search-result-card[data-wsrc-provider="openai"]    .wsrc-source:hover { border-color: var(--wsrc-chip-openai); }
+.web-search-result-card[data-wsrc-provider="anthropic"] .wsrc-source:hover { border-color: var(--wsrc-chip-anthropic); }
+.web-search-result-card[data-wsrc-provider="claude"]    .wsrc-source:hover { border-color: var(--wsrc-chip-anthropic); }
+.web-search-result-card[data-wsrc-provider="deepseek"]  .wsrc-source:hover { border-color: var(--wsrc-chip-deepseek); }
+.web-search-result-card[data-wsrc-provider="xai"]       .wsrc-source:hover { border-color: var(--wsrc-chip-xai); }
+.web-search-result-card[data-wsrc-provider="grok"]      .wsrc-source:hover { border-color: var(--wsrc-chip-xai); }
+
+.wsrc-source__icon-cell {
+    width: 1.5rem;
+    height: 1.5rem;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.375rem;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.06),
+        rgba(255, 255, 255, 0.02)
+    );
+    overflow: hidden;
+}
+
+.wsrc-source__favicon {
+    width: 1rem;
+    height: 1rem;
+    object-fit: contain;
+    border-radius: 0.1875rem;
+}
+
+.wsrc-source__favicon--broken {
+    /* When the <img> onerror fires, hide the broken icon so the cell looks
+       intentional rather than rendering an empty alt or browser fallback
+       glyph. The user still sees the title + URL; the favicon is decorative. */
+    display: none;
+}
+
+.wsrc-source__favicon-fallback {
+    color: var(--wsrc-text-muted);
+    font-size: 0.6875rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wsrc-source__body {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1875rem;
+}
+
+.wsrc-source__title {
+    font-size: 0.8125rem;       /* 13px */
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--wsrc-text-primary);
+    letter-spacing: -0.005em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+    -webkit-box-orient: vertical;
+    transition: color var(--wsrc-transition-fast) var(--wsrc-easing-interaction);
+}
+
+.wsrc-source:hover .wsrc-source__title {
+    color: #fafafa;
+}
+
+.wsrc-source__snippet {
+    font-size: 0.6875rem;       /* 11px */
+    line-height: 1.5;
+    color: var(--wsrc-text-secondary);
+    /* Line-clamp to 2 lines so a long snippet does not blow up the card. */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.wsrc-source__url {
+    font-family: var(--wsrc-mono);
+    font-size: 0.625rem;        /* 10px */
+    line-height: 1.4;
+    color: var(--wsrc-text-faint);
+    margin-top: 0.0625rem;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+}
+
+.wsrc-source__origin {
+    color: var(--wsrc-text-muted);
+    font-weight: 500;
+    flex-shrink: 0;
+}
+
+.wsrc-source__path {
+    color: var(--wsrc-text-faint);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+}
+
+.wsrc-source__published {
+    color: var(--wsrc-text-faint);
+    margin-left: auto;
+    padding-left: 0.5rem;
+    flex-shrink: 0;
+}
+
+.wsrc-source__chevron {
+    align-self: center;
+    color: var(--wsrc-text-faint);
+    font-size: 0.625rem;
+    flex-shrink: 0;
+    transition:
+        color var(--wsrc-transition-fast) var(--wsrc-easing-interaction),
+        transform var(--wsrc-transition-fast) var(--wsrc-easing-interaction);
+}
+
+.wsrc-source:hover .wsrc-source__chevron {
+    color: var(--wsrc-text-primary);
+    transform: translate(2px, -2px);
+}
+
+
+/* ----------------------------------------------------------------------------
+ * Empty state
+ *
+ * Designed visual for the no-results case. Icon + friendly copy + the
+ * query echoed back. Visually muted but distinct from the host TRC's
+ * benign "Tool returned no output" body so the two states do not collide.
+ * ---------------------------------------------------------------------------- */
+
+.wsrc-empty {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.875rem 1rem;
+    border-radius: var(--wsrc-radius-inner);
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.025),
+        rgba(255, 255, 255, 0.015)
+    );
+    border: 1px dashed var(--wsrc-border-row-hover);
+    margin-top: 0.5rem;
+}
+
+.wsrc-empty__glyph {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.5rem;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--wsrc-text-muted);
+    font-size: 0.875rem;
+    flex-shrink: 0;
+}
+
+.wsrc-empty__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+}
+
+.wsrc-empty__title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--wsrc-text-secondary);
+    letter-spacing: -0.005em;
+}
+
+.wsrc-empty__hint {
+    font-size: 0.6875rem;
+    color: var(--wsrc-text-muted);
+    line-height: 1.4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.wsrc-empty__query {
+    font-family: var(--wsrc-mono);
+    color: var(--wsrc-text-secondary);
+    background: rgba(0, 0, 0, 0.28);
+    padding: 0.0625rem 0.3125rem;
+    border-radius: 0.25rem;
+    font-size: 0.625rem;
+    margin-left: 0.125rem;
+}
+
+
+/* ----------------------------------------------------------------------------
+ * Mount animation
+ * ---------------------------------------------------------------------------- */
+
+@keyframes wsrcEnter {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ----------------------------------------------------------------------------
+ * Reduced motion
+ *
+ * Honors the user's `prefers-reduced-motion: reduce` accessibility setting.
+ * Strips translate/scale animations and replaces transitions with opacity-
+ * only crossfades. The aesthetic intent (state changes remain visible) is
+ * preserved without movement.
+ * ---------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .web-search-result-card {
+        animation: none !important;
+    }
+
+    .wsrc-source,
+    .wsrc-chip,
+    .wsrc-source__chevron,
+    .wsrc-source__title,
+    .wsrc-md-link {
+        transition: opacity 120ms linear !important;
+    }
+
+    .wsrc-source:hover,
+    .wsrc-source:focus-visible,
+    .wsrc-chip:hover {
+        transform: none !important;
+    }
+
+    .wsrc-source:hover .wsrc-source__chevron {
+        transform: none !important;
+    }
+}

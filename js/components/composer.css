@@ -1,0 +1,404 @@
+/*
+ * Sprint 12.7 Phase 3 -- K1 Composer 4-row layout
+ * DESIGN-SPEC.md Section 14
+ */
+.composer {
+    padding: 12px;
+    border-top: 1px solid var(--zinc-800);
+    background: var(--zinc-950);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.composer-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.composer-controls .composer-label {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    color: var(--zinc-500);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.composer-select {
+    background: var(--zinc-880);
+    border: 1px solid var(--zinc-800);
+    border-radius: 4px;
+    padding: 4px 8px;
+    color: var(--zinc-300);
+    font-size: 12px;
+    cursor: pointer;
+    transition: border-color var(--motion-hover);
+}
+
+.composer-select:hover { border-color: var(--zinc-700); }
+.composer-select:focus-visible {
+    outline: 2px solid var(--zinc-400);
+    outline-offset: 2px;
+}
+
+/* B5-iii-a: the in-chat model switcher. Secondary to #target-selector, so it is
+   deliberately de-emphasized (dimmer surface + text, tighter max-width with
+   ellipsis) — the restraint the productivity direction rewards. It reuses the
+   .composer-select token vocabulary so it reads as one system, not a new
+   control. */
+.composer-select-model {
+    background: var(--zinc-900);
+    color: var(--zinc-400);
+    max-width: 190px;
+    text-overflow: ellipsis;
+}
+.composer-select-model:hover { color: var(--zinc-300); }
+
+/* Busy affordance while the model list is fetched on open (the refresh can carry
+   the ~15-30s Vertex tail). Mirrors the ii-d loading idiom: an accent ring +
+   progress cursor. Reduced-motion keeps the static ring, drops the pulse. */
+.composer-select-loading {
+    cursor: progress;
+    border-color: var(--aaf-accent, var(--zinc-400));
+    box-shadow: 0 0 0 1px var(--aaf-accent, var(--zinc-400));
+    animation: composer-select-pulse 1.1s ease-in-out infinite;
+}
+@keyframes composer-select-pulse {
+    0%, 100% { box-shadow: 0 0 0 1px var(--aaf-accent, var(--zinc-400)); }
+    50%      { box-shadow: 0 0 0 2px var(--aaf-accent, var(--zinc-400)); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .composer-select-loading { animation: none; }
+}
+
+.composer-select-gear {
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--zinc-500);
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color var(--motion-hover), color var(--motion-hover), border-color var(--motion-hover);
+}
+
+.composer-select-gear:hover {
+    background: var(--zinc-880);
+    color: var(--zinc-200);
+    border-color: var(--zinc-800);
+}
+
+.composer-select-gear[aria-pressed="true"] {
+    background: var(--zinc-800);
+    color: var(--zinc-200);
+    border-color: var(--zinc-700);
+}
+
+.composer-chips {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.composer-chips .spacer {
+    flex: 1;
+}
+
+.composer-input {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    background: var(--zinc-880);
+    border: 1px solid var(--zinc-800);
+    border-radius: 6px;
+    padding: 6px 8px;
+    transition: border-color var(--motion-hover);
+}
+
+.composer-input:focus-within {
+    border-color: var(--zinc-600);
+}
+
+/* dropoverlay + dropmention (2026-09-22): a file dragged over the chat box
+   -- the only drop target -- makes its outline glow blue. No text, no
+   overlay: the signal is the outline, and a thin caret shows the word gap
+   the drop will land in. composer-image-drop.js sets the attribute and owns
+   the caret element. */
+.composer-input[data-drop-active] {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 1px #3b82f6, 0 0 12px 2px rgba(59, 130, 246, 0.45);
+}
+
+.composer-drop-caret {
+    display: none;
+    position: absolute;
+    width: 2px;
+    border-radius: 1px;
+    background: #60a5fa;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.composer-input .attach {
+    background: transparent;
+    border: 0;
+    color: var(--zinc-500);
+    cursor: pointer;
+    padding: 4px;
+    align-self: flex-end;
+    transition: color var(--motion-hover);
+}
+
+.composer-input .attach:hover { color: var(--zinc-200); }
+.composer-input .attach:focus-visible {
+    outline: 2px solid var(--zinc-400);
+    outline-offset: 2px;
+}
+
+.composer-text {
+    flex: 1;
+    background: transparent;
+    border: 0;
+    outline: 0;
+    color: var(--zinc-200);
+    font-family: var(--sans);
+    font-size: 13.5px;
+    line-height: 1.5;
+    min-height: 20px;
+    max-height: 200px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* ContentEditable placeholder (replaces textarea ::placeholder) */
+.composer-text[contenteditable][data-placeholder]:empty::before {
+    content: attr(data-placeholder);
+    color: var(--zinc-500);
+    pointer-events: none;
+}
+
+.composer-input .send {
+    background: transparent;
+    border: 0;
+    color: var(--zinc-300);
+    cursor: pointer;
+    padding: 4px 6px;
+    align-self: flex-end;
+    transition: color var(--motion-hover);
+}
+
+.composer-input .send:hover { color: var(--zinc-100); }
+.composer-input .stop {
+    color: var(--rose-400);
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    padding: 4px 6px;
+    align-self: flex-end;
+}
+
+/* stopall-b: Stop shows pressed the moment it is clicked (stop-controller.js sets data-stopping). */
+.composer-input .stop[data-stopping="true"] {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.composer-hint {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--zinc-600);
+    letter-spacing: 0.04em;
+}
+
+.composer-hint kbd {
+    font-family: var(--mono);
+    color: var(--zinc-400);
+    background: var(--zinc-880);
+    border: 1px solid var(--zinc-800);
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 9.5px;
+}
+
+.composer-inline-img {
+    /* dropmention: the page's base reset makes every img a block, which put
+       a pasted or dropped picture on a line of its own; it sits in the text. */
+    display: inline-block;
+    height: 48px;
+    max-width: 120px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid var(--zinc-700);
+    vertical-align: middle;
+    margin: 0 2px;
+    cursor: default;
+    user-select: none;
+}
+
+.composer-inline-img:hover {
+    border-color: var(--zinc-500);
+}
+
+/* dropmention (2026-09-22): the mention chip is blue, as the person asked,
+   and the one chip serves the @ list, paste and a dropped file alike. The
+   blue is the one the IDE already uses for the Explorer's selection. */
+.at-mention {
+    background: rgba(59, 130, 246, 0.12);
+    color: #93c5fd;
+    padding: 1px 6px;
+    border-radius: 3px;
+    border: 1px solid rgba(59, 130, 246, 0.45);
+    font-family: var(--mono);
+    font-size: 0.9em;
+    cursor: pointer;
+    user-select: none;
+    display: inline-block;
+}
+
+.at-mention:hover {
+    background: rgba(59, 130, 246, 0.22);
+    border-color: #3b82f6;
+}
+
+.at-mention-link {
+    background: var(--zinc-800);
+    color: var(--zinc-300);
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-family: var(--mono);
+    font-size: 0.85em;
+    cursor: pointer;
+}
+
+.at-mention-link:hover {
+    background: var(--zinc-700);
+    color: var(--zinc-100);
+}
+
+.composer-image-preview {
+    background: var(--zinc-880);
+    border: 1px solid var(--zinc-800);
+    border-radius: 6px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.composer-image-preview-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.composer-image-preview-remove {
+    background: transparent;
+    border: 0;
+    color: var(--rose-400);
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.composer-image-preview-img {
+    max-height: 96px;
+    border: 1px solid var(--zinc-700);
+    border-radius: 4px;
+}
+
+#hr-chatsync-badge,
+#hr-chatsync-notice {
+    font-size: 13px;
+    line-height: 1.3;
+    padding: 6px 8px;
+    border-radius: 6px;
+}
+
+#hr-chatsync-badge {
+    color: var(--zinc-200, #e4e4e7);
+    background: var(--zinc-800, #27272a);
+}
+
+#hr-chatsync-notice {
+    color: var(--amber-200, #fde68a);
+    background: var(--zinc-900, #18181b);
+}
+
+
+/* phonesend-3: a message sent while an answer arrives, until the AI reads it */
+#chat-history [data-steer-state="pending"] .msg-body,
+#chat-history [data-steer-state="sending"] .msg-body {
+    opacity: 0.8;
+}
+
+.steer-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    margin-top: 6px;
+}
+
+.steer-mark,
+.steer-retry {
+    font-size: 12px;
+    line-height: 1.3;
+    color: var(--zinc-400, #a1a1aa);
+}
+
+.steer-retry {
+    color: var(--amber-200, #fde68a);
+}
+
+.steer-cancel {
+    min-height: 28px;
+    padding: 2px 10px;
+    font-size: 12px;
+    line-height: 1.3;
+    color: var(--zinc-200, #e4e4e7);
+    background: var(--zinc-800, #27272a);
+    border: 1px solid var(--zinc-700, #3f3f46);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: border-color var(--motion-hover, 120ms), background-color var(--motion-hover, 120ms);
+}
+
+.steer-cancel:hover {
+    background: var(--zinc-700, #3f3f46);
+    border-color: var(--zinc-500, #71717a);
+}
+
+.steer-cancel:focus-visible {
+    outline: 2px solid var(--zinc-300, #d4d4d8);
+    outline-offset: 2px;
+}
+
+/* A finger needs a bigger target than a pointer. */
+@media (pointer: coarse) {
+    .steer-cancel {
+        min-height: 40px;
+        padding: 6px 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .steer-cancel {
+        transition: none;
+    }
+}
+
+.steer-row[hidden],
+.steer-mark[hidden],
+.steer-cancel[hidden],
+.steer-retry[hidden] {
+    display: none;
+}

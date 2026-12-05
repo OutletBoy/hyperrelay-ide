@@ -1,0 +1,212 @@
+/* a3-disable-modal.css -- scoped styles for the A3 overseer DISABLE-consent gate
+ * (A3-R1). Sibling of styles/bypass-consent-modal.css: the SHELL is the standard
+ * zinc dialog, the DANGER THEME layers on top in ROSE -- the project's ONE
+ * destructive family (frontend-design sec.4: "one destructive family; escalate via
+ * type/eyebrow/modal, not a second hue"). Turning off a standing safeguard is a
+ * bypass-grade act, so it wears the same rose danger frame + eyebrow + typed-confirm
+ * friction as the bypass entry modal. Expressed via the shared --rose-* / --zinc-*
+ * tokens (main.css) so it reads as a sibling of the app's other modals.
+ */
+
+.a3dm-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(9, 9, 11, 0.72);          /* zinc-950 @ 72% -- the scrim */
+    backdrop-filter: blur(2px);
+    animation: a3dm-scrim-in 180ms ease-out;
+}
+
+.a3dm-modal {
+    width: 100%;
+    max-width: 34rem;
+    max-height: calc(100vh - 48px);      /* vh fallback -- the browser that cannot parse dvh */
+    max-height: calc(100dvh - 48px);     /* on a phone this is the VISIBLE viewport, unlike vh */
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 22px 24px 20px;
+    border: 1px solid var(--rose-500);         /* the danger frame */
+    border-radius: 12px;
+    background: var(--zinc-900);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55),
+                0 0 0 1px color-mix(in srgb, var(--rose-500) 18%, transparent);
+    color: var(--zinc-200);
+    animation: a3dm-modal-in 200ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Destructive eyebrow -- color PAIRED with the warning glyph + text, never alone
+   (frontend-design sec.7 color-only signaling prohibition). */
+.a3dm-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--rose-400);
+}
+
+.a3dm-title {
+    margin: 0 0 12px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--zinc-100);
+}
+
+.a3dm-body {
+    margin: 0 0 16px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--zinc-300);
+}
+
+.a3dm-body-p {
+    margin: 0 0 10px;
+}
+
+.a3dm-body-p:last-child {
+    margin-bottom: 0;
+}
+
+.a3dm-confirm-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--zinc-200);
+}
+
+/* The action verb -- a light weight/brightness bump so the instruction reads as a
+   directive, not prose (mirrors the bypass modal's .bcm-confirm-verb). */
+.a3dm-confirm-verb {
+    color: var(--zinc-100);
+    font-weight: 700;
+}
+
+/* The LITERAL phrase to type -- a monospace rose token that MIRRORS the input below
+   (same font family) so the user reads it as an exact string to reproduce, not a word
+   in a sentence. Rose = the one destructive family (frontend-design sec.4); this is
+   the same treatment the bypass consent modal gives its confirm word. */
+.a3dm-confirm-word {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 700;
+    color: var(--rose-300);
+    background: color-mix(in srgb, var(--rose-500) 16%, transparent);
+    padding: 1px 6px;
+    border-radius: 4px;
+}
+
+.a3dm-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 12px;
+    margin-bottom: 18px;
+    border: 1px solid var(--zinc-700);
+    border-radius: 7px;
+    background: var(--zinc-950);
+    color: var(--zinc-100);
+    font-size: 14px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    outline: none;
+    transition: border-color 0.15s ease;
+}
+
+.a3dm-input:focus {
+    border-color: var(--rose-500);             /* danger focus tint */
+}
+
+.a3dm-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.a3dm-btn {
+    padding: 8px 18px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+/* Cancel = the SAFE default (keeps the overseer on). Neutral, and default-focused
+   by the component -- the safe path is the one the eye + keyboard land on first. */
+.a3dm-btn-cancel {
+    background: transparent;
+    border-color: var(--zinc-700);
+    color: var(--zinc-300);
+}
+
+.a3dm-btn-cancel:hover {
+    background: var(--zinc-800);
+    color: var(--zinc-200);
+}
+
+/* Confirm = destructive submit (rose fill). Disabled until the typed phrase matches. */
+.a3dm-btn-confirm {
+    background: var(--rose-600);                /* AA on white at 13px/600 (~4.7:1) */
+    border-color: var(--rose-600);
+    color: #fff;
+}
+
+.a3dm-btn-confirm:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--rose-600) 82%, #000);  /* darker-than-600 hover */
+    border-color: color-mix(in srgb, var(--rose-600) 82%, #000);
+}
+
+.a3dm-btn-confirm:disabled {
+    background: color-mix(in srgb, var(--rose-600) 32%, var(--zinc-800));
+    border-color: transparent;
+    color: var(--zinc-500);
+    cursor: not-allowed;
+    opacity: 0.85;
+}
+
+/* Visible focus ring on every interactive element (frontend-design sec.7). */
+.a3dm-btn:focus-visible,
+.a3dm-input:focus-visible {
+    outline: 2px solid var(--zinc-100);
+    outline-offset: 2px;
+}
+
+@keyframes a3dm-scrim-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes a3dm-modal-in {
+    from { opacity: 0; transform: scale(0.97); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+/* Reduced-motion: preserve arrival via opacity, drop the scale + scrim animation
+   (frontend-design sec.5 -- reduce, don't disable). */
+@media (prefers-reduced-motion: reduce) {
+    .a3dm-overlay { animation: none; }
+    .a3dm-modal { animation: a3dm-modal-fade 120ms ease-out; }
+    .a3dm-btn,
+    .a3dm-input { transition-duration: 0ms; }
+}
+
+@keyframes a3dm-modal-fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* Reduced-transparency: solid scrim, no blur -- the depth cue survives via opacity. */
+@media (prefers-reduced-transparency: reduce) {
+    .a3dm-overlay {
+        background: var(--zinc-950);
+        backdrop-filter: none;
+    }
+}

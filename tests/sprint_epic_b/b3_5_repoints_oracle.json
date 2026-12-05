@@ -1,0 +1,206 @@
+{
+  "claude-3-haiku": {
+    "supports_adaptive": false,
+    "supports_thinking": false
+  },
+  "claude-3-opus": {
+    "supports_adaptive": false,
+    "supports_thinking": false
+  },
+  "claude-3-sonnet": {
+    "supports_adaptive": false,
+    "supports_thinking": false
+  },
+  "claude-haiku-3.5": {
+    "supports_adaptive": false,
+    "supports_thinking": false
+  },
+  "claude-haiku-4": {
+    "supports_adaptive": false,
+    "supports_thinking": true
+  },
+  "claude-haiku-4-5": {
+    "supports_adaptive": false,
+    "supports_thinking": true
+  },
+  "claude-opus-4": {
+    "supports_adaptive": false,
+    "supports_thinking": true
+  },
+  "claude-opus-4-6": {
+    "supports_adaptive": true,
+    "supports_thinking": true
+  },
+  "claude-opus-4-7": {
+    "supports_adaptive": true,
+    "supports_thinking": true
+  },
+  "claude-opus-4.5": {
+    "supports_adaptive": false,
+    "supports_thinking": true
+  },
+  "claude-opus-4.6": {
+    "supports_adaptive": true,
+    "supports_thinking": true
+  },
+  "claude-opus-4.7": {
+    "supports_adaptive": true,
+    "supports_thinking": true
+  },
+  "claude-sonnet-4": {
+    "supports_adaptive": false,
+    "supports_thinking": true
+  },
+  "claude-sonnet-4-6": {
+    "supports_adaptive": true,
+    "supports_thinking": true
+  },
+  "claude-sonnet-4.5": {
+    "supports_adaptive": false,
+    "supports_thinking": true
+  },
+  "claude-sonnet-4.6": {
+    "supports_adaptive": true,
+    "supports_thinking": true
+  },
+  "deepseek-chat": {
+    "supports_adaptive": false,
+    "supports_thinking": false
+  },
+  "deepseek-reasoner": {
+    "supports_adaptive": false,
+    "supports_thinking": true
+  },
+  "default": {
+    "supports_adaptive": true,
+    "supports_thinking": true
+  },
+  "gemini": {
+    "supports_adaptive": false,
+    "supports_thinking": false
+  },
+  "gemini-1.5-pro": {
+    "supports_adaptive": false,
+    "supports_thinking": false
+  },
+  "gemini-2.0-flash": {
+    "supports_adaptive": false,
+    "supports_thinking": false
+  },
+  "gemini-2.5-flash": {
+    "supports_adaptive": false,
+    "supports_thinking": true
+  },
+  "gemini-2.5-pro": {
+    "supports_adaptive": false,
+    "supports_thinking": true
+  },
+  "gemini-3-flash": {
+    "supports_adaptive": false,
+    "supports_thinking": true
+  },
+  "gemini-3-pro": {
+    "supports_adaptive": false,
+    "supports_thinking": true
+  },
+  "gemini-3.1-pro": {
+    "supports_adaptive": false,
+    "supports_thinking": true
+  },
+  "gemini-3.5-flash": {
+    "supports_adaptive": false,
+    "supports_thinking": true
+  },
+  "gpt-4-turbo": {
+    "supports_adaptive": false,
+    "supports_thinking": false
+  },
+  "gpt-4o": {
+    "supports_adaptive": false,
+    "supports_thinking": false
+  },
+  "gpt-4o-mini": {
+    "supports_adaptive": false,
+    "supports_thinking": false
+  },
+  "gpt-5": {
+    "supports_adaptive": false,
+    "supports_thinking": true
+  },
+  "gpt-5.1": {
+    "supports_adaptive": false,
+    "supports_thinking": true
+  },
+  "gpt-5.2": {
+    "supports_adaptive": false,
+    "supports_thinking": true
+  },
+  "grok": {
+    "supports_adaptive": false,
+    "supports_thinking": false
+  },
+  "grok-3": {
+    "supports_adaptive": false,
+    "supports_thinking": true
+  },
+  "grok-3-mini": {
+    "supports_adaptive": false,
+    "supports_thinking": true
+  },
+  "grok-4": {
+    "supports_adaptive": false,
+    "supports_thinking": true
+  },
+  "grok-4-1-fast": {
+    "supports_adaptive": false,
+    "supports_thinking": false
+  },
+  "grok-4-1-fast-reasoning": {
+    "supports_adaptive": false,
+    "supports_thinking": true
+  },
+  "grok-4-1-reasoning-gdep": {
+    "supports_adaptive": false,
+    "supports_thinking": true
+  },
+  "grok-4-fast": {
+    "supports_adaptive": false,
+    "supports_thinking": false
+  },
+  "haiku": {
+    "supports_adaptive": false,
+    "supports_thinking": true
+  },
+  "o1": {
+    "supports_adaptive": false,
+    "supports_thinking": true
+  },
+  "o1-mini": {
+    "supports_adaptive": false,
+    "supports_thinking": true
+  },
+  "o1-preview": {
+    "supports_adaptive": false,
+    "supports_thinking": true
+  },
+  "o3": {
+    "supports_adaptive": false,
+    "supports_thinking": true
+  },
+  "o3-mini": {
+    "supports_adaptive": false,
+    "supports_thinking": true
+  },
+  "o4-mini": {
+    "supports_adaptive": false,
+    "supports_thinking": true
+  },
+  "opus": {
+    "supports_adaptive": true,
+    "supports_thinking": true
+  },
+  "sonnet": {
+    "supports_adaptive": true,
+    "supports_thinking": true
+  }
+}

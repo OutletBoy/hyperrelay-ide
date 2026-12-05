@@ -1,0 +1,80 @@
+/*
+ * Sprint 12.7 Phase 1 -- S7 Floating IDE Toolbar
+ * DESIGN-SPEC.md Section 17
+ * NET-NEW CAPABILITY: chat-hide + explorer-hide toggles with Ctrl+B / Ctrl+\
+ *
+ * Token-driven aesthetic per the universal-frontend-design-master pairing with
+ * the project's locked vocabulary (zinc neutrals + --motion-hover). Glass-morphism
+ * uses backdrop-filter blur(6px) with an @supports fallback to a solid zinc-950 fill
+ * (per universal-frontend-design-master Section 6: reduced-transparency compliance --
+ * the depth cue survives via opacity even when blur is unsupported).
+ */
+#ide-toolbar {
+    position: fixed;
+    /* Sprint 12.7 S7 polish (LA-directed 2026-05-18): vertical baseline align
+     * with the cascade-header .icon-btn cluster. Cascade-header .icon-btn is
+     * 22x22 centered inside the 36px --header-h, putting its visual center at
+     * y=18 from the cascade-panel top (=viewport top under the .ide grid).
+     * Floating toolbar button is 28px tall with 2px internal top padding;
+     * top:2 + pad:2 + half-height:14 = center y=18. Matches the cascade-
+     * header buttons' baseline exactly. Pre-polish value was top:4 which put
+     * the toolbar center at y=20 (2px lower than cascade-header). */
+    top: 2px;
+    right: 6px;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(13, 13, 15, 0.8);
+    backdrop-filter: blur(6px);
+    padding: 2px 4px;
+    border-radius: 6px;
+    border: 1px solid var(--zinc-800);
+}
+
+@supports not (backdrop-filter: blur(6px)) {
+    #ide-toolbar {
+        background: var(--zinc-950);
+    }
+}
+
+.ide-tb-btn {
+    width: 30px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--zinc-500);
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color var(--motion-hover), color var(--motion-hover), border-color var(--motion-hover);
+}
+
+.ide-tb-btn:hover {
+    background: var(--zinc-850);
+    color: var(--zinc-200);
+}
+
+.ide-tb-btn[aria-pressed="true"] {
+    background: var(--zinc-800);
+    border-color: var(--zinc-700);
+    color: var(--zinc-200);
+}
+
+.ide-tb-btn:focus-visible {
+    outline: 2px solid var(--zinc-400);
+    outline-offset: 2px;
+}
+
+.ide-tb-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.ide-tb-divider {
+    width: 1px;
+    height: 18px;
+    background: var(--zinc-700);
+    margin: 0 4px;
+}

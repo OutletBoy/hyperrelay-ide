@@ -1,0 +1,86 @@
+/*
+ * argonglobal-b: the "Google Cloud project" field of a Vertex model
+ * (roster-vertex-project.js), in the Add a model dialog and the edit view.
+ * States on the wrapper: data-state="needs" (the save asks for the project,
+ * amber -- something to add, not a fault) and data-state="error" (a value
+ * Google Cloud or HyperRelay refused, rose). The message sits right under
+ * the hint so the eye lands on it beside the field it is about.
+ */
+.hr-vertex-project {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 12px;
+}
+
+.hr-vertex-project[hidden] {
+    display: none;
+}
+
+.hr-vertex-project-label {
+    font-weight: 600;
+}
+
+.hr-vertex-project-input {
+    width: 100%;
+    box-sizing: border-box;
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+}
+
+.hr-vertex-project-hint {
+    margin: 0;
+}
+
+.hr-vertex-project-msg {
+    margin: 2px 0 0;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.hr-vertex-project-msg[hidden],
+.hr-vertex-project-note[hidden] {
+    display: none;
+}
+
+.hr-vertex-project[data-state="needs"] .hr-vertex-project-input {
+    border-color: var(--amber-400, #fbbf24);
+}
+
+.hr-vertex-project[data-state="needs"] .hr-vertex-project-msg {
+    color: var(--amber-300, #fcd34d);
+    background: var(--amber-tint-08, rgba(251, 191, 36, 0.08));
+}
+
+.hr-vertex-project[data-state="error"] .hr-vertex-project-input {
+    border-color: var(--rose-400, #fb7185);
+}
+
+.hr-vertex-project[data-state="error"] .hr-vertex-project-msg {
+    color: var(--rose-300, #fda4af);
+    background: var(--rose-tint-08, rgba(244, 63, 94, 0.08));
+}
+
+.hr-vertex-project-input:focus-visible {
+    outline: 2px solid var(--accent, #60a5fa);
+    outline-offset: 1px;
+}
+
+.hr-vertex-project-note {
+    margin: 0;
+    color: var(--zinc-400, #a1a1aa);
+}
+
+/* Phone: the field fills the sheet; 16px text stops iOS zooming on focus. */
+@media (max-width: 600px) {
+    .hr-vertex-project-input {
+        min-height: 44px;
+        font-size: 16px;
+    }
+
+    .hr-vertex-project-msg {
+        font-size: 13px;
+    }
+}

@@ -1,0 +1,88 @@
+/* js/components/fork-rewind-warning-pill.css
+ *
+ * Sprint 12.6 Slice 10 -- original-chat warning pill.
+ *
+ * Static affordance rendered at the anchor message in the parent chat
+ * once a Fork+Rewind transaction commits. Visual contract per spec
+ * section 5.3 + 5.4:
+ *
+ *   - AMBER tone (warning), not rose (destructive). The conversation
+ *     was preserved; only the file state changed beneath it. The
+ *     palette signals "information you should know" rather than
+ *     "consequence of your action just landed."
+ *   - Saturation + opacity LOWER than the OG Revert pill so the two
+ *     pills, when both rendered in the same chat at different anchors,
+ *     read as distinct event classes at a glance.
+ *   - Counter-clockwise arrow glyph + textual label, separated by a
+ *     small inline gap (matches the og-revert-pill family geometry).
+ *   - cursor:default + user-select:none + no hover transform. Spec
+ *     section 5.3 mandates unclickable; the styling reinforces the
+ *     non-interactive contract at every layer (cursor, focus, hover).
+ *   - role=status + aria-live=polite are owned by the JS sibling
+ *     (fork-rewind-warning-pill.js) so this stylesheet has no
+ *     behavioral hooks beyond the visual treatment.
+ *
+ * Position: mounted as the next sibling of the anchor message DOM
+ * node in the parent chat. The pill renders inline-flex on its own
+ * line; the top + bottom margins give it breathing room from adjacent
+ * chat rows without competing visually with message bubbles.
+ */
+
+.fork-rewind-warning-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    margin: 0.5em 0 0.7em 0.25em;
+    padding: 0.2em 0.7em 0.2em 0.55em;
+
+    font-size: 0.78em;
+    font-family: inherit;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: 0.01em;
+
+    /* Amber / yellow warning palette. Saturation deliberately under
+     * the OG Revert pill's rose so the two pill classes read as
+     * distinct event severities in the same chat. */
+    color: rgba(252, 211, 77, 0.92);
+    background-color: rgba(252, 211, 77, 0.06);
+    border: 1px solid rgba(252, 211, 77, 0.20);
+    border-radius: 999px;
+
+    /* Unclickable contract -- cursor:default, no focus ring, no
+     * pointer-events transitions. The pill remains hoverable so the
+     * native title attribute surfaces the tooltip; click events fall
+     * through to the underlying anchor message host. */
+    cursor: default;
+    user-select: none;
+}
+
+.fork-rewind-warning-pill-icon {
+    display: inline-flex;
+    width: 0.85em;
+    height: 0.85em;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+}
+
+.fork-rewind-warning-pill-icon svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.fork-rewind-warning-pill-text {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+/* Reduced-motion users: the pill has no animation by default. The
+ * media query is a structural reminder -- any future iteration that
+ * introduces a fade-in or pulse MUST declare a reduced-motion fallback
+ * in the same diff. */
+@media (prefers-reduced-motion: reduce) {
+    .fork-rewind-warning-pill {
+        transition: none;
+    }
+}

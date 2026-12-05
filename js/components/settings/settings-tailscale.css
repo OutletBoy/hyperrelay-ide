@@ -1,0 +1,351 @@
+/* Integrations > Tailscale step guide (PF-3c decision 8). Zinc language,
+ * 8px scale; the pill colours carry the only hue on the page. */
+.hr-tailscale-guide {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--hr-settings-space, 8px) * 2);
+}
+
+.hr-tailscale-top {
+    display: flex;
+    align-items: flex-start;
+    gap: calc(var(--hr-settings-space, 8px) * 2);
+}
+
+.hr-tailscale-intro {
+    flex: 1 1 auto;
+    margin: 0;
+    font-size: 12px;
+    color: var(--zinc-400);
+}
+
+.hr-tailscale-intro[data-tailscale-failed] {
+    color: var(--amber-400, #fbbf24);
+}
+
+.hr-tailscale-recheck,
+.hr-tailscale-copy,
+.hr-tailscale-new-key,
+.hr-tailscale-switch {
+    flex: none;
+    min-height: 32px;
+    padding: 0 calc(var(--hr-settings-space, 8px) * 1.5);
+    background: var(--zinc-850);
+    border: 1px solid var(--zinc-700);
+    border-radius: 6px;
+    color: var(--zinc-200);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.hr-tailscale-recheck:hover,
+.hr-tailscale-copy:hover,
+.hr-tailscale-new-key:hover,
+.hr-tailscale-switch:hover {
+    background: var(--zinc-800);
+}
+
+.hr-tailscale-recheck:focus-visible,
+.hr-tailscale-copy:focus-visible,
+.hr-tailscale-type-toggle:focus-visible,
+.hr-tailscale-new-key:focus-visible,
+.hr-tailscale-switch:focus-visible,
+.hr-tailscale-local-link:focus-visible {
+    outline: 2px solid var(--zinc-300);
+    outline-offset: 1px;
+}
+
+.hr-tailscale-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--hr-settings-space, 8px);
+}
+
+.hr-tailscale-step {
+    border: 1px solid var(--zinc-800);
+    border-radius: 8px;
+    padding: calc(var(--hr-settings-space, 8px) * 1.5) calc(var(--hr-settings-space, 8px) * 2);
+    background: var(--zinc-900);
+}
+
+.hr-tailscale-step-head {
+    display: flex;
+    align-items: center;
+    gap: var(--hr-settings-space, 8px);
+}
+
+.hr-tailscale-step-num {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    border: 1px solid var(--zinc-700);
+    color: var(--zinc-300);
+    font-size: 11px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hr-tailscale-step-title {
+    flex: 1 1 auto;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--zinc-100);
+}
+
+.hr-tailscale-pill {
+    flex: none;
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid var(--zinc-700);
+    border-radius: 999px;
+    padding: 1px var(--hr-settings-space, 8px);
+    color: var(--zinc-400);
+    white-space: nowrap;
+}
+
+.hr-tailscale-pill--done,
+.hr-tailscale-pill--open {
+    color: var(--emerald-400, #34d399);
+    border-color: var(--emerald-500, #10b981);
+}
+
+.hr-tailscale-pill--cannot-detect,
+.hr-tailscale-pill--changed {
+    color: var(--amber-400, #fbbf24);
+    border-color: var(--amber-500, #f59e0b);
+}
+
+/* The phone was here and closed the page (phonelink D6): a fact, not a
+   fault, so no status hue at all. */
+.hr-tailscale-pill--away {
+    color: var(--zinc-300);
+}
+
+/* Waiting on something only the phone can do: the words carry it, the dashed
+   edge says "not yet happened" without borrowing a status hue. */
+.hr-tailscale-pill--waiting {
+    color: var(--zinc-300);
+    border-style: dashed;
+}
+
+/* When the PC saw the phone (tsguide-2). */
+.hr-tailscale-seen {
+    margin: var(--hr-settings-space, 8px) 0 0 30px;
+    font-size: 12px;
+    color: var(--zinc-300);
+}
+
+/* Step 5 (qrstep D1): the code, and the status lines beside it. Wraps to
+   code-above-lines when the row is too narrow for both. */
+.hr-tailscale-open {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: calc(var(--hr-settings-space, 8px) * 2);
+    margin: var(--hr-settings-space, 8px) 0 0 30px;
+}
+
+/* The code to scan: the same size and quiet zone as the Phone mode panel's,
+   its caption under it. */
+.hr-tailscale-code {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--hr-settings-space, 8px);
+    width: 180px;
+}
+
+.hr-tailscale-open-facts {
+    flex: 1 1 16em;
+    min-width: 0;
+}
+
+.hr-tailscale-open-facts > :first-child {
+    margin-top: 0;
+}
+
+.hr-tailscale-open-facts .hr-tailscale-seen,
+.hr-tailscale-open-facts .hr-tailscale-fact {
+    margin-left: 0;
+}
+
+/* "Or type the address instead" (qrstep D2): the second path, so it reads
+   as a quiet link-like button under the code, never a rival to it. */
+.hr-tailscale-type {
+    margin: var(--hr-settings-space, 8px) 0 0 30px;
+}
+
+.hr-tailscale-type-toggle {
+    min-height: 32px;
+    padding: 0;
+    background: none;
+    border: none;
+    color: var(--zinc-300);
+    font-size: 12px;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.hr-tailscale-type-toggle:hover {
+    color: var(--zinc-100);
+}
+
+.hr-tailscale-type .hr-tailscale-value-line {
+    margin-left: 0;
+}
+
+.hr-tailscale-type-note {
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: var(--zinc-400);
+}
+
+.hr-tailscale-code-frame {
+    flex: none;
+    width: 168px;
+    height: 168px;
+    padding: 6px;
+    background: var(--zinc-100);
+    border-radius: 6px;
+}
+
+.hr-tailscale-code-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.hr-tailscale-code-caption {
+    margin: 0;
+    font-size: 12px;
+    color: var(--zinc-400);
+}
+
+.hr-tailscale-value-line {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--hr-settings-space, 8px);
+    margin: var(--hr-settings-space, 8px) 0 0 30px;
+}
+
+.hr-tailscale-value {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--zinc-100);
+    background: var(--zinc-950);
+    border: 1px solid var(--zinc-800);
+    border-radius: 6px;
+    padding: 4px var(--hr-settings-space, 8px);
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+
+.hr-tailscale-help {
+    margin: 6px 0 0 30px;
+    font-size: 12px;
+    color: var(--zinc-500);
+}
+
+/* phoneview D1/D2: the one-line reason under steps 1-3 on the phone -- why
+   this step already reads Done (arrived over Tailscale) or why it still
+   can't be read from here. The pill above already carries the hue; this
+   line stays the same neutral as the seen/fact lines beside it. */
+.hr-tailscale-phone-reason {
+    margin: var(--hr-settings-space, 8px) 0 0 30px;
+    font-size: 12px;
+    color: var(--zinc-300);
+}
+
+/* Step 5's facts about the address (phonelink D2): bookmark it, when it was
+   made, how long the phone stays signed in, what changes it. */
+.hr-tailscale-fact {
+    margin: 6px 0 0 30px;
+    font-size: 12px;
+    color: var(--zinc-300);
+}
+
+.hr-tailscale-bookmark {
+    color: var(--zinc-100);
+    font-weight: 600;
+}
+
+/* A renamed computer (D4) and a new key that failed: the page's one amber line. */
+.hr-tailscale-changed {
+    color: var(--amber-400, #fbbf24);
+    font-weight: 600;
+}
+
+.hr-tailscale-new-key-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--hr-settings-space, 8px);
+    margin: var(--hr-settings-space, 8px) 0 0 30px;
+}
+
+.hr-tailscale-new-key-ask {
+    flex: 1 1 100%;
+    margin: 0;
+    font-size: 12px;
+    color: var(--zinc-200);
+}
+
+.hr-tailscale-new-key--confirm {
+    border-color: var(--amber-500, #f59e0b);
+    color: var(--amber-400, #fbbf24);
+}
+
+.hr-tailscale-new-key[disabled] {
+    cursor: default;
+    opacity: 0.7;
+}
+
+/* Step 3's on/off switch. Off, it is the next thing to do, so it reads as the
+   step's action; on, it is a quiet button like the others. */
+.hr-tailscale-switch-line {
+    margin: var(--hr-settings-space, 8px) 0 0 30px;
+}
+
+.hr-tailscale-switch[data-state="off"] {
+    border-color: var(--zinc-400);
+    color: var(--zinc-100);
+    font-weight: 600;
+}
+
+.hr-tailscale-switch[disabled] {
+    cursor: default;
+    opacity: 0.7;
+}
+
+.hr-tailscale-switch-note,
+.hr-tailscale-switch-failed {
+    margin: calc(var(--hr-settings-space, 8px) / 2) 0 0 30px;
+    font-size: 12px;
+    color: var(--zinc-400);
+}
+
+.hr-tailscale-switch-failed {
+    color: var(--amber-400, #fbbf24);
+}
+
+.hr-tailscale-local-link {
+    color: var(--zinc-100);
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .hr-tailscale-top { align-items: center; }
+    .hr-tailscale-recheck, .hr-tailscale-copy, .hr-tailscale-type-toggle,
+    .hr-tailscale-new-key, .hr-tailscale-switch { min-height: 44px; }
+    .hr-tailscale-value-line, .hr-tailscale-help, .hr-tailscale-seen,
+    .hr-tailscale-open, .hr-tailscale-type, .hr-tailscale-fact,
+    .hr-tailscale-new-key-row, .hr-tailscale-switch-line, .hr-tailscale-switch-note,
+    .hr-tailscale-switch-failed, .hr-tailscale-phone-reason { margin-left: 0; }
+}

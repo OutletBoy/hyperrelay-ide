@@ -1,0 +1,208 @@
+/* ============================================================================
+ * Tool Live Output -- a running command's output, live, inside its card
+ * (js/components/tool-live-output.js; liveout part b, B6).
+ *
+ * The pane sits inside a running .trc-card, so it inherits the card's type
+ * tokens (--trc-meta-size, --trc-body-size, --trc-mono-stack, --trc-radius-inner).
+ * Its colours are its own custom properties, so a theme overrides them in one
+ * place. Each comes from the root palette in styles/main.css, except the focus
+ * halo: it is the card's own sky halo (tool-result-card.css), and the root
+ * palette has no sky family and is locked against new ones. HyperRelay draws
+ * one dark theme today (settings: "Theme" is Coming soon).
+ *
+ * Height: the pane, open or closed, is at most --tlo-max-height (40% of a
+ * phone's screen). Closed, each of the 5 lines is one row cut with an ellipsis;
+ * open, the lines wrap and scroll inside the pane.
+ * ============================================================================ */
+
+.tlo {
+    --tlo-text: var(--zinc-300, #d4d4d8);
+    --tlo-muted: var(--zinc-400, #a1a1aa);
+    --tlo-surface: var(--zinc-950, #0d0d0f);
+    --tlo-rule: var(--zinc-800, #27272a);
+    --tlo-error: var(--rose-300, #fda4af);
+    --tlo-error-mark: var(--rose-rule, rgba(244, 63, 94, 0.35));
+    --tlo-stop-surface: var(--rose-tint-08, rgba(244, 63, 94, 0.08));
+    --tlo-focus: rgba(56, 189, 248, 0.55);   /* the card's sky focus halo (no root token) */
+    --tlo-max-height: min(40vh, 28rem);
+    display: flex;
+    flex-direction: column;
+    max-height: var(--tlo-max-height);
+    margin-top: 0.5rem;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.tlo [hidden],
+.tlo-status[hidden] {
+    display: none !important;
+}
+
+/* Under the title: "last output 4 s ago" / "no output for 1 min -- still running". */
+.tlo-status {
+    margin-top: 0.25rem;
+    font-size: var(--trc-meta-size, 0.625rem);
+    font-family: var(--trc-mono-stack, ui-monospace, monospace);
+    font-variant-numeric: tabular-nums;
+    color: var(--zinc-400, #a1a1aa);
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.tlo-status[data-tlo-quiet="true"] {
+    color: var(--zinc-300, #d4d4d8);
+    font-style: italic;
+}
+
+.tlo-note {
+    margin-bottom: 0.25rem;
+    font-size: var(--trc-meta-size, 0.625rem);
+    font-family: var(--trc-mono-stack, ui-monospace, monospace);
+    color: var(--tlo-muted);
+    overflow-wrap: anywhere;
+}
+
+/* The output: the last 5 lines closed, up to 2,000 open. It wraps; it never widens the card. */
+.tlo-lines {
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--trc-radius-inner, 0.375rem);
+    border: 1px solid var(--tlo-rule);
+    background: var(--tlo-surface);
+    color: var(--tlo-text);
+    font-size: var(--trc-body-size, 0.6875rem);
+    font-family: var(--trc-mono-stack, ui-monospace, monospace);
+    line-height: var(--trc-body-leading, 1.5);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    flex: 0 1 auto;
+    min-height: 0;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+    overflow-y: hidden;
+    cursor: pointer;
+}
+
+/* Closed: the newest lines stay in view if the pane is squeezed (a short screen). */
+.tlo:not([data-tlo-open="true"]) .tlo-lines {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+/* Closed: one row a line, its end cut with an ellipsis; "Show all output" shows it whole. */
+.tlo:not([data-tlo-open="true"]) .tlo-line {
+    white-space: pre;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 0 0 auto;
+}
+
+.tlo[data-tlo-open="true"] .tlo-lines {
+    max-height: var(--tlo-max-height);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    cursor: auto;
+}
+
+/* A copy left on the page at the turn's end: plain text, nothing to press. */
+.tlo[data-tlo-inert="true"] .tlo-lines {
+    cursor: auto;
+}
+
+.tlo-line {
+    min-height: calc(var(--trc-body-size, 0.6875rem) * var(--trc-body-leading, 1.5));
+}
+
+/* stderr: the error colour AND a bar beside the line, so colour is never the only sign. */
+.tlo-line[data-tlo-stream="stderr"] {
+    color: var(--tlo-error);
+    border-left: 2px solid var(--tlo-error-mark);
+    padding-left: 0.4em;
+}
+
+.tlo-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 0.375rem;
+}
+
+.tlo-toggle,
+.tlo-stop {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    min-height: 1.75rem;
+    padding: 0.25rem 0.625rem;
+    border-radius: var(--trc-radius-inner, 0.375rem);
+    font-size: var(--trc-meta-size, 0.625rem);
+    font-family: var(--trc-mono-stack, ui-monospace, monospace);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: background-color var(--trc-hover-duration, 200ms) var(--trc-hover-easing, ease-out),
+                border-color var(--trc-hover-duration, 200ms) var(--trc-hover-easing, ease-out);
+}
+
+.tlo-toggle {
+    border: 1px solid var(--tlo-rule);
+    background: transparent;
+    color: var(--tlo-text);
+}
+
+.tlo-toggle:hover {
+    background: var(--tlo-surface);
+}
+
+.tlo-stop {
+    border: 1px solid var(--tlo-error-mark);
+    background: var(--tlo-stop-surface);
+    color: var(--tlo-error);
+}
+
+.tlo-stop:hover:not([disabled]) {
+    border-color: var(--tlo-error);
+}
+
+.tlo-stop[disabled] {
+    cursor: default;
+    opacity: 0.7;
+}
+
+.tlo-toggle:focus-visible,
+.tlo-stop:focus-visible,
+.tlo-lines:focus-visible {
+    outline: 2px solid var(--tlo-focus);
+    outline-offset: 2px;
+}
+
+/* The lines box fills the pane, which clips sideways: its ring goes inside, so it shows. */
+.tlo-lines:focus-visible {
+    outline-offset: -2px;
+}
+
+/* Phone (and any touch screen): 44 px targets; the pane at most 40% of the screen. */
+@media (pointer: coarse), (max-width: 640px) {
+    .tlo {
+        --tlo-max-height: 40vh;
+        --tlo-max-height: 40dvh;
+    }
+
+    .tlo-stop,
+    .tlo-toggle {
+        min-height: 44px;
+        min-width: 44px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tlo-toggle,
+    .tlo-stop {
+        transition: none !important;
+    }
+}

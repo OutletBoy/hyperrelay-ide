@@ -1,0 +1,44 @@
+{
+  "version": 2,
+  "about": "newmodels N2 + reasonday-a A1. Facts about a provider's API that hold for every chat model it serves on that route; the resolver's ROUTE layer, below a model's own row (MANIFEST) and the row it is assumed from (ASSUMED), above the floor. Two kinds: tool_calling and native_search; and the provider's REASONING KNOB (thinking_supported, effort_supported, thinking_adaptive, and the level words: thinking_levels + thinking_level_default for Gemini, effort_tiers for OpenAI and Claude), copied from that provider's newest manifest row (named in route_notes) so a model the provider ships tomorrow is sent the asked level on day one. The knob reaches only a model with no row of its own and nothing assumed about its reasoning, as one group; a person or listing that says the model does not think removes it; limits stay per model. Every route either states the knob or is in no_reasoning_knob with the reason (tests/test_reasonday_routes.py). Keys are the routing provider (capabilities.resolver._split_providers), or 'vertex:<family>' for a model family Vertex serves. A route with no facts keeps an empty row, so every route is listed.",
+  "routes": {
+    "anthropic": {"tool_calling": true, "native_search": "offer",
+                  "thinking_supported": true, "effort_supported": true, "thinking_adaptive": true,
+                  "effort_tiers": ["low", "medium", "high", "xhigh", "max"]},
+    "vertex:anthropic": {"tool_calling": true,
+                         "thinking_supported": true, "effort_supported": true, "thinking_adaptive": true,
+                         "effort_tiers": ["low", "medium", "high", "xhigh", "max"]},
+    "vertex:google": {"tool_calling": true, "native_search": "offer",
+                      "thinking_supported": true, "effort_supported": true, "thinking_adaptive": false,
+                      "thinking_levels": ["low", "medium", "high"], "thinking_level_default": "medium"},
+    "google": {"tool_calling": true, "native_search": "offer",
+               "thinking_supported": true, "effort_supported": true, "thinking_adaptive": false,
+               "thinking_levels": ["low", "medium", "high"], "thinking_level_default": "medium"},
+    "openai": {"tool_calling": true,
+               "thinking_supported": true, "effort_supported": false,
+               "effort_tiers": ["none", "low", "medium", "high", "xhigh"]},
+    "xai": {"tool_calling": true},
+    "deepseek": {"tool_calling": true},
+    "bedrock": {},
+    "ollama": {},
+    "lmstudio": {},
+    "openai_compat": {},
+    "unknown": {}
+  },
+  "route_notes": {
+    "anthropic": "reasoning knob copied from claude-opus-5-5 (output_config.effort; its levels, xhigh and max included, since reasonday-d1). Its default level (effort_default) is per model and not a route fact: a new name with no row runs at high, the effort page's default on every model that supports effort except the rows that say otherwise.",
+    "vertex:anthropic": "reasoning knob copied from claude-opus-5-5, the same model family as the direct route (its levels too, since reasonday-d1).",
+    "google": "reasoning knob copied from gemini-4-argon (thinkingConfig.thinkingLevel).",
+    "vertex:google": "reasoning knob copied from gemini-4-argon (thinkingConfig.thinkingLevel).",
+    "openai": "reasoning knob copied from gpt-5.5 (Responses reasoning.effort, chosen from effort_tiers); effort_supported false as on gpt-5.2, the newest row that states it -- that axis is Anthropic's output_config switch, not OpenAI's."
+  },
+  "no_reasoning_knob": {
+    "xai": "Grok models differ: some take reasoning_effort, others reason on their own and refuse it (grok-4), and xAI's errors do not name the refused field, so a wrong guess cannot be learned; each model's own row decides.",
+    "deepseek": "DeepSeek's reasoning is the model you pick (deepseek-reasoner against deepseek-chat), not a field on the request; each model's own row decides.",
+    "bedrock": "Bedrock serves many vendors' models behind one route and its streaming is not wired in the rebuild engine; no single field fits them all.",
+    "ollama": "A local server; each model reports what it does through its own probe (LIVE), so no route-wide knob exists.",
+    "lmstudio": "A local server; each model reports what it does through its own probe (LIVE), so no route-wide knob exists.",
+    "openai_compat": "Any OpenAI-shaped endpoint the person points at; what it accepts is the person's declaration (capability_overrides), never a route-wide guess.",
+    "unknown": "A model whose provider is not known has no knob to send; the safe floor sends none."
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "claude-3-haiku": {
+    "knowledge_cutoff": "August 2023",
+    "marketing_name": "Claude 3 Haiku"
+  },
+  "claude-3-opus": {
+    "knowledge_cutoff": "August 2023",
+    "marketing_name": "Claude 3 Opus"
+  },
+  "claude-3-sonnet": {
+    "knowledge_cutoff": "August 2023",
+    "marketing_name": "Claude 3 Sonnet"
+  },
+  "claude-haiku-3.5": {
+    "knowledge_cutoff": "July 2024",
+    "marketing_name": "Claude Haiku 3.5"
+  },
+  "claude-haiku-4": {
+    "knowledge_cutoff": "April 2025",
+    "marketing_name": "Claude Haiku 4"
+  },
+  "claude-haiku-4-5": {
+    "knowledge_cutoff": "April 2025",
+    "marketing_name": "Claude Haiku 4.5"
+  },
+  "claude-opus-4": {
+    "knowledge_cutoff": "April 2025",
+    "marketing_name": "Claude Opus 4"
+  },
+  "claude-opus-4-6": {
+    "knowledge_cutoff": "May 2025",
+    "marketing_name": "Claude Opus 4.6"
+  },
+  "claude-opus-4-7": {
+    "knowledge_cutoff": "August 2025",
+    "marketing_name": "Claude Opus 4.7"
+  },
+  "claude-opus-4.5": {
+    "knowledge_cutoff": "April 2025",
+    "marketing_name": "Claude Opus 4.5"
+  },
+  "claude-opus-4.6": {
+    "knowledge_cutoff": "May 2025",
+    "marketing_name": "Claude Opus 4.6"
+  },
+  "claude-opus-4.7": {
+    "knowledge_cutoff": "August 2025",
+    "marketing_name": "Claude Opus 4.7"
+  },
+  "claude-sonnet-4": {
+    "knowledge_cutoff": "April 2025",
+    "marketing_name": "Claude Sonnet 4"
+  },
+  "claude-sonnet-4-6": {
+    "knowledge_cutoff": "May 2025",
+    "marketing_name": "Claude Sonnet 4.6"
+  },
+  "claude-sonnet-4-6-20250514": {
+    "knowledge_cutoff": "May 2025",
+    "marketing_name": "claude-sonnet-4-6-20250514"
+  },
+  "claude-sonnet-4.5": {
+    "knowledge_cutoff": "April 2025",
+    "marketing_name": "Claude Sonnet 4.5"
+  },
+  "claude-sonnet-4.6": {
+    "knowledge_cutoff": "May 2025",
+    "marketing_name": "Claude Sonnet 4.6"
+  },
+  "deepseek-chat": {
+    "knowledge_cutoff": "December 2024",
+    "marketing_name": "DeepSeek V3"
+  },
+  "deepseek-reasoner": {
+    "knowledge_cutoff": "December 2024",
+    "marketing_name": "DeepSeek R1"
+  },
+  "default": {
+    "knowledge_cutoff": "May 2025",
+    "marketing_name": "Claude Sonnet 4.6"
+  },
+  "gemini": {
+    "knowledge_cutoff": "November 2023",
+    "marketing_name": "Gemini"
+  },
+  "gemini-1.5-pro": {
+    "knowledge_cutoff": "November 2023",
+    "marketing_name": "Gemini 1.5 Pro"
+  },
+  "gemini-2.0-flash": {
+    "knowledge_cutoff": "August 2024",
+    "marketing_name": "Gemini 2.0 Flash"
+  },
+  "gemini-2.5-flash": {
+    "knowledge_cutoff": "January 2025",
+    "marketing_name": "Gemini 2.5 Flash"
+  },
+  "gemini-2.5-pro": {
+    "knowledge_cutoff": "January 2025",
+    "marketing_name": "Gemini 2.5 Pro"
+  },
+  "gemini-3-flash": {
+    "knowledge_cutoff": "March 2025",
+    "marketing_name": "Gemini 3 Flash"
+  },
+  "gemini-3-pro": {
+    "knowledge_cutoff": "March 2025",
+    "marketing_name": "Gemini 3 Pro"
+  },
+  "gemini-3.1-pro": {
+    "knowledge_cutoff": "March 2025",
+    "marketing_name": "Gemini 3.1 Pro"
+  },
+  "gemini-3.5-flash": {
+    "knowledge_cutoff": "January 2025",
+    "marketing_name": "Gemini 3.5 Flash"
+  },
+  "gpt-4-turbo": {
+    "knowledge_cutoff": "April 2024",
+    "marketing_name": "GPT-4 Turbo"
+  },
+  "gpt-4o": {
+    "knowledge_cutoff": "October 2023",
+    "marketing_name": "GPT-4o"
+  },
+  "gpt-4o-mini": {
+    "knowledge_cutoff": "October 2023",
+    "marketing_name": "GPT-4o Mini"
+  },
+  "gpt-5": {
+    "knowledge_cutoff": "June 2025",
+    "marketing_name": "GPT-5"
+  },
+  "gpt-5.1": {
+    "knowledge_cutoff": "June 2025",
+    "marketing_name": "GPT-5.1"
+  },
+  "gpt-5.2": {
+    "knowledge_cutoff": "June 2025",
+    "marketing_name": "GPT-5.2"
+  },
+  "grok": {
+    "knowledge_cutoff": "February 2025",
+    "marketing_name": "Grok"
+  },
+  "grok-3": {
+    "knowledge_cutoff": "February 2025",
+    "marketing_name": "Grok 3"
+  },
+  "grok-3-mini": {
+    "knowledge_cutoff": "February 2025",
+    "marketing_name": "Grok 3 Mini"
+  },
+  "grok-4": {
+    "knowledge_cutoff": "March 2025",
+    "marketing_name": "Grok 4"
+  },
+  "grok-4-1-fast": {
+    "knowledge_cutoff": "March 2025",
+    "marketing_name": "Grok 4.1 Fast"
+  },
+  "grok-4-1-fast-reasoning": {
+    "knowledge_cutoff": "November 2024",
+    "marketing_name": "Grok 4.1 Fast Reasoning"
+  },
+  "grok-4-1-reasoning-gdep": {
+    "knowledge_cutoff": "March 2025",
+    "marketing_name": "Grok 4.1 Reasoning"
+  },
+  "grok-4-fast": {
+    "knowledge_cutoff": "March 2025",
+    "marketing_name": "Grok 4 Fast"
+  },
+  "haiku": {
+    "knowledge_cutoff": "April 2025",
+    "marketing_name": "Claude Haiku 4.5"
+  },
+  "mystery-model-x": {
+    "knowledge_cutoff": null,
+    "marketing_name": "mystery-model-x"
+  },
+  "o1": {
+    "knowledge_cutoff": null,
+    "marketing_name": "O1"
+  },
+  "o1-mini": {
+    "knowledge_cutoff": null,
+    "marketing_name": "O1 Mini"
+  },
+  "o1-preview": {
+    "knowledge_cutoff": null,
+    "marketing_name": "O1 Preview"
+  },
+  "o3": {
+    "knowledge_cutoff": null,
+    "marketing_name": "O3"
+  },
+  "o3-mini": {
+    "knowledge_cutoff": null,
+    "marketing_name": "O3 Mini"
+  },
+  "o4-mini": {
+    "knowledge_cutoff": null,
+    "marketing_name": "O4 Mini"
+  },
+  "opus": {
+    "knowledge_cutoff": "May 2025",
+    "marketing_name": "Claude Opus 4.6"
+  },
+  "publishers/google/models/gemini-3.5-flash": {
+    "knowledge_cutoff": "January 2025",
+    "marketing_name": "Gemini 3.5 Flash"
+  },
+  "sonnet": {
+    "knowledge_cutoff": "May 2025",
+    "marketing_name": "Claude Sonnet 4.6"
+  }
+}

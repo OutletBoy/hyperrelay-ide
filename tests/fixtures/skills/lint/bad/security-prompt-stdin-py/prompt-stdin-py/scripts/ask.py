@@ -1,0 +1,1 @@
+line = sys.stdin.readline()

@@ -1,0 +1,210 @@
+/* key-pool-card.css -- keypool-c2a. The key pool drawn in a reply
+ * (js/components/key-pool-card.js, js/features/streaming/handlers/key-pool.js):
+ * the keys-paused card, the waiting line, the key-change and dropped-attempt
+ * lines, and the "continued" seam.
+ *
+ * DIRECTION. A paused reply is not an error: the chat is fine and the person
+ * needs to know why and when. The card sits in the reply's own place in the
+ * quiet surface family the refusal card uses (--zinc-850 on --zinc-700), with
+ * one glyph always paired with its title text (color never carries the meaning
+ * alone). The lines are quieter still: small muted text inside the reply.
+ *
+ * Tokens only (universal-frontend-design-master sec-4): every color and every
+ * timing is a var() from styles/main.css :root, so dark and light themes both
+ * follow. No fixed pixel widths: the card is at most the reply's width and
+ * long key names wrap. MOTION: hover/press only, on --motion-hover; nothing
+ * animates on arrival.
+ *
+ * CONTINUE (keypool-c2b). The card's actions row (the key choice and the
+ * Continue button) sits under the hint; the button is the card's one primary
+ * action, so it takes the accent border. A refusal's sentence shows in the
+ * status line under the row (a polite live region).
+ */
+
+.key-pool-card {
+    box-sizing: border-box;
+    max-width: min(100%, 42rem);
+    margin: 6px 0 4px;
+    padding: 12px 14px;
+    border: 1px solid var(--zinc-700);
+    border-radius: 10px;
+    background: var(--zinc-850);
+    color: var(--zinc-300);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.kpc-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.kpc-glyph { color: var(--amber-400); }
+
+.kpc-title {
+    margin: 0;
+    color: var(--zinc-100);
+    font-size: inherit;
+    font-weight: 600;
+}
+
+.kpc-body { margin: 0 0 8px; }
+
+.kpc-keys {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0 0 8px;
+    padding: 8px 0 0;
+    border-top: 1px solid var(--zinc-700);
+    list-style: none;
+}
+
+.kpc-key {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 8px;
+    min-width: 0;
+}
+
+.kpc-key-name { color: var(--zinc-100); font-weight: 600; }
+.kpc-key-reason { color: var(--zinc-300); }
+.kpc-key-back { color: var(--zinc-400); }
+.kpc-key-more { color: var(--zinc-400); font-style: italic; }
+
+.kpc-first { margin: 0 0 6px; color: var(--zinc-300); }
+.kpc-hint { margin: 0; color: var(--zinc-400); }
+
+/* ---- the lines inside a live reply ---- */
+
+.kpc-line,
+.kpc-wait {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    margin: 6px 0;
+    color: var(--zinc-400);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.kpc-line-glyph { color: var(--zinc-500); }
+.kpc-wait { color: var(--zinc-300); }
+.kpc-wait-status { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.kpc-wait-count { color: var(--zinc-400); font-variant-numeric: tabular-nums; }
+
+.kpc-wait-stop {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 4px 12px;
+    border: 1px solid var(--zinc-600);
+    border-radius: 8px;
+    background: var(--zinc-800);
+    color: var(--zinc-100);
+    font: inherit;
+    cursor: pointer;
+    transition: background var(--motion-hover), border-color var(--motion-hover);
+}
+
+.kpc-wait-stop:hover { background: var(--zinc-750); border-color: var(--zinc-500); }
+
+.kpc-wait-stop:focus-visible {
+    outline: 2px solid var(--zinc-300);
+    outline-offset: 2px;
+}
+
+.kpc-wait-stop:disabled { opacity: 0.55; cursor: default; }
+
+.kpc-seam {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0;
+    color: var(--zinc-500);
+    font-size: 0.75rem;
+}
+
+.kpc-seam::before,
+.kpc-seam::after {
+    content: "";
+    flex: 1 1 0;
+    border-top: 1px dashed var(--zinc-700);
+}
+
+/* keypool-c2b: Continue and the key choice */
+.kpc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.kpc-actions[hidden] { display: none; }
+
+.kpc-choice {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--zinc-400);
+    max-width: 100%;
+}
+
+.kpc-key-choice,
+.kpc-continue {
+    min-height: 32px;
+    padding: 4px 12px;
+    border: 1px solid var(--zinc-600);
+    border-radius: 8px;
+    background: var(--zinc-800);
+    color: var(--zinc-100);
+    font: inherit;
+    max-width: 100%;
+    transition: background var(--motion-hover), border-color var(--motion-hover);
+}
+
+.kpc-continue { border-color: var(--amber-400); font-weight: 600; cursor: pointer; }
+.kpc-continue:hover:not(:disabled) { background: var(--zinc-750); }
+
+.kpc-key-choice:focus-visible,
+.kpc-continue:focus-visible {
+    outline: 2px solid var(--zinc-300);
+    outline-offset: 2px;
+}
+
+.kpc-key-choice:disabled,
+.kpc-continue:disabled { opacity: 0.55; cursor: default; }
+
+.kpc-status { margin: 6px 0 0; color: var(--zinc-300); }
+.kpc-status:empty { display: none; }
+
+/* said to a screen reader, not drawn (the waiting line's sentence) */
+.kpc-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* phone: thumb-sized targets (the shell flag and narrow screens alike) */
+[data-shell="phone"] .kpc-wait-stop,
+[data-shell="phone"] .key-pool-card button { min-height: 44px; }
+[data-shell="phone"] .key-pool-card select { min-height: 44px; }
+
+@media (max-width: 480px) {
+    .kpc-wait-stop,
+    .key-pool-card button { min-height: 44px; }
+    .key-pool-card select { min-height: 44px; }
+}

@@ -1,0 +1,104 @@
+{
+  "sectionId": "loop",
+  "capturedFrom": "branch base 991a3dcc; settings files identical to master a6a7e4fe",
+  "rows": [
+    {
+      "id": "loop.heartbeat-enabled",
+      "store": "config",
+      "path": "heartbeat.enabled",
+      "label": "Enable Heartbeat",
+      "description": "Run the Heartbeat runtime for the active agent and chat."
+    },
+    {
+      "id": "loop.heartbeat-dispatch",
+      "store": "config",
+      "path": "heartbeat.task_dispatch_enabled",
+      "label": "Dispatch kill switch",
+      "description": "Allow Heartbeat to dispatch tasks. Off parks the runtime."
+    },
+    {
+      "id": "loop.heartbeat-interval",
+      "store": "config",
+      "path": "heartbeat.interval_minutes",
+      "label": "Interval minutes",
+      "description": "Minutes between Heartbeat beats (1-240)."
+    },
+    {
+      "id": "loop.planner-context-mode",
+      "store": "config",
+      "path": "heartbeat.planner.context_mode",
+      "label": "Planner context mode",
+      "description": "Light or Full history when the planner thinks."
+    },
+    {
+      "id": "loop.planner-active-hours",
+      "store": "config",
+      "path": "heartbeat.planner.active_hours.enabled",
+      "label": "Enable active hours",
+      "description": "When off, planner beats may run at any time."
+    },
+    {
+      "id": "loop.planner-weekdays",
+      "store": "config",
+      "path": "heartbeat.planner.active_hours.allowed_weekdays",
+      "label": "Allowed weekdays",
+      "description": "Planner beats may run only on the selected weekdays when the gate is on."
+    },
+    {
+      "id": "loop.planner-start",
+      "store": "config",
+      "path": "heartbeat.planner.active_hours.start_local_time",
+      "label": "Start time",
+      "description": "Local time when planner beats may begin running."
+    },
+    {
+      "id": "loop.planner-end",
+      "store": "config",
+      "path": "heartbeat.planner.active_hours.end_local_time",
+      "label": "End time",
+      "description": "Local time when planner beats stop running."
+    },
+    {
+      "id": "loop.planner-timezone",
+      "store": "config",
+      "path": "heartbeat.planner.active_hours.timezone",
+      "label": "Timezone",
+      "description": "Planner active hours use the local server timezone."
+    },
+    {
+      "id": "loop.planner-override-mode",
+      "store": "config",
+      "path": "heartbeat.planner.model_override.mode",
+      "label": "Override mode",
+      "description": "Force the planner onto a named donor agent."
+    },
+    {
+      "id": "loop.planner-donor",
+      "store": "config",
+      "path": "heartbeat.planner.model_override.override_agent_id",
+      "label": "Donor agent",
+      "description": "Roster agent the planner override uses."
+    },
+    {
+      "id": "loop.planner-proactivity",
+      "store": "config",
+      "path": "heartbeat.planner.proactivity.enabled",
+      "label": "Enable dream-driven proactivity",
+      "description": "Let Dreams nudge the planner into starting work."
+    },
+    {
+      "id": "loop.heartbeat-pins",
+      "store": "customizations",
+      "path": "heartbeat.pins",
+      "label": "Heartbeat pins",
+      "description": "Standing instructions extracted from chat."
+    },
+    {
+      "id": "loop.heartbeat-runtime",
+      "store": "customizations",
+      "path": "heartbeat.runtime",
+      "label": "Heartbeat runtime",
+      "description": "Status card plus start, stop, and force-stop."
+    }
+  ]
+}

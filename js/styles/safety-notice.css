@@ -1,0 +1,180 @@
+/* safety-notice.css -- e2-s2a. The small user-only note that a safety measure
+ * stopped, held, or reversed something (design sec-2.3).
+ *
+ * THE DIRECTION, and it is a correctness constraint before it is a taste one.
+ * A notice reports that a protection WORKED. Styled like an alarm it would fire
+ * an alarm every time the floor did its job, and a surface that cries wolf on
+ * every success gets dismissed unread -- including the one that mattered. So
+ * this is the quietest card in the app: --zinc-850 on --zinc-700, a slate
+ * shield glyph, muted body copy, and NO rose anywhere. The rose family stays
+ * spent on the one register the Security tab reserves it for -- the moment a
+ * user REMOVES a protection -- and this is the opposite moment.
+ *
+ * Token discipline (universal-frontend-design-master sec-4 + rule 1): every
+ * colour and every timing is a var() from styles/main.css :root. The one
+ * geometric literal is the host's viewport inset, which is layout, not a token.
+ *
+ * MOTION (sec-5): one role, "state-change pill" -- content ARRIVED, it did not
+ * simply switch. --motion-pill is the family's existing token for exactly that
+ * semantic, so no curve is introduced. The 4px rise is small on purpose: the
+ * note must not pull the eye off the stream it is annotating.
+ */
+
+/* -- the host: outside the streaming container, which is what makes a notice
+ *    survive stream finalize (it is NOT a persisted content part -- layer 6).
+ *    Bottom-right, stacked upward, so a burst reads newest-nearest and never
+ *    covers the composer's own controls. */
+.safety-notice-host {
+    position: fixed;
+    right: 20px;
+    bottom: 96px;
+    /* Over the stream surface. The comment here used to say "under modals
+     * (1000+)" -- measured false: #settings-modal carries z-index 50, so a
+     * notice paints OVER it. Left as measured rather than "corrected" by
+     * changing the value: since e2-s2a-R1 the deep-link OPENS that modal, and a
+     * card that vanished behind it at the moment it was acted on would be the
+     * worse behaviour. The card is small, bottom-right, and dismissible. */
+    z-index: 900;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 8px;
+    max-width: 360px;
+    pointer-events: none;  /* the host is a lane; only the cards are targets */
+}
+
+.safety-notice {
+    pointer-events: auto;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--zinc-700);
+    border-radius: 10px;
+    background: var(--zinc-850);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity var(--motion-pill), transform var(--motion-pill);
+}
+
+.safety-notice-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.safety-notice-leaving {
+    opacity: 0;
+    transform: translateY(4px);
+}
+
+.safety-notice-glyph {
+    margin-top: 2px;
+    color: var(--zinc-500);
+    font-size: 13px;
+}
+
+.safety-notice-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.safety-notice-title {
+    color: var(--zinc-200);
+    font-size: 13px;
+    font-weight: 600;
+    /* WRAPS, never truncates. The registry's names are clause-shaped -- one of
+     * them runs 44 characters -- and an ellipsis on a safety label hides the
+     * half that carries the meaning. Same standing rule the Security tab's own
+     * row labels follow. */
+    overflow-wrap: anywhere;
+}
+
+.safety-notice-summary {
+    margin-top: 2px;
+    color: var(--zinc-400);
+    font-size: 12px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+/* The FLOOR case's closing sentence. Quieter than the summary, because it is
+ * the least actionable line on the card by definition -- there is nothing here
+ * for the user to do, and the copy says so. */
+.safety-notice-floor {
+    margin-top: 4px;
+    color: var(--zinc-500);
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+/* The TOGGLEABLE case's deep-link. The only accent on the card, and it earns
+ * it: this is the one element the user can act on. */
+.safety-notice-link {
+    margin-top: 6px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--amber-400);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    /* Pairs the colour signal with a non-colour one -- an underline -- so the
+     * link reads as a link without relying on hue (sec-7 colour-only rule). */
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: color var(--motion-hover);
+}
+
+.safety-notice-link:hover {
+    color: var(--zinc-200);
+}
+
+.safety-notice-link:focus-visible,
+.safety-notice-dismiss:focus-visible {
+    /* Distinguishable from hover, which changes colour only: focus changes the
+     * outline. Two different things communicated two different ways. */
+    outline: 2px solid var(--zinc-300);
+    outline-offset: 2px;
+    border-radius: 3px;
+}
+
+.safety-notice-dismiss {
+    flex: none;
+    padding: 0 2px;
+    border: 0;
+    background: none;
+    color: var(--zinc-500);
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+    transition: color var(--motion-hover);
+}
+
+.safety-notice-dismiss:hover {
+    color: var(--zinc-200);
+}
+
+/* The row the deep-link lands on, marked briefly so the eye finds it after the
+ * scroll. A ring rather than a fill: the row keeps its own styling, and the
+ * mark is clearly temporary. */
+.safety-notice-target {
+    outline: 2px solid var(--amber-400);
+    outline-offset: 2px;
+    border-radius: 8px;
+}
+
+/* REDUCES motion, does not disable it (sec-5 / sec-7). The card still has to
+ * indicate ARRIVAL -- that is the whole semantic load -- so the opacity fade
+ * survives and only the geometric rise is dropped. */
+@media (prefers-reduced-motion: reduce) {
+    .safety-notice {
+        transition: opacity var(--motion-hover);
+        transform: none;
+    }
+
+    .safety-notice-in,
+    .safety-notice-leaving {
+        transform: none;
+    }
+}

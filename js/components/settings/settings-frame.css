@@ -1,0 +1,553 @@
+/*
+ * settings-frame.css -- the desktop Settings frame (settingslift S1).
+ *
+ * Spec: docs/superpowers/audits/2026-09-22/settingslift/spec.md C1 (frame and
+ * navigation), C2 (section header), C12 (search), C16 (welcome), as changed by
+ * "## Revision 2". Markup: settings-shell.js. Every value is a token from
+ * settings-tokens.css or the July ramp (styles/main.css); this file carries no
+ * colour literal (tests/settings_redesign/test_settingslift_s1.js).
+ *
+ * Its own file because settings.css was already past the soft size ceiling
+ * (CLAUDE.md sec-9); the phone sheet's S1 rules stay in settings.css, in the
+ * block marked "settingslift S1".
+ */
+
+/* ---- scrim: the July glass, with a solid fallback ----------------------- */
+
+#settings-modal {
+    background: var(--set-scrim);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    #settings-modal {
+        background: var(--set-scrim-solid);
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    #settings-modal {
+        background: var(--set-scrim-solid);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+}
+
+/* ---- C1 the frame: one size for every section ---------------------------- */
+
+.hr-settings-shell-root,
+#settings-content.hr-settings-shell-root {
+    width: var(--set-frame-w);
+    height: var(--set-frame-h);
+    max-width: none;
+    max-height: none;
+}
+
+.hr-settings-panel {
+    width: var(--set-frame-w);
+    height: var(--set-frame-h);
+    display: flex;
+    flex-direction: column;
+    background: var(--set-canvas);
+    border: var(--set-hair);
+    border-radius: var(--set-radius-lg);
+    box-shadow: var(--set-frame-shadow);
+    overflow: hidden;
+    font-family: var(--sans);
+    color: var(--zinc-200);
+    /* July modal motion: arrives from 0.96 as the scrim fades in. No fill
+     * mode, so the finished animation leaves nothing behind. */
+    animation: hr-set-frame-in var(--motion-modal);
+}
+
+@keyframes hr-set-frame-in {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes hr-set-frame-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.hr-settings-body {
+    display: grid;
+    grid-template-columns: var(--set-nav-w) minmax(0, 1fr);
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* ---- C1 navigation ------------------------------------------------------- */
+
+.hr-settings-rail {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: var(--set-space-6) var(--set-space-3) var(--set-space-4);
+    border-right: var(--set-hair);
+    overflow: auto;
+}
+
+.hr-settings-nav-hello {
+    padding: 0 var(--set-space-2) var(--set-space-5);
+}
+
+.hr-settings-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--set-ink);
+}
+
+.hr-settings-nav-hello-text {
+    margin: var(--set-space-1) 0 0;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--zinc-400);
+}
+
+.hr-settings-rail-list {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--set-space-1) / 2);
+}
+
+.hr-settings-rail-tab {
+    display: flex;
+    align-items: center;
+    gap: var(--set-space-3);
+    width: 100%;
+    height: var(--set-nav-item-h);
+    padding: 0 var(--set-space-3);
+    border: 0;
+    border-radius: var(--set-radius);
+    background: transparent;
+    color: var(--zinc-300);
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color var(--motion-hover), color var(--motion-hover);
+}
+
+.hr-settings-rail-tab > i {
+    flex: none;
+    font-size: 17px;
+    color: var(--zinc-400);
+}
+
+.hr-settings-rail-label {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.hr-settings-rail-tab:hover {
+    background: var(--zinc-850);
+    color: var(--zinc-100);
+}
+
+/* Selected: the violet soft fill, a violet icon, and position as the second cue. */
+.hr-settings-rail-tab[aria-selected="true"] {
+    background: var(--set-accent-soft);
+    color: var(--set-ink);
+    font-weight: 600;
+}
+
+.hr-settings-rail-tab[aria-selected="true"] > i {
+    color: var(--set-accent-text);
+}
+
+/* Searching: a section with no hits dims and stays clickable. */
+.hr-settings-rail-tab[data-search-miss="1"],
+.hr-settings-rail-tab[data-search-miss="1"] > i {
+    color: var(--zinc-600);
+}
+
+.hr-settings-hit-count {
+    flex: none;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 var(--set-space-2);
+    border-radius: var(--set-pill);
+    background: var(--set-accent-soft-2);
+    color: var(--set-accent-text);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 20px;
+    text-align: center;
+}
+
+.hr-settings-nav-foot {
+    margin: auto 0 0;
+    padding: var(--set-space-4) var(--set-space-2) 0;
+    border-top: var(--set-hair);
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--zinc-400);
+}
+
+/* ---- head band: search and close ---------------------------------------- */
+
+.hr-settings-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+}
+
+.hr-settings-header {
+    display: flex;
+    align-items: center;
+    gap: var(--set-space-4);
+    flex: none;
+    height: var(--set-head-h);
+    padding: 0 var(--set-space-4) 0 var(--set-space-5);
+    border-bottom: var(--set-hair);
+}
+
+.hr-settings-search-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 380px;
+    max-width: 100%;
+    height: 40px;
+}
+
+.hr-settings-search-icon {
+    position: absolute;
+    left: var(--set-space-3);
+    font-size: 16px;
+    color: var(--zinc-400);
+    pointer-events: none;
+}
+
+.hr-settings-search {
+    width: 100%;
+    height: 100%;
+    padding: 0 calc(var(--set-space-8) + var(--set-space-4)) 0 calc(var(--set-space-7) + var(--set-space-1));
+    border: 1px solid var(--set-control-line);
+    border-radius: var(--set-radius);
+    background: var(--set-control);
+    color: var(--zinc-100);
+    font-family: var(--sans);
+    font-size: 14px;
+    outline: none;
+    transition: border-color var(--motion-hover), box-shadow var(--motion-hover);
+}
+
+.hr-settings-search::placeholder {
+    color: var(--zinc-400);
+}
+
+.hr-settings-search::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.hr-settings-search:focus {
+    border-color: var(--set-focus-ring);
+    box-shadow: 0 0 0 1px var(--set-focus-ring);
+}
+
+.hr-settings-search-kbd {
+    position: absolute;
+    right: var(--set-space-2);
+    height: 22px;
+    padding: 0 var(--set-space-2);
+    border: 1px solid var(--set-control-line);
+    border-radius: var(--set-radius-sm);
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 20px;
+    color: var(--zinc-400);
+    pointer-events: none;
+}
+
+.hr-settings-close {
+    display: grid;
+    place-items: center;
+    width: var(--set-ctl-h);
+    height: var(--set-ctl-h);
+    margin-left: auto;
+    border: 0;
+    border-radius: var(--set-radius);
+    background: transparent;
+    color: var(--zinc-400);
+    font-size: 20px;
+    cursor: pointer;
+    transition: background-color var(--motion-hover), color var(--motion-hover);
+}
+
+.hr-settings-close:hover {
+    background: var(--zinc-850);
+    color: var(--zinc-100);
+}
+
+/* ---- the pane scrolls alone ---------------------------------------------- */
+
+.hr-settings-pane {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    padding: var(--set-space-7);
+    scrollbar-gutter: stable;
+}
+
+.hr-settings-pane:focus {
+    outline: none;
+}
+
+.hr-settings-pane:focus-visible {
+    outline: 2px solid var(--set-focus-ring);
+    outline-offset: -2px;
+}
+
+/* ---- C16 welcome ---------------------------------------------------------- */
+
+.hr-settings-welcome {
+    display: flex;
+    gap: var(--set-space-4);
+    margin: 0 0 var(--set-space-7);
+    padding: var(--set-space-6);
+    border: var(--set-hair);
+    border-radius: var(--set-radius-lg);
+    background: var(--set-welcome-glow), var(--set-card);
+}
+
+.hr-settings-welcome-icon {
+    flex: none;
+    margin-top: var(--set-space-1);
+    font-size: 20px;
+    color: var(--set-accent-text);
+}
+
+.hr-settings-welcome-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 650;
+    line-height: 1.3;
+    color: var(--set-ink);
+}
+
+.hr-settings-welcome-text {
+    max-width: 62ch;
+    margin: var(--set-space-2) 0 var(--set-space-4);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--zinc-300);
+}
+
+.hr-settings-welcome-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--set-space-2) var(--set-space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+    color: var(--zinc-300);
+}
+
+.hr-settings-welcome-steps li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--set-space-2);
+}
+
+.hr-settings-welcome-steps i {
+    color: var(--zinc-400);
+}
+
+/* ---- C2 section header ------------------------------------------------------ */
+
+.hr-settings-section-header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: var(--set-space-4);
+    align-items: start;
+    margin: 0 0 var(--set-space-7);
+}
+
+.hr-settings-section-icon {
+    display: grid;
+    place-items: center;
+    width: var(--set-tap);
+    height: var(--set-tap);
+    border-radius: var(--set-radius-tile);
+    background: var(--set-accent-soft);
+    color: var(--set-accent-text);
+    font-size: 22px;
+}
+
+.hr-settings-section-title {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--set-ink);
+}
+
+.hr-settings-section-blurb {
+    max-width: 76ch;
+    margin: var(--set-space-1) 0 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--zinc-300);
+}
+
+.hr-settings-reset {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--set-space-2);
+    height: var(--set-ctl-h);
+    padding: 0 var(--set-space-3);
+    border: 0;
+    border-radius: var(--set-radius);
+    background: transparent;
+    color: var(--zinc-200);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color var(--motion-hover), color var(--motion-hover);
+}
+
+.hr-settings-reset:hover {
+    background: var(--zinc-850);
+    color: var(--set-ink);
+}
+
+/* ---- C12 search results ------------------------------------------------------ */
+
+.hr-settings-search-bar {
+    margin: 0 0 var(--set-space-6);
+}
+
+.hr-settings-search-summary {
+    margin: 0 0 var(--set-space-3);
+    font-size: 14px;
+    color: var(--zinc-300);
+}
+
+.hr-settings-search-summary b {
+    font-weight: 650;
+    color: var(--set-ink);
+}
+
+.hr-settings-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--set-space-2);
+}
+
+.hr-settings-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--set-space-2);
+    height: 32px;
+    padding: 0 var(--set-space-4);
+    border: 1px solid var(--set-control-line);
+    border-radius: var(--set-pill);
+    background: transparent;
+    color: var(--zinc-200);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color var(--motion-hover), border-color var(--motion-hover);
+}
+
+.hr-settings-chip[aria-pressed="true"] {
+    border-color: var(--set-accent-ring);
+    background: var(--set-accent-soft);
+    color: var(--set-ink);
+}
+
+.hr-settings-search-crumb {
+    display: none;
+}
+
+.is-searching .hr-settings-search-crumb {
+    display: flex;
+    align-items: center;
+    gap: var(--set-space-2);
+    margin: 0 0 var(--set-space-2);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--zinc-200);
+}
+
+.is-searching .hr-settings-search-crumb > i {
+    color: var(--zinc-400);
+}
+
+/* While searching the breadcrumb names the place; the headings step aside. */
+.is-searching .hr-settings-section-header,
+.is-searching .hr-settings-welcome,
+.is-searching .hr-settings-group-title,
+.is-searching .hr-settings-group-blurb {
+    display: none;
+}
+
+.hr-setting-found-by {
+    margin-top: var(--set-space-1);
+    font-size: 12.5px;
+    color: var(--zinc-400);
+}
+
+.hr-setting-found-by mark {
+    background: transparent;
+    color: var(--set-ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--set-accent-ring);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+
+/* The shared live region (#set-live) and the phone's: read, never seen. */
+.hr-settings-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ---- focus: the accent ring (July section 24, Revision 2) -------------------- */
+
+.hr-settings-rail-tab:focus-visible,
+.hr-settings-close:focus-visible,
+.hr-settings-reset:focus-visible,
+.hr-settings-chip:focus-visible {
+    outline: 2px solid var(--set-focus-ring);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hr-settings-panel {
+        animation-name: hr-set-frame-fade;
+    }
+
+    .hr-settings-rail-tab,
+    .hr-settings-close,
+    .hr-settings-search,
+    .hr-settings-reset,
+    .hr-settings-chip {
+        transition: none;
+    }
+}

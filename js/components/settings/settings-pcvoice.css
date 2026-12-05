@@ -1,0 +1,232 @@
+/* Settings > Speech > PC voice setup guide (localvoice D4). The Tailscale
+ * guide's language (settings-tailscale.css): zinc, 8px scale, the pill
+ * colours carry the only hue. 44px touch targets at phone width. */
+.hr-pcvoice-guide {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--hr-settings-space, 8px) * 2);
+}
+
+.hr-pcvoice-top {
+    display: flex;
+    align-items: flex-start;
+    gap: calc(var(--hr-settings-space, 8px) * 2);
+}
+
+.hr-pcvoice-intro {
+    flex: 1 1 auto;
+    margin: 0;
+    font-size: 12px;
+    color: var(--zinc-400);
+}
+
+.hr-pcvoice-button {
+    flex: none;
+    min-height: 32px;
+    padding: 0 calc(var(--hr-settings-space, 8px) * 1.5);
+    background: var(--zinc-850);
+    border: 1px solid var(--zinc-700);
+    border-radius: 6px;
+    color: var(--zinc-200);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.hr-pcvoice-button:hover:not(:disabled) {
+    background: var(--zinc-800);
+}
+
+.hr-pcvoice-button:focus-visible {
+    outline: 2px solid var(--zinc-300);
+    outline-offset: 1px;
+}
+
+.hr-pcvoice-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.hr-pcvoice-button--primary {
+    background: var(--zinc-100);
+    border-color: var(--zinc-100);
+    color: var(--zinc-900);
+    font-weight: 600;
+}
+
+.hr-pcvoice-button--primary:hover:not(:disabled) {
+    background: var(--zinc-200);
+}
+
+.hr-pcvoice-button--danger {
+    color: var(--red-400, #f87171);
+    border-color: var(--red-500, #ef4444);
+}
+
+.hr-pcvoice-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--hr-settings-space, 8px);
+}
+
+.hr-pcvoice-step {
+    border: 1px solid var(--zinc-800);
+    border-radius: 8px;
+    padding: calc(var(--hr-settings-space, 8px) * 1.5) calc(var(--hr-settings-space, 8px) * 2);
+    background: var(--zinc-900);
+}
+
+.hr-pcvoice-step-head {
+    display: flex;
+    align-items: center;
+    gap: var(--hr-settings-space, 8px);
+}
+
+.hr-pcvoice-step-num {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    border: 1px solid var(--zinc-700);
+    color: var(--zinc-300);
+    font-size: 11px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hr-pcvoice-step-title {
+    flex: 1 1 auto;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--zinc-100);
+}
+
+.hr-pcvoice-pill {
+    flex: none;
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid var(--zinc-700);
+    border-radius: 999px;
+    padding: 1px var(--hr-settings-space, 8px);
+    color: var(--zinc-400);
+    white-space: nowrap;
+}
+
+.hr-pcvoice-pill--done {
+    color: var(--emerald-400, #34d399);
+    border-color: var(--emerald-500, #10b981);
+}
+
+.hr-pcvoice-pill--working {
+    color: var(--zinc-200);
+    border-style: dashed;
+}
+
+.hr-pcvoice-pill--cannot,
+.hr-pcvoice-pill--cannot-detect {
+    color: var(--amber-400, #fbbf24);
+    border-color: var(--amber-500, #f59e0b);
+}
+
+.hr-pcvoice-help,
+.hr-pcvoice-licence,
+.hr-pcvoice-phase,
+.hr-pcvoice-problem,
+.hr-pcvoice-unsupported {
+    margin: 6px 0 0 30px;
+    font-size: 12px;
+    color: var(--zinc-500);
+}
+
+.hr-pcvoice-licence {
+    color: var(--zinc-400);
+}
+
+.hr-pcvoice-phase {
+    color: var(--zinc-300);
+}
+
+.hr-pcvoice-problem,
+.hr-pcvoice-unsupported {
+    color: var(--amber-400, #fbbf24);
+}
+
+.hr-pcvoice-step > .hr-pcvoice-button,
+.hr-pcvoice-progress-wrap,
+.hr-pcvoice-confirm {
+    margin: var(--hr-settings-space, 8px) 0 0 30px;
+}
+
+.hr-pcvoice-progress-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--hr-settings-space, 8px);
+}
+
+.hr-pcvoice-progress-wrap .hr-pcvoice-phase {
+    margin: 0;
+}
+
+.hr-pcvoice-progress {
+    width: 100%;
+    max-width: 360px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--zinc-800);
+    overflow: hidden;
+}
+
+.hr-pcvoice-progress-fill {
+    height: 100%;
+    background: var(--zinc-200);
+    transition: width 0.3s ease;
+}
+
+.hr-pcvoice-confirm {
+    border: 1px solid var(--zinc-700);
+    border-radius: 6px;
+    padding: var(--hr-settings-space, 8px) calc(var(--hr-settings-space, 8px) * 1.5);
+    background: var(--zinc-850);
+}
+
+.hr-pcvoice-confirm-line {
+    margin: 0 0 6px 0;
+    font-size: 12px;
+    color: var(--zinc-300);
+}
+
+.hr-pcvoice-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--hr-settings-space, 8px);
+    margin-top: var(--hr-settings-space, 8px);
+}
+
+.hr-pcvoice-foot {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.hr-pcvoice-foot .hr-pcvoice-confirm,
+.hr-pcvoice-foot .hr-pcvoice-problem {
+    margin-left: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hr-pcvoice-progress-fill { transition: none; }
+}
+
+@media (max-width: 480px) {
+    .hr-pcvoice-top { align-items: center; }
+    .hr-pcvoice-button { min-height: 44px; }
+    .hr-pcvoice-help, .hr-pcvoice-licence, .hr-pcvoice-phase, .hr-pcvoice-problem,
+    .hr-pcvoice-unsupported, .hr-pcvoice-step > .hr-pcvoice-button,
+    .hr-pcvoice-progress-wrap, .hr-pcvoice-confirm { margin-left: 0; }
+    .hr-pcvoice-step > .hr-pcvoice-button { width: 100%; }
+}

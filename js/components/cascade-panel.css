@@ -1,0 +1,106 @@
+/*
+ * Sprint 12.7 Phase 1 -- S5 Cascade Panel
+ * DESIGN-SPEC.md Section 6
+ */
+.cascade-panel {
+    grid-column: 6;
+    grid-row: 1;
+    width: var(--cascade-w);
+    background: var(--zinc-950);
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid var(--zinc-800);
+    position: relative;
+    overflow: hidden;
+}
+
+.chat-head {
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    /* Sprint 12.7 S7 polish (LA-directed 2026-05-18): buttons hug the chat
+     * selector dropdown instead of being pushed to the right edge. The 132px
+     * right-padding still reserves space for the floating IDE toolbar overlap;
+     * the freed area between the button cluster and the right edge becomes
+     * empty space (intentional) so the action cluster is always within a
+     * predictable horizontal reach of the chat dropdown regardless of cascade
+     * panel width. */
+    gap: 8px;
+    padding: 0 12px;
+    padding-right: 132px; /* reservation for floating IDE toolbar -- spec §6 */
+    border-bottom: 1px solid var(--zinc-800);
+    background: var(--zinc-950);
+    flex-shrink: 0;
+}
+
+.chat-head .chat-head-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.chat-head .chat-label {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.18em;
+    color: var(--zinc-500);
+}
+
+/* Sprint 12.7 S7 polish (LA-directed 2026-05-18): retire the dynamically-
+ * inserted #latest-turn-revert-btn (mounted by
+ * js/features/time-travel/message-action-handlers.js into the cascade
+ * header strip). CSS hide is minimal-touch; the JS feature remains
+ * available for cleaner retirement in a future slice if desired. */
+#latest-turn-revert-btn { display: none !important; }
+
+.chat-head .chat-sep {
+    color: var(--zinc-700);
+    user-select: none;
+}
+
+.chat-head .chat-head-right {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.chat-head .icon-btn {
+    width: 22px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: none;
+    color: var(--zinc-500);
+    cursor: pointer;
+    border-radius: 3px;
+    transition: background-color var(--motion-hover), color var(--motion-hover);
+}
+
+.chat-head .icon-btn:hover {
+    background: var(--zinc-850);
+    color: var(--zinc-200);
+}
+
+.chat-head .icon-btn:focus-visible {
+    outline: 2px solid var(--zinc-400);
+    outline-offset: -2px;
+}
+
+.chat-thread {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: var(--zinc-950);
+}
+
+/* .narrow / .very-narrow responsive classes (auto-applied by S8 splitter applyWidth()) */
+.cascade-panel.narrow .chat-label,
+.cascade-panel.narrow .chat-sep {
+    display: none;
+}
+
+.cascade-panel.very-narrow .chat-head-right .icon-btn:not(.chat-switcher-trigger) {
+    display: none;
+}

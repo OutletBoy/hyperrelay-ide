@@ -1,0 +1,292 @@
+/*
+ * Sprint 12.7 Phase 1 -- S3 File Explorer
+ * DESIGN-SPEC.md Section 4
+ */
+.file-explorer {
+    grid-column: 2;
+    grid-row: 1;
+    width: var(--explorer-w);
+    background: var(--zinc-950);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+.exp-head {
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.18em;
+    color: var(--zinc-500);
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--zinc-800);
+    background: var(--zinc-950);
+}
+
+.exp-head .exp-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.exp-head .icon-btn {
+    width: 22px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: none;
+    color: var(--zinc-500);
+    cursor: pointer;
+    border-radius: 3px;
+    transition: background-color var(--motion-hover), color var(--motion-hover);
+}
+
+.exp-head .icon-btn:hover {
+    background: var(--zinc-850);
+    color: var(--zinc-200);
+}
+
+.exp-head .icon-btn:focus-visible {
+    outline: 2px solid var(--zinc-400);
+    outline-offset: -2px;
+}
+
+.exp-group-head {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--zinc-400);
+    cursor: pointer;
+    user-select: none;
+}
+
+.exp-group-head:hover {
+    background: var(--zinc-880);
+    color: var(--zinc-200);
+}
+
+.exp-body {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.exp-file {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 8px 4px 24px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--zinc-400);
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: background-color var(--motion-hover), color var(--motion-hover);
+}
+
+.exp-file:hover {
+    background: var(--zinc-880);
+    color: var(--zinc-200);
+}
+
+.exp-file.active {
+    background: var(--zinc-850);
+    color: var(--zinc-100);
+}
+
+.exp-file .dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: transparent;
+    flex-shrink: 0;
+}
+
+.exp-file .dot.dirty {
+    background: var(--zinc-500);
+}
+
+.exp-file .dot.danger {
+    background: var(--rose-400);
+}
+
+.exp-file.danger {
+    color: var(--rose-300);
+}
+
+.explorer-logo {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 176px;
+    pointer-events: none;
+    transition: opacity 300ms ease-out;
+    z-index: 0;
+    opacity: 1;
+}
+
+.exp-loading {
+    text-align: center;
+    margin-top: 40px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--zinc-500);
+}
+
+/* ------------------------------------------------------------------
+ * explorerpro-1: selection, focus, cut, naming in place, the menu.
+ * Tokens only (styles/main.css :root); motion from the locked family.
+ * ------------------------------------------------------------------ */
+.exp-body:focus { outline: none; }
+.exp-body:focus-visible { box-shadow: inset 0 0 0 1px var(--zinc-600); }
+
+.exp-body .is-selected {
+    background: var(--zinc-850);
+    color: var(--zinc-100);
+}
+/* Where the keys will act: a bar on the selected row while the tree has focus. */
+.exp-body:focus-within .is-selected {
+    background: var(--zinc-800);
+    box-shadow: inset 2px 0 0 var(--zinc-300);
+}
+.exp-body .is-cut { opacity: 0.5; }
+.exp-body .is-cut .exp-file-name { font-style: italic; }
+
+.exp-folder .exp-file-name { overflow: hidden; text-overflow: ellipsis; }
+
+.exp-inline-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    padding-right: 8px;
+}
+.exp-inline-icon { color: var(--zinc-500); flex-shrink: 0; }
+.exp-inline-icon.exp-folder-icon { color: var(--amber-400); }
+.exp-inline-input {
+    flex: 1;
+    min-width: 0;
+    height: 20px;
+    padding: 0 4px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--zinc-100);
+    background: var(--zinc-900);
+    border: 1px solid var(--zinc-500);
+    border-radius: 2px;
+    outline: none;
+}
+.exp-inline-input:focus { border-color: var(--zinc-300); }
+.exp-inline-input[aria-invalid="true"] { border-color: var(--rose-400); }
+.exp-inline-input:disabled { opacity: 0.6; }
+.exp-file.is-editing .exp-inline-input,
+.exp-folder.is-editing .exp-inline-input { margin-left: 2px; margin-right: 8px; }
+.exp-inline-msg {
+    margin: 0 8px 4px 24px;
+    padding: 4px 6px;
+    font-family: var(--sans);
+    font-size: 11.5px;
+    line-height: 1.35;
+    color: var(--zinc-100);
+    background: var(--rose-tint-08);
+    border: 1px solid var(--rose-rule);
+    border-radius: 3px;
+    white-space: normal;
+}
+
+.exp-menu {
+    position: fixed;
+    z-index: 100;
+    min-width: 232px;
+    padding: 4px 0;
+    background: var(--zinc-900);
+    border: 1px solid var(--zinc-750);
+    border-radius: 6px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--zinc-200);
+    user-select: none;
+    outline: none;
+}
+.exp-menu.hidden { display: none; }
+.exp-menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 4px 12px;
+    cursor: pointer;
+    outline: none;
+    transition: background-color var(--motion-hover);
+}
+.exp-menu-item:hover,
+.exp-menu-item:focus { background: var(--zinc-750); color: var(--zinc-100); }
+.exp-menu-item:focus-visible { box-shadow: inset 0 0 0 1px var(--zinc-400); }
+.exp-menu-item[aria-disabled="true"] { color: var(--zinc-600); cursor: default; background: transparent; }
+.exp-menu-item[data-action="delete"] .exp-menu-label { color: var(--rose-300); }
+.exp-menu-key {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--zinc-500);
+    white-space: nowrap;
+}
+.exp-menu-sep { height: 1px; margin: 4px 8px; background: var(--zinc-750); }
+
+.exp-delete-body p { margin: 0 0 8px; line-height: 1.45; }
+.exp-delete-actions { display: flex; justify-content: flex-end; gap: 8px; }
+/* explorerpro-2: the names in a many-item delete question. */
+.exp-delete-list {
+    max-height: 168px;
+    overflow-y: auto;
+    margin: 0 0 8px;
+    padding: 6px 8px 6px 24px;
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--zinc-200);
+    background: var(--zinc-900);
+    border: 1px solid var(--zinc-750);
+    border-radius: 4px;
+}
+.exp-delete-list .exp-delete-more { list-style: none; color: var(--zinc-400); font-family: var(--sans); }
+
+/* explorerpro-2: rows are CHOSEN, never text-selected (Shift-click would
+ * otherwise paint a text selection); the row the keys act on is outlined
+ * while the tree has focus -- one focused row, many chosen (VS Code). */
+.exp-body [data-path] { user-select: none; outline: none; }
+.exp-body:focus-within .is-focused { box-shadow: inset 0 0 0 1px var(--zinc-400); }
+.exp-body:focus-within .is-focused.is-selected {
+    box-shadow: inset 2px 0 0 var(--zinc-300), inset 0 0 0 1px var(--zinc-400);
+}
+.exp-btn-primary { background: var(--zinc-200); color: var(--zinc-950); }
+.exp-btn-primary:hover { background: var(--zinc-100); }
+
+.exp-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .exp-menu-item { transition: none; }
+}

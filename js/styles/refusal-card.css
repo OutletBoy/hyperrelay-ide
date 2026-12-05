@@ -1,0 +1,112 @@
+/* refusal-card.css -- opus55bridge-d (D5). The card shown in the chat when a
+ * model declines a request (js/components/refusal-card.js).
+ *
+ * DIRECTION. A refusal is not an error and not a danger: the chat is fine, the
+ * person just needs to know what happened and what to do next. So the card
+ * sits in the reply's own place, in the quiet surface family (--zinc-850 on
+ * --zinc-700, like the safety notice), with one amber info glyph that is always
+ * paired with the title text (color never carries the meaning alone). No rose:
+ * that family is reserved for destructive moments.
+ *
+ * Tokens only (universal-frontend-design-master sec-4): every color and every
+ * timing is a var() from styles/main.css :root. Radii match the safety notice.
+ * MOTION: hover/press only, on the existing --motion-hover token; nothing
+ * animates on arrival -- the card replaces text that was already moving.
+ */
+
+.refusal-card {
+    margin: 6px 0 4px;
+    padding: 12px 14px;
+    border: 1px solid var(--zinc-700);
+    border-radius: 10px;
+    background: var(--zinc-850);
+    color: var(--zinc-300);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    max-width: 640px;
+}
+
+.refusal-card-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.refusal-card-glyph { color: var(--amber-400); }
+
+.refusal-card-title {
+    color: var(--zinc-100);
+    font-weight: 600;
+}
+
+.refusal-card-body { margin: 0 0 6px; }
+
+.refusal-card-quote {
+    margin: 0 0 8px;
+    color: var(--zinc-400);
+    font-style: italic;
+}
+
+.refusal-card-actions { margin-top: 8px; }
+
+.refusal-card-try,
+.refusal-card-choice {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 4px 12px;
+    border: 1px solid var(--zinc-600);
+    border-radius: 8px;
+    background: var(--zinc-800);
+    color: var(--zinc-100);
+    font: inherit;
+    cursor: pointer;
+    transition: background var(--motion-hover), border-color var(--motion-hover);
+}
+
+.refusal-card-try:hover,
+.refusal-card-choice:hover { background: var(--zinc-750); border-color: var(--zinc-500); }
+
+.refusal-card-try:focus-visible,
+.refusal-card-choice:focus-visible {
+    outline: 2px solid var(--zinc-300);
+    outline-offset: 2px;
+}
+
+.refusal-card-try:disabled,
+.refusal-card-choice:disabled { opacity: 0.55; cursor: default; }
+
+.refusal-card-picker {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--zinc-700);
+}
+
+.refusal-card-hint,
+.refusal-card-empty { margin: 0 0 8px; color: var(--zinc-400); }
+
+.refusal-card-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.refusal-card-group-label {
+    min-width: 88px;
+    color: var(--zinc-500);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.refusal-card-status { margin: 8px 0 0; color: var(--zinc-400); }
+.refusal-card-status:empty { display: none; }
+.refusal-card-status[data-kind="error"] { color: var(--amber-400); }
+
+/* phone: thumb-sized targets */
+[data-shell="phone"] .refusal-card-try,
+[data-shell="phone"] .refusal-card-choice { min-height: 44px; }

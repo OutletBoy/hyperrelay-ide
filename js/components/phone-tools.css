@@ -1,0 +1,217 @@
+/*
+ * phone-tools.css -- the "More" tray on a phone. Companion to
+ * js/components/phone-tools.js.
+ *
+ * CLOSED, the chat box is the Mode button, More, the text box and Send --
+ * the same one-row composer the phone always had, so nothing draws over the
+ * bottom bar. OPEN (body[data-phone-tools="open"]), the chat box's other rows
+ * are simply shown again, in place, with every tap target at 44 px. Every
+ * rule is scoped to [data-shell="phone"] or styles an element only the phone
+ * builds.
+ */
+
+/* ---- the More button, beside Mode ------------------------------------- */
+
+#hr-phone-tools-btn {
+    display: none;
+}
+
+body.ide[data-shell="phone"] #hr-phone-tools-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: var(--hr-phone-tap);
+    min-height: var(--hr-phone-tap);
+    padding: 0 12px;
+    border: 1px solid var(--zinc-800);
+    border-radius: 10px;
+    background: var(--zinc-900);
+    color: var(--zinc-300);
+    font: 500 13px/1 var(--sans);
+    cursor: pointer;
+    transition: background-color var(--motion-hover, 180ms ease-out), color var(--motion-hover, 180ms ease-out);
+}
+
+body.ide[data-shell="phone"] #hr-phone-tools-btn[aria-expanded="true"] {
+    border-color: var(--zinc-500);
+    background: var(--zinc-800);
+    color: var(--zinc-100);
+}
+
+body.ide[data-shell="phone"] #hr-phone-tools-btn:focus-visible {
+    outline: 2px solid var(--zinc-300);
+    outline-offset: 2px;
+}
+
+/* ---- closed: one row --------------------------------------------------- */
+
+body.ide[data-shell="phone"]:not([data-phone-tools="open"]) .composer-chips,
+body.ide[data-shell="phone"]:not([data-phone-tools="open"]) .composer-hint {
+    display: none;
+}
+
+body.ide[data-shell="phone"]:not([data-phone-tools="open"]) .composer-controls > :not(#mode-select):not(#bypass-badge-root):not(#auto-blocked-root):not(#hr-phone-tools-btn) {
+    display: none;
+}
+
+/* The chat head carries the same meter on the phone (sf-2). */
+body.ide[data-shell="phone"] #composer-token-budget {
+    display: none;
+}
+
+/* ---- open: the PC's rows, thumb-sized ---------------------------------- */
+
+body.ide[data-shell="phone"][data-phone-tools="open"] .composer-controls,
+body.ide[data-shell="phone"][data-phone-tools="open"] .composer-chips {
+    flex-wrap: wrap;
+    row-gap: 8px;
+    column-gap: 8px;
+}
+
+body.ide[data-shell="phone"][data-phone-tools="open"] .composer-chips {
+    padding-top: 4px;
+}
+
+body.ide[data-shell="phone"][data-phone-tools="open"] .composer-controls button,
+body.ide[data-shell="phone"][data-phone-tools="open"] .composer-controls select,
+body.ide[data-shell="phone"][data-phone-tools="open"] .composer-chips button,
+body.ide[data-shell="phone"][data-phone-tools="open"] .composer-chips select {
+    min-height: var(--hr-phone-tap);
+    min-width: var(--hr-phone-tap);
+}
+
+/* Two chips are an icon and nothing else. On the PC a hover names them; a
+ * phone has no hover, so in the open tray they carry their name in words.
+ * (The accessible name stays the button's aria-label.) */
+body.ide[data-shell="phone"][data-phone-tools="open"] #toggle-artifacts::after,
+body.ide[data-shell="phone"][data-phone-tools="open"] #chip-compaction-settings::after {
+    margin-left: 6px;                  /* same type as the worded chips beside them */
+}
+/* The PC sizes them to the icon (chip.css .chip-icon-only, 24 px); with a
+ * word inside they size to their content, or the word runs off the edge. */
+body.ide[data-shell="phone"][data-phone-tools="open"] #toggle-artifacts,
+body.ide[data-shell="phone"][data-phone-tools="open"] #chip-compaction-settings {
+    width: auto;
+    padding: 4px 12px;
+    white-space: nowrap;
+}
+body.ide[data-shell="phone"][data-phone-tools="open"] #toggle-artifacts::after {
+    content: "Artifacts";
+}
+body.ide[data-shell="phone"][data-phone-tools="open"] #chip-compaction-settings::after {
+    content: "Compaction";
+}
+
+body.ide[data-shell="phone"][data-phone-tools="open"] .composer-controls select {
+    max-width: 100%;
+    font-size: 16px;                   /* under 16 px a phone zooms the page on focus */
+}
+
+body.ide[data-shell="phone"][data-phone-tools="open"] .composer-hint {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+}
+
+/* ---- the text box row: Attach, Send and Stop are thumb-sized too ------- */
+
+body.ide[data-shell="phone"] .composer-input > .attach,
+body.ide[data-shell="phone"] .composer-input > #send-btn,
+body.ide[data-shell="phone"] .composer-input > #stop-btn {
+    min-width: var(--hr-phone-tap);
+    min-height: var(--hr-phone-tap);
+    align-self: flex-end;
+}
+
+/* ---- what the Artifacts chip opens: full screen, so its X is the way out */
+
+body.ide[data-shell="phone"] #artifacts-sidebar > :first-child {
+    height: auto;
+    min-height: var(--hr-phone-tap);
+}
+
+body.ide[data-shell="phone"] #artifacts-sidebar > :first-child button {
+    min-width: var(--hr-phone-tap);
+    min-height: var(--hr-phone-tap);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ---- the IDE row: Phone mode ------------------------------------------- */
+
+#hr-phone-tools-ide {
+    display: none;
+}
+
+body.ide[data-shell="phone"][data-phone-tools="open"] #hr-phone-tools-ide {
+    display: flex;
+    gap: 8px;
+    padding: 8px 0 4px;
+}
+
+.hr-phone-mode-open {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: var(--hr-phone-tap, 44px);
+    padding: 0 14px;
+    border: 1px solid var(--zinc-800);
+    border-radius: 10px;
+    background: var(--zinc-900);
+    color: var(--zinc-200);
+    font: 500 13px/1 var(--sans);
+    cursor: pointer;
+}
+
+.hr-phone-mode-open[aria-expanded="true"] {
+    border-color: var(--zinc-500);
+    background: var(--zinc-800);
+}
+
+.hr-phone-mode-open:focus-visible {
+    outline: 2px solid var(--zinc-300);
+    outline-offset: 2px;
+}
+
+/* ---- the Phone mode panel, sized for the phone --------------------------
+ * At the PC it hangs from the toolbar at the top right; on a phone it opens
+ * from the bottom, full width, clear of the bottom bar. */
+
+body.ide[data-shell="phone"] #phone-mode-panel {
+    top: auto;
+    left: 8px;
+    right: 8px;
+    width: auto;
+    bottom: calc(var(--hr-phone-bar-h) + var(--hr-phone-safe-b) + 8px);
+    max-height: calc(100dvh - var(--hr-phone-bar-h) - var(--hr-phone-safe-b) - 16px);
+}
+
+body.ide[data-shell="phone"] #phone-mode-panel .pm-close,
+body.ide[data-shell="phone"] #phone-mode-panel .pm-copy,
+body.ide[data-shell="phone"] #phone-mode-panel .pm-reset,
+body.ide[data-shell="phone"] #phone-mode-panel #phone-mode-switch-btn {
+    min-height: var(--hr-phone-tap);
+    min-width: var(--hr-phone-tap);
+}
+
+/* The 44 px close sits on the title's line: centred, and its extra height
+ * spilled into the padding around it so the header does not grow. */
+body.ide[data-shell="phone"] #phone-mode-panel .pm-head {
+    align-items: center;
+}
+body.ide[data-shell="phone"] #phone-mode-panel .pm-close {
+    margin: -13px -11px -13px 0;
+}
+
+.pm-on-phone {
+    margin: 4px 0 8px;
+    color: var(--zinc-200);
+    font: 500 13px/1.45 var(--sans);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.ide[data-shell="phone"] #hr-phone-tools-btn {
+        transition: none;
+    }
+}

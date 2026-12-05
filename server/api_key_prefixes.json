@@ -1,0 +1,11 @@
+{
+  "_about": "What a pasted API key starts with -> the provider whose keys start that way, and the other key entries that prefix also fits. Only prefixes that belong to ONE provider's keys: a plain sk- (OpenAI's old keys and DeepSeek's) is left out. AIza is Google's API-key prefix, which Vertex AI keys share. The ONE source: server/api_key_store.py reads it (Replace refuses another provider's key) and GET /api/agents/keys hands it to the page (Add a key's guess, Replace's field check).",
+  "prefixes": [
+    {"prefix": "sk-ant-", "provider": "anthropic", "also": []},
+    {"prefix": "sk-proj-", "provider": "openai", "also": []},
+    {"prefix": "sk-svcacct-", "provider": "openai", "also": []},
+    {"prefix": "sk-admin-", "provider": "openai", "also": []},
+    {"prefix": "AIza", "provider": "google", "also": ["vertex"]},
+    {"prefix": "xai-", "provider": "xai", "also": []}
+  ]
+}

@@ -1,0 +1,102 @@
+/*
+ * PF-7: the per-message overflow sheet on a phone.
+ * The always-visible surface is js/components/message-actions.css.
+ * Every rule is either .hr- / #hr- or scoped to [data-shell="phone"].
+ */
+
+.hr-msg-more {
+    display: none;
+}
+
+body.ide[data-shell="phone"] .hover-tray {
+    display: none;
+}
+
+#hr-msg-action-scrim,
+#hr-msg-action-sheet {
+    display: none;
+}
+
+body.ide[data-shell="phone"] #hr-msg-action-scrim[data-open="true"] {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(0, 0, 0, 0.45);
+}
+
+body.ide[data-shell="phone"] #hr-msg-action-sheet[data-open="true"] {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 81;
+    max-height: min(70vh, 520px);
+    padding: 0 0 calc(12px + env(safe-area-inset-bottom, 0px));
+    border-radius: 12px 12px 0 0;
+    background: var(--zinc-950);
+    border-top: 1px solid var(--zinc-800);
+    box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.5);
+}
+
+#hr-msg-sheet-handle {
+    flex: none;
+    width: 48px;
+    min-height: 24px;
+    margin: 4px auto 0;
+    position: relative;
+}
+
+#hr-msg-sheet-handle::before {
+    content: "";
+    display: block;
+    width: 36px;
+    height: 4px;
+    margin: 10px auto 0;
+    border-radius: 2px;
+    background: var(--zinc-600);
+}
+
+#hr-msg-sheet-title {
+    flex: none;
+    margin: 0;
+    padding: 4px 16px 8px;
+    color: var(--zinc-100);
+    font: 600 16px/1.2 var(--sans, system-ui, sans-serif);
+}
+
+#hr-msg-sheet-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 0 8px 8px;
+    gap: 4px;
+}
+
+.hr-msg-sheet-item {
+    display: flex;
+    align-items: center;
+    min-height: var(--hr-phone-tap, 44px);
+    width: 100%;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--zinc-200);
+    font: 500 15px/1.3 var(--sans, system-ui, sans-serif);
+    text-align: left;
+    cursor: pointer;
+}
+
+.hr-msg-sheet-item[data-tone="destructive"] {
+    color: var(--rose-300);
+}
+
+.hr-msg-sheet-item:focus-visible {
+    outline: 2px solid var(--zinc-400);
+    outline-offset: 2px;
+}

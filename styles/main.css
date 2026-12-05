@@ -1,0 +1,417 @@
+/* HyperRelay Stylesheet — T6.1 */
+@import './base.css';
+@import './chat.css';
+@import './editor.css';
+@import './modals.css';
+@import './file-blocks.css';
+@import './components.css';
+
+/*
+ * Sprint 12.7 Phase 0 -- Design Token Foundation
+ * DESIGN-SPEC.md Sections 1 + 21 + 25
+ * BRIEF-LOCKED: do not introduce new color families, motion curves,
+ * or per-provider tinting outside this declaration block.
+ */
+:root {
+    /* Zinc surface family (Section 1) */
+    --zinc-950: #0d0d0f;
+    --zinc-900: #1a1a1d;
+    --zinc-880: #1d1d20;
+    --zinc-850: #202024;
+    --zinc-800: #27272a;
+    --zinc-750: #2f2f33;
+    --zinc-700: #3f3f46;
+    --zinc-600: #52525b;
+    --zinc-500: #71717a;
+    --zinc-400: #a1a1aa;
+    --zinc-300: #d4d4d8;
+    --zinc-200: #e4e4e7;
+    --zinc-100: #f4f4f5;
+
+    /* Rose destructive family (Section 1) */
+    --rose-300: #fda4af;
+    --rose-400: #fb7185;
+    --rose-500: #f43f5e;
+    --rose-tint-04: rgba(244, 63, 94, 0.04);
+    --rose-tint-08: rgba(244, 63, 94, 0.08);
+    --rose-rule: rgba(244, 63, 94, 0.35);
+
+    /* B2 additions (2026-05-23) per K5 CQ A2 + M1 CQ A1: tokens for pervasive
+       purple-500 (IDE chrome accent, 18+ Tailwind consumers) + .btn-destructive
+       palette (rose-600 + rose-50). */
+    --purple-500: #a855f7;
+    --purple-300: #d8b4fe;
+    --rose-600: #e11d48;
+    --rose-50: #fff1f2;
+
+    /* Green additive family (Section 1) */
+    --green-300: #86efac;
+    --green-400: #4ade80;
+    --green-600: #16a34a;
+    --green-700: #15803d;
+
+    /* Amber caution accent (approval-gate shield + inline hints) */
+    --amber-400: #fbbf24;
+
+    /* Typography stacks (Section 1) */
+    --sans: ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+
+    /* Motion tokens (Section 21) */
+    --motion-press: 80ms ease-out;
+    --motion-hover: 180ms ease-out;
+    --motion-base: 200ms cubic-bezier(.4, 0, .2, 1);
+    --motion-modal: 200ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    --motion-pill: 220ms cubic-bezier(.4, 0, .2, 1);
+
+    /* Layout custom properties (consumed by S1 + S8) */
+    --rail-w: 48px;
+    --explorer-w: 240px;
+    --cascade-w: 540px;
+    --header-h: 36px;
+    --tabbar-h: 36px;
+    --statusbar-h: 24px;
+}
+
+/* Sprint 12.7 Phase 0 -- F2 Universal Scrollbars
+ * DESIGN-SPEC.md Section 22
+ * Applied universally to the 7 overflow containers listed in Section 22.
+ */
+.chat-thread,
+.exp-body,
+.editor-body,
+.modal-body,
+.kebab-menu,
+.diff-content,
+.composer-text {
+    /* Firefox */
+    scrollbar-width: thin;
+    scrollbar-color: var(--zinc-600) transparent;
+    scrollbar-gutter: stable;
+}
+
+.chat-thread::-webkit-scrollbar,
+.exp-body::-webkit-scrollbar,
+.editor-body::-webkit-scrollbar,
+.modal-body::-webkit-scrollbar,
+.kebab-menu::-webkit-scrollbar,
+.diff-content::-webkit-scrollbar,
+.composer-text::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+    background: transparent;
+}
+
+.chat-thread::-webkit-scrollbar-thumb,
+.exp-body::-webkit-scrollbar-thumb,
+.editor-body::-webkit-scrollbar-thumb,
+.modal-body::-webkit-scrollbar-thumb,
+.kebab-menu::-webkit-scrollbar-thumb,
+.diff-content::-webkit-scrollbar-thumb,
+.composer-text::-webkit-scrollbar-thumb {
+    background: var(--zinc-600);
+    border-radius: 3px;
+    border: 1px solid transparent;
+    background-clip: padding-box;
+}
+
+.chat-thread::-webkit-scrollbar-thumb:hover,
+.exp-body::-webkit-scrollbar-thumb:hover,
+.editor-body::-webkit-scrollbar-thumb:hover,
+.modal-body::-webkit-scrollbar-thumb:hover,
+.kebab-menu::-webkit-scrollbar-thumb:hover,
+.diff-content::-webkit-scrollbar-thumb:hover,
+.composer-text::-webkit-scrollbar-thumb:hover {
+    background: var(--zinc-500);
+}
+
+/* Sprint 12.7 Phase 0 -- F2 Reduced-Motion Universal Override
+ * DESIGN-SPEC.md Section 21
+ * Honors prefers-reduced-motion: reduce universally; trays stay visible at rest.
+ */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0ms !important;
+        animation-duration: 0ms !important;
+        animation-iteration-count: 1 !important;
+    }
+    .hover-tray {
+        opacity: 1 !important;
+        pointer-events: auto !important;
+    }
+    .hover-icon {
+        transform: none !important;
+        opacity: 1 !important;
+    }
+    .streaming-wave span {
+        animation: none;
+        transform: scaleY(0.7);
+        color: var(--zinc-100);
+    }
+}
+
+/*
+ * Sprint 12.7 Phase 1 -- S1 IDE Shell CSS Grid
+ * DESIGN-SPEC.md Section 2
+ * 6 columns (rail, explorer, 1px splitter, editor, 1px splitter, cascade) + 2 rows (1fr body, statusbar).
+ * State classes .no-explorer / .no-chat / .no-explorer.no-chat re-template columns.
+ * Transition on grid-template-columns at --motion-modal so panel hide/show reads as a surface shift, not a style flip.
+ */
+.ide {
+    display: grid;
+    grid-template-columns: var(--rail-w) var(--explorer-w) 1px 1fr 1px var(--cascade-w);
+    grid-template-rows: 1fr var(--statusbar-h);
+    /* THE SHELL IS THE VISIBLE VIEWPORT, NEVER 100vh (phonelayout plan decision 7).
+     *
+     * On a phone, 100vh is the LARGE viewport -- the screen as it would be with
+     * the address bar hidden -- and not what the person can see. A page loaded
+     * with the bar showing is then sized taller than the window, and the bottom
+     * of the IDE, which is where the composer and the approval buttons live,
+     * sits below the fold with no way to reach it. The human saw exactly this:
+     * two screenshots of the same phone on the same day, the IDE filling half
+     * the screen over one address and all of it over the other.
+     *
+     * 100dvh is the DYNAMIC viewport: what is visible right now, re-resolved
+     * when the address bar slides away. The 100vh line above it is the fallback
+     * for a browser that does not know dvh -- it must stay, and it must stay
+     * FIRST, because a browser that cannot parse the second declaration keeps
+     * the first. Removing either line is a bug; swapping them is the same bug.
+     *
+     * Desktop is unaffected: with no dynamic browser chrome, dvh and vh are the
+     * same number. */
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--zinc-950);
+    transition: grid-template-columns var(--motion-modal);
+}
+
+.ide.no-explorer {
+    grid-template-columns: var(--rail-w) 1fr 1px var(--cascade-w);
+}
+
+.ide.no-chat {
+    grid-template-columns: var(--rail-w) var(--explorer-w) 1px 1fr;
+}
+
+.ide.no-explorer.no-chat {
+    grid-template-columns: var(--rail-w) 1fr;
+}
+
+/*
+ * Sprint 12.7 S7 layout-fix (LA-reported 2026-05-18 smoke regression):
+ * State-class templates reshape the column COUNT (6 -> 4 -> 2), but the
+ * panel component classes carry explicit `grid-column: N` declarations
+ * targeting column INDICES (rail=1, explorer=2, editor=4, cascade=6).
+ * Under the reshaped templates, index 4 and index 6 no longer point to
+ * the editor / cascade slots -- they fall into other slots or implicit
+ * columns. Two-part fix:
+ *   (1) display:none the hidden panel(s) so they don't claim a slot.
+ *   (2) remap visible panels' grid-column to the new template's indices.
+ */
+.ide.no-explorer .file-explorer { display: none; }
+.ide.no-explorer .editor-pane { grid-column: 2; }
+.ide.no-explorer .cascade-panel { grid-column: 4; }
+
+.ide.no-chat .cascade-panel { display: none; }
+/* .editor-pane stays at grid-column: 4 which IS the 1fr slot in the no-chat template (rail | explorer | 1px | 1fr) -- no remap needed. */
+
+.ide.no-explorer.no-chat .cascade-panel { display: none; }
+/* .file-explorer + .editor-pane are covered by the .no-explorer rules above (compound selector inherits). */
+
+/* When explorer hides, cascade auto-bumps by 140px so the chat reclaims the freed room rather than the editor swallowing it.
+   This is implemented by JS (panel-splitters.js -> __applyCascadeWidth) at toolbar-toggle time. */
+
+.ide.dragging {
+    cursor: col-resize !important;
+}
+.ide.dragging > * { pointer-events: none; }
+.ide.dragging *::selection { background: transparent; }
+
+/*
+ * Sprint 12.7 Phase 1 -- S1 transitional grid-column placement (RATIFIED 2026-05-17)
+ *
+ * All four panel-restyle slices (S2 activity-rail, S3 file-explorer, S4 editor-
+ * pane, S5 cascade-panel) have landed. Each panel's component class now carries
+ * its own grid-column declaration:
+ *   .activity-rail  -> grid-column 1 (js/components/activity-rail.css)
+ *   .file-explorer  -> grid-column 2 (js/components/file-explorer.css)
+ *   .editor-pane    -> grid-column 4 (js/components/editor-tabbar.css)
+ *   .cascade-panel  -> grid-column 6 (js/components/cascade-panel.css)
+ * Status bar carries inline grid-column: 1 / -1.
+ *
+ * The transitional .ide > :nth-child(N) rule block is now empty (S5 retired
+ * the final nth-child(5) rule). Kept as a documentation anchor for the
+ * historical mechanism; safe to delete entirely at the next refactor.
+ */
+
+/*
+ * Sprint 12.7 Phase 1 -- S2 Activity Rail
+ * DESIGN-SPEC.md Section 3
+ */
+.activity-rail {
+    grid-column: 1;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 0;
+    background: var(--zinc-950);
+    border-right: 1px solid var(--zinc-800);
+}
+
+.rail-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+}
+
+.rail-spacer {
+    flex: 1;
+}
+
+.rail-btn {
+    position: relative;
+    width: var(--rail-w);
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: var(--zinc-500);
+    cursor: pointer;
+    transition: color var(--motion-hover), background-color var(--motion-hover);
+}
+
+.rail-btn i {
+    font-size: 20px;
+}
+
+.rail-btn:hover {
+    color: var(--zinc-300);
+    background: var(--zinc-880);
+}
+
+.rail-btn.active {
+    color: var(--zinc-100);
+}
+
+.rail-btn.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2px;
+    height: 18px;
+    background: var(--zinc-200);
+}
+
+.rail-btn:focus-visible {
+    outline: 2px solid var(--zinc-400);
+    outline-offset: -2px;
+}
+
+/* ============================================================
+   Sprint 12.7 K5 -- Interaction Mode selector + dropdown panel
+   Spec: docs/superpowers/specs/2026-05-23-k5-interaction-mode-design.md
+   Mockup: Pinpals UI REDISGN IDEAS/HyperRelay IDE - Redesigned.html:2536-2545
+   ============================================================ */
+
+/* Button shell -- replaces the native <select> visual */
+.composer-select {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    background: color-mix(in srgb, var(--zinc-800) 60%, transparent);
+    border: 1px solid var(--zinc-600);
+    border-radius: 6px;
+    color: var(--zinc-200);
+    font-size: 12px;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background var(--motion-hover), border-color var(--motion-hover);
+}
+.composer-select:hover {
+    background: color-mix(in srgb, var(--zinc-800) 80%, transparent);
+}
+.composer-select:focus-visible {
+    outline: 2px solid var(--purple-500);
+    outline-offset: 1px;
+}
+.composer-select .mode-glyph { font-size: 13px; line-height: 1; }
+.composer-select .mode-label { font-weight: 500; }
+.composer-select .mode-caret { font-size: 10px; opacity: 0.7; margin-left: 2px; }
+
+/* Gear button next to the mode selector */
+.composer-select-gear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    margin-left: 4px;
+    background: color-mix(in srgb, var(--zinc-800) 60%, transparent);
+    border: 1px solid var(--zinc-600);
+    border-radius: 4px;
+    color: var(--zinc-400);
+    cursor: pointer;
+    transition: background var(--motion-hover), color var(--motion-hover);
+}
+.composer-select-gear:hover {
+    background: color-mix(in srgb, var(--zinc-800) 80%, transparent);
+    color: var(--zinc-200);
+}
+.composer-select-gear:focus-visible {
+    outline: 2px solid var(--purple-500);
+    outline-offset: 1px;
+}
+.composer-select-gear i { font-size: 14px; }
+
+/* Dropdown panel (rendered by js/ui/interaction-mode-dropdown.js into <body>) */
+.mode-dropdown {
+    background: color-mix(in srgb, var(--zinc-900) 95%, transparent);
+    backdrop-filter: blur(6px) saturate(140%);
+    border: 1px solid var(--zinc-700);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    padding: 4px;
+    z-index: 9999;
+    max-height: 280px;
+    overflow-y: auto;
+}
+@supports not (backdrop-filter: blur(6px)) {
+    .mode-dropdown { background: rgba(24, 24, 27, 0.98); }
+}
+.mode-dropdown .mode-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 4px;
+    color: var(--zinc-300);
+    cursor: pointer;
+    user-select: none;
+    transition: background var(--motion-hover);
+}
+.mode-dropdown .mode-item:hover,
+.mode-dropdown .mode-item.focused {
+    background: color-mix(in srgb, var(--zinc-700) 60%, transparent);
+    color: var(--zinc-100);
+}
+.mode-dropdown .mode-item.active {
+    background: color-mix(in srgb, var(--purple-500) 15%, transparent);
+    color: var(--purple-300);
+}
+.mode-dropdown .mode-item.active.focused {
+    background: color-mix(in srgb, var(--purple-500) 25%, transparent);
+}
+.mode-dropdown .mode-item-glyph { font-size: 14px; line-height: 1; width: 18px; text-align: center; }
+.mode-dropdown .mode-item-label { font-size: 12px; font-weight: 500; }

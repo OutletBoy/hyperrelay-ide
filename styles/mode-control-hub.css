@@ -1,0 +1,573 @@
+/* styles/mode-control-hub.css
+ * Sprint 12.7 S1 -- Unified Mode Control Hub panel.
+ * Supersedes the K5 .mode-dropdown rules in styles/main.css (that selector
+ * is retired with the dropdown). Authored fresh as .mch-* against HyperRelay's
+ * locked vocabulary (zinc neutrals + purple active accent + the --motion-*
+ * family). Honors prefers-reduced-motion and prefers-reduced-transparency.
+ *
+ * Class hooks consumed by js/ui/mode-control-hub.js + js/ui/llm-controls-section.js.
+ */
+
+/* ---- Panel shell (overlay organism; JS sets position/bottom/left/min-width) ---- */
+.mch-panel {
+    background: color-mix(in srgb, var(--zinc-900) 95%, transparent);
+    backdrop-filter: blur(6px) saturate(140%);
+    border: 1px solid var(--zinc-700);
+    border-radius: 10px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+    padding: 6px;
+    z-index: 9999;
+    /* max-height raised 420 -> 620 for the ADR-059 rename pass: the picker now
+       renders 8 modes as TWO-LINE rows (display name + subtitle) under three
+       group heads, which is taller than the S1 single-line list. Content sits
+       comfortably under this ceiling, so nothing spills. overflow STAYS visible
+       (see below) -- the ceiling is a sane pathological-growth bound, never a clip. */
+    max-height: 620px;
+    /* overflow MUST stay visible: the effort row's reused combobox opens an
+       absolutely-positioned options list (.cog-effort-options). A non-visible
+       overflow on EITHER axis turns this panel into a clip container on BOTH
+       axes, cutting off that popup -> the trigger looks dead (the "effort
+       isn't functioning" defect). The grouped two-line list fits under the raised
+       max-height, so no scroll is needed. NOTE for later: if the per-LLM zone
+       gains enough rows to exceed max-height, do NOT re-add overflow here (and do
+       NOT add overflow-y:auto anywhere -- that WAS the clip defect) -- instead
+       portal the combobox popup so it is never clipped. */
+    overflow: visible;
+    /* Entry motion: the panel rises 4px + fades in -- communicates "this surface
+       arrived above the trigger in response to the click". --motion-modal lands
+       it softly. Disabled under prefers-reduced-motion below. */
+    animation: mch-rise var(--motion-modal);
+}
+/* Reduced-transparency: preserve the depth cue via a near-solid surface (no blur). */
+@supports not (backdrop-filter: blur(6px)) {
+    .mch-panel { background: rgba(26, 26, 29, 0.98); }
+}
+@media (prefers-reduced-transparency: reduce) {
+    .mch-panel { background: rgba(26, 26, 29, 0.98); backdrop-filter: none; }
+}
+
+@keyframes mch-rise {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Sections + eyebrow heads ---- */
+.mch-section { padding: 4px 2px; }
+.mch-section-head {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--zinc-500);
+    padding: 4px 8px 6px;
+}
+
+/* ---- Mode list (chat-scoped) ---- */
+.mch-mode-list { display: flex; flex-direction: column; gap: 1px; }
+.mch-mode-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 5px;
+    color: var(--zinc-300);
+    cursor: pointer;
+    user-select: none;
+    outline: 2px solid transparent;   /* reserved focus ring; transparent at rest */
+    outline-offset: -2px;
+    transition: background var(--motion-hover), color var(--motion-hover);
+}
+/* Mouse hover: background shift only. */
+.mch-mode-item:hover {
+    background: color-mix(in srgb, var(--zinc-700) 60%, transparent);
+    color: var(--zinc-100);
+}
+/* Keyboard focus: DISTINCT from hover -- adds a visible inset ring so the user
+   can tell mouse-hover from keyboard-focus (accessibility: hover != focus). */
+.mch-mode-item.focused {
+    background: color-mix(in srgb, var(--zinc-700) 60%, transparent);
+    color: var(--zinc-100);
+    outline-color: var(--zinc-400);
+}
+/* Active (currently-committed) mode: purple accent. Paired with aria-selected +
+   glyph/label in markup -- never color-only. */
+.mch-mode-item.active {
+    background: color-mix(in srgb, var(--purple-500) 15%, transparent);
+    color: var(--purple-300);
+}
+.mch-mode-item.active.focused {
+    background: color-mix(in srgb, var(--purple-500) 25%, transparent);
+    outline-color: var(--purple-300);
+}
+.mch-mode-glyph { font-size: 14px; line-height: 1; width: 18px; text-align: center; }
+.mch-mode-label { font-size: 12px; font-weight: 500; }
+
+/* ---- Grouped picker (ADR-059 rename pass) -----------------------------------
+   The nine engine modes present in THREE labeled groups (Talk / Build /
+   Autonomous), each a role="group" carrying an eyebrow head (group name + a
+   plain-benefit hint) over its rows; every row stacks a benefit-named display
+   name over a one-line subtitle. This reuses the LOCKED vocabulary only -- the
+   .mch-section-head eyebrow language (mono, uppercase, zinc scale), the purple
+   active accent, no new tokens, no new motion. The grouping is the deliberate
+   visual hierarchy (ADR-004): three scannable bands, not a flat undifferentiated
+   list. ------------------------------------------------------------------------ */
+.mch-mode-group + .mch-mode-group { margin-top: 8px; }
+.mch-group-head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 2px 8px 5px;
+}
+/* Group name: the same eyebrow language as .mch-section-head, one step brighter
+   (zinc-400) so a group reads as a heavier divider than the panel's own section head. */
+.mch-group-name {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--zinc-400);
+}
+/* Group hint: the ADR-059 plain-benefit one-liner, quiet + sentence-case so it
+   reads as a caption to the group name, never competing with it. zinc-400, not
+   the muted zinc-500: this line is content-bearing, so it must clear WCAG AA
+   contrast on the near-black panel (rename-CQ N1 fold). */
+.mch-group-hint {
+    font-size: 10px;
+    letter-spacing: 0.01em;
+    color: var(--zinc-400);
+}
+
+/* Two-line rows: glyph optically aligned to the display-name line (flex-start
+   overrides the single-line .mch-mode-item center), name over subtitle. */
+.mch-mode-item { align-items: flex-start; }
+.mch-mode-glyph { margin-top: 1px; }
+.mch-mode-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+/* Subtitle: the tertiary tier of the type hierarchy -- smaller + recessed, so the
+   display name stays the primary scan target and the benefit line supports it.
+   zinc-400, not the muted zinc-500: the subtitle carries the ADR-059 benefit copy
+   (primary content, not decoration), so it must clear WCAG AA (rename-CQ N1 fold). */
+.mch-mode-subtitle {
+    font-size: 11px;
+    line-height: 1.3;
+    color: var(--zinc-400);
+}
+/* Active row: tint the subtitle toward the purple accent so the selected row reads
+   as one cohesive unit (the label already shifts to purple-300). */
+.mch-mode-item.active .mch-mode-subtitle {
+    color: color-mix(in srgb, var(--purple-300) 65%, var(--zinc-400));
+}
+
+/* ---- Divider between mode + per-LLM zones ---- */
+.mch-divider {
+    height: 1px;
+    margin: 6px 4px;
+    background: var(--zinc-800);
+    border: 0;
+}
+
+/* ---- Per-LLM zone (ADR-004 reusable row foundation; S2b/c inherit .mch-row*) ----
+   The per-LLM controls sit in ONE quietly-raised group so the zone reads as a
+   deliberate control surface rather than bare rows against the panel. The grouping
+   + the rhythm below are the "stunning, not cramped" treatment the LA flagged; the
+   Role / Temperature / Thinking rows (S2b/c) drop straight into this same foundation. */
+.mch-section-llm { padding: 4px 2px 2px; }
+.mch-llm-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    /* generous internal rhythm -- the zone breathes (was 2px 6px 4px / gap 6px). */
+    padding: 8px 10px 10px;
+    /* Quiet raised group: a translucent zinc surface + hairline frame the controls
+       (one intentional depth-layer per ADR-004). overflow STAYS visible so the effort
+       combobox's drop-up popup is never clipped -- same constraint as .mch-panel above;
+       a bordered group with a non-visible overflow would re-introduce the clip defect. */
+    background: color-mix(in srgb, var(--zinc-850) 70%, transparent);
+    border: 1px solid var(--zinc-800);
+    border-radius: 8px;
+}
+/* Reduced-transparency: present the group as a solid surface (the depth cue is
+   preserved via the hairline + fill; no translucency bleed-through). */
+@media (prefers-reduced-transparency: reduce) {
+    .mch-llm-rows { background: var(--zinc-850); }
+}
+
+/* Reusable row: a label (left, fixed) + a control slot (right) at one shared height
+   and rhythm that EVERY per-LLM row inherits (effort now; Role/Temp/Thinking next). */
+.mch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 32px;   /* breathing room -- directly addresses the "cramped" S1 reuse */
+}
+.mch-row-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    color: var(--zinc-400);
+    flex: 0 0 auto;
+    user-select: none;
+}
+/* Right-aligned control slot -- the reusable affordance container S2b/c drop into. */
+.mch-row-control {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    min-width: 0;   /* lets an inner control shrink without overflowing the row */
+}
+.mch-row-effort { align-items: center; }
+/* The effort combobox brings its own .cog-effort-* styling (injected idempotently
+   by cognitive-params' styles-injector); let it size naturally on the right. */
+.mch-row-effort .cog-effort-listbox { flex: 0 0 auto; }
+
+/* Hub-scoped effort-trigger restyle. CRITICAL: every rule here is scoped under
+   .mch-row-effort -- it NEVER redefines the bare .cog-effort-* base, so the shared
+   Settings combobox instance is visually + behaviorally untouched (spec §2.2 / §2.5
+   invariant 4). The trigger reads as a real, considered control: comfortable hit area,
+   a hairline that lifts toward the purple accent on hover, and a DISTINCT focus-visible
+   ring (focus != hover, a11y §6). */
+.mch-row-effort .cog-effort-trigger {
+    min-height: 28px;
+    padding: 4px 10px;
+    gap: 8px;
+    border: 1px solid var(--zinc-700);
+    border-radius: 6px;
+    background: var(--zinc-800);
+    color: var(--zinc-200);
+    transition: border-color var(--motion-hover), background var(--motion-hover);
+}
+.mch-row-effort .cog-effort-trigger:hover {
+    border-color: var(--purple-500);
+    background: var(--zinc-750);
+}
+/* Keyboard focus: a distinct purple ring, visibly different from the hover border lift
+   (the S1 precedent -- hover != focus). */
+.mch-row-effort .cog-effort-trigger:focus-visible {
+    outline: 2px solid var(--purple-300);
+    outline-offset: 2px;
+    border-color: var(--purple-300);
+}
+/* Caret rotates to point UP when the drop-up is open -- motion that communicates the
+   open/close state change (causation), not decoration. */
+.mch-row-effort .cog-effort-trigger-caret {
+    transition: transform var(--motion-hover);
+}
+.mch-row-effort .cog-effort-listbox[data-open="true"] .cog-effort-trigger-caret {
+    transform: rotate(180deg);
+}
+
+/* Drop-UP override (hub-scoped; Settings instance untouched). The hub panel is
+   anchored ABOVE the composer and the effort row is its bottom-most element, so
+   the shared combobox's default downward drop (top: 100%+4) would render the
+   options below the panel over the composer/trigger. Flip this instance to open
+   upward -- the options stack above the row, within the panel's visual column.
+   Only the CLOSED-state transform is overridden; the open-state rule
+   (.cog-effort-listbox[data-open="true"] .cog-effort-options) is shared and
+   already lands at translateY(0) scale(1). */
+.mch-row-effort .cog-effort-options {
+    top: auto;
+    bottom: calc(100% + 4px);
+    transform: translateY(4px) scale(0.985);
+    /* (d) SMOKE FIX (LA 2026-05-29): the per-tier descriptions ("fastest path; minimal
+       extra reasoning", etc.) made the content-sized popup grow rightward and bleed over
+       the chat behind the panel. Cap the popup width to the panel column so it can never
+       overflow horizontally; the descriptions WRAP within the cap (rules below). Hub-scoped
+       -- the shared Settings combobox base is untouched (it has room and is unchanged). */
+    width: max-content;
+    max-width: 260px;
+}
+/* ============================================================================
+   S2a FLARE -- hub effort options: an escalating "effort meter" + premium hover /
+   selected states. ALL rules hub-scoped (.mch-row-effort) -- the shared Settings
+   combobox base is untouched (its options keep their factory look by design). The
+   per-tier accent ramp is MEANINGFUL flare: it visualizes effort intensity LOW->MAX,
+   not decoration (master skill: motion/visual that teaches earns its place). Motion is
+   state-change only and reduced-motion-safe; the one translucency has a solid fallback.
+   ============================================================================ */
+
+/* Popup panel: rounder, deeper, with breathing room between options. */
+.mch-row-effort .cog-effort-options {
+    padding: 5px;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--zinc-850) 97%, transparent);
+    border: 1px solid var(--zinc-700);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+@media (prefers-reduced-transparency: reduce) {
+    .mch-row-effort .cog-effort-options { background: var(--zinc-850); }
+}
+
+/* Option row: room for the left meter rail, rounded, a transparent border that the
+   hover/selected states light up. (d) wrap rules fold in here (white-space:normal). */
+.mch-row-effort .cog-effort-option {
+    position: relative;
+    white-space: normal;
+    gap: 14px;
+    padding: 8px 12px 8px 22px;     /* left inset reserves the meter rail */
+    border-radius: 7px;
+    border: 1px solid transparent;
+    transition: background var(--motion-hover), border-color var(--motion-hover),
+                transform var(--motion-hover);
+}
+.mch-row-effort .cog-effort-option-sublabel { white-space: normal; overflow-wrap: anywhere; color: var(--zinc-500); }
+
+/* Crisp mono cap label + quiet description (clear hierarchy). */
+.mch-row-effort .cog-effort-option-label {
+    font-family: var(--mono);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--zinc-200);
+}
+
+/* The effort METER: a left-edge bar that FILLS bottom-up with the tier's intensity --
+   a quiet gauge escalating LOW (1/4) -> MAX (full). Built CSS-only via ::before (the
+   ::after slot is the shared fa-check), so NO change to the shared option markup. */
+.mch-row-effort .cog-effort-option::before {
+    content: "";
+    position: absolute;
+    left: 8px; top: 50%;
+    transform: translateY(-50%);
+    width: 4px; height: 18px;
+    border-radius: 3px;
+    background: var(--zinc-700);     /* unlit track */
+    transition: box-shadow var(--motion-hover);
+}
+.mch-row-effort .cog-effort-option[data-value="low"]::before {
+    background: linear-gradient(to top, var(--zinc-400) 0 25%, var(--zinc-700) 25%);
+}
+.mch-row-effort .cog-effort-option[data-value="medium"]::before {
+    background: linear-gradient(to top, var(--purple-300) 0 50%, var(--zinc-700) 50%);
+}
+.mch-row-effort .cog-effort-option[data-value="high"]::before {
+    background: linear-gradient(to top, var(--purple-500) 0 75%, var(--zinc-700) 75%);
+}
+.mch-row-effort .cog-effort-option[data-value="max"]::before {
+    background: linear-gradient(to top, var(--purple-500), var(--rose-400));  /* full + hot ceiling */
+}
+
+/* MAX label: a premium purple->rose gradient sweep WHERE supported (solid rose fallback
+   so the text is never invisible if background-clip is unsupported). */
+.mch-row-effort .cog-effort-option[data-value="max"] .cog-effort-option-label { color: var(--rose-300); }
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+    .mch-row-effort .cog-effort-option[data-value="max"] .cog-effort-option-label {
+        background: linear-gradient(90deg, var(--purple-300), var(--rose-300));
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+}
+
+/* Hover: lift + a soft purple border + the meter glows (the row you're about to pick). */
+.mch-row-effort .cog-effort-option:hover:not(.cog-effort-option--disabled) {
+    background: color-mix(in srgb, var(--purple-500) 12%, transparent);
+    border-color: color-mix(in srgb, var(--purple-500) 35%, transparent);
+    transform: translateX(2px);
+}
+.mch-row-effort .cog-effort-option:hover:not(.cog-effort-option--disabled)::before {
+    box-shadow: 0 0 8px color-mix(in srgb, var(--purple-500) 70%, transparent);
+}
+
+/* Selected: stronger purple tint, a glowing rail, a purple label + check. */
+.mch-row-effort .cog-effort-option[aria-selected="true"]:not(.cog-effort-option--disabled) {
+    background: color-mix(in srgb, var(--purple-500) 18%, transparent);
+    border-color: color-mix(in srgb, var(--purple-500) 50%, transparent);
+}
+.mch-row-effort .cog-effort-option[aria-selected="true"]:not(.cog-effort-option--disabled) .cog-effort-option-label {
+    color: var(--purple-300);
+}
+.mch-row-effort .cog-effort-option[aria-selected="true"]::before {
+    box-shadow: 0 0 10px color-mix(in srgb, var(--purple-500) 80%, transparent);
+}
+.mch-row-effort .cog-effort-option[aria-selected="true"]::after { color: var(--purple-300); }
+
+/* Non-max-capable (non-opus) models: the shared component tags MAX with
+   .cog-effort-option--disabled exactly when !isMaxCapable. In the HUB we (a) HIDE that
+   MAX row entirely (no locked/dead option to scan past) and (b) render HIGH's meter FULL,
+   because HIGH is this model's effective ceiling. Driven CSS-only off that disabled class
+   via :has() -- no hub JS, no shared-component change; opus models (MAX enabled, not
+   disabled) are unaffected (MAX shown, HIGH stays 3/4). Hub-scoped; Settings untouched. */
+.mch-row-effort .cog-effort-option--disabled { display: none; }
+.mch-row-effort .cog-effort-options:has(.cog-effort-option--disabled) .cog-effort-option[data-value="high"]::before {
+    background: var(--purple-500);   /* full bar -- HIGH is the ceiling when MAX is unavailable */
+}
+
+/* Reduced-motion: keep the (static) lit-meter + selected END states; drop the animations. */
+@media (prefers-reduced-motion: reduce) {
+    .mch-row-effort .cog-effort-option,
+    .mch-row-effort .cog-effort-option::before { transition: none; }
+}
+/* Reduced-motion: neutralize every ANIMATION this zone adds -- the drop-up closed-state
+   transform + the hub-scoped trigger/caret transitions. The open caret keeps its rotated
+   END state (a static open-direction cue survives; only the animation drops). */
+@media (prefers-reduced-motion: reduce) {
+    .mch-row-effort .cog-effort-options { transform: none; }
+    .mch-row-effort .cog-effort-trigger { transition: none; }
+    .mch-row-effort .cog-effort-trigger-caret { transition: none; }
+}
+
+/* ============================================================================
+   S2b -- Temperature + Role rows. BOTH inherit the .mch-row foundation; NO new
+   tokens, NO new motion curves, NO new color semantics. The slider reuses the
+   established native track/fill via accent-color: var(--purple-500) (industry-
+   standard purple fill+thumb on the browser's own track -- not a bespoke drawn
+   slider), and BOTH controls reuse the .cog-effort-trigger control language
+   (zinc-800 fill, zinc-700 hairline lifting to --purple-500 on hover, a DISTINCT
+   --purple-300 focus-visible ring) + the --motion-hover family. Hub-scoped only.
+   ============================================================================ */
+
+/* -- Temperature row: slider + editable number, live-synced (LA Q2) -- */
+/* The row keeps the shared .mch-row geometry; the pinned (ext-thinking) state adds NO extra
+   line, so toggling never changes the row/panel size (LA smoke r3 2026-05-30 -- the earlier
+   inline hint widened the panel, then the wrapped hint line grew its height; both removed).
+   The pin reason is a title tooltip on the wrapper (cursor:help) + an enriched input aria-label. */
+.mch-row-temperature .mch-row-control { gap: 8px; }
+.mch-row-temperature .mch-row-control[title] { cursor: help; }
+.mch-temp-slider {
+    /* native track/fill in the locked purple accent -- the standard mechanism, not a
+       custom-drawn slider (LA Q4: reuse established language, author none). */
+    accent-color: var(--purple-500);
+    width: 96px;
+    height: 18px;
+    cursor: pointer;
+    background: transparent;
+    transition: filter var(--motion-hover);
+}
+.mch-temp-slider:hover:not(:disabled) { filter: brightness(1.12); }
+.mch-temp-slider:focus-visible {
+    outline: 2px solid var(--purple-300);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+/* The value box reuses the effort-trigger control language exactly. The native
+   up/down spinner arrows are REMOVED (LA 2026-05-29): in the compact box they clipped
+   into the value so the number wasn't readable. The slider is the control; this box
+   just shows -- and still accepts a typed -- value, sans spinners. */
+.mch-temp-number {
+    -moz-appearance: textfield;
+    appearance: textfield;       /* suppress the native number spinner (Firefox/standard) */
+    width: 48px;
+    min-height: 28px;
+    padding: 4px 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    text-align: center;          /* centred now the spinner no longer reserves right-edge space */
+    color: var(--zinc-200);
+    background: var(--zinc-800);
+    border: 1px solid var(--zinc-700);
+    border-radius: 6px;
+    transition: border-color var(--motion-hover), background var(--motion-hover);
+}
+/* Suppress the WebKit/Blink spinner buttons (the clipping culprit). */
+.mch-temp-number::-webkit-outer-spin-button,
+.mch-temp-number::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+.mch-temp-number:hover:not(:disabled) { border-color: var(--purple-500); background: var(--zinc-750); }
+.mch-temp-number:focus-visible {
+    outline: 2px solid var(--purple-300);
+    outline-offset: 2px;
+    border-color: var(--purple-300);
+}
+/* S2c pin seam: when ext-thinking pins temperature, the slider + box grey out and lock to 1.0
+   (the visible signal). The reason rides a title tooltip on the wrapper -- NO hint line, so the
+   row stays size-identical to the unpinned row (LA smoke r3 2026-05-30). */
+.mch-temp-slider:disabled,
+.mch-temp-number:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* -- Role row: native <select> dressed in the effort-trigger control language -- */
+.mch-row-role .mch-role-select {
+    max-width: 168px;
+    min-height: 28px;
+    padding: 4px 10px;
+    font-size: 12px;
+    color: var(--zinc-200);
+    background: var(--zinc-800);
+    border: 1px solid var(--zinc-700);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: border-color var(--motion-hover), background var(--motion-hover);
+}
+.mch-row-role .mch-role-select:hover { border-color: var(--purple-500); background: var(--zinc-750); }
+.mch-row-role .mch-role-select:focus-visible {
+    outline: 2px solid var(--purple-300);
+    outline-offset: 2px;
+    border-color: var(--purple-300);
+}
+
+/* ============================================================================
+   S2c-i -- Thinking row (morphing: Gemini Thinking-level COMBOBOX / Anthropic
+   Extended-thinking toggle). The Gemini control is the SAME combobox as Effort/GPT
+   (LA 2026-05-30): its row carries the mch-row-effort class (see llm-controls-section.js
+   _appendThinkingRow), so every sealed .mch-row-effort .cog-effort-* rule above -- trigger,
+   drop-UP, meter rail, colored labels, reduced-motion -- applies to it 1:1, with NO edits to
+   those sealed rules (S1/S2a stay green by construction; the Settings combobox, outside any
+   mch-row-effort element, is untouched). Only the deltas live here: the 'minimal' meter rail
+   (Gemini Flash adds that level; the Effort ladder never had it). The Anthropic toggle reuses
+   the temp-slider purple accent. NO new tokens, NO new motion curves, NO new color semantics.
+   ============================================================================ */
+
+/* 'minimal' meter rail -- a dim sliver BELOW low, so the Thinking meter still escalates
+   minimal < low < medium < high. Higher specificity than the base ::before, so only the
+   fill changes; the base geometry/position (from the inherited effort ::before) stays. */
+.mch-row-thinking .cog-effort-option[data-value="minimal"]::before {
+    background: linear-gradient(to top, var(--zinc-500) 0 12%, var(--zinc-700) 12%);
+}
+/* HIGH is Gemini's CEILING thinking level -- there is no MAX above it. The inherited effort
+   rail renders HIGH at 75% (because effort HAS a MAX tier above), which wrongly implies a
+   higher level exists (LA smoke r2 2026-05-30). Override HIGH's Thinking rail to a FULL purple
+   bar so the ceiling reads as the ceiling. Mirrors the existing non-opus "HIGH is the ceiling
+   -> full" effort rule (line ~333). Hub-scoped to .mch-row-thinking; the effort row's HIGH stays
+   75% (it legitimately has MAX above it). */
+.mch-row-thinking .cog-effort-option[data-value="high"]::before {
+    background: var(--purple-500);
+}
+
+/* -- Anthropic Extended-thinking toggle: native checkbox in the locked purple accent
+   (the same accent-color mechanism the temperature slider uses), with a distinct
+   focus-visible ring (focus != hover; a11y). -- */
+.mch-row-thinking .mch-ext-toggle {
+    accent-color: var(--purple-500);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+.mch-row-thinking .mch-ext-toggle:focus-visible {
+    outline: 2px solid var(--purple-300);
+    outline-offset: 2px;
+    border-radius: 3px;
+}
+
+/* Reduced-motion: drop the S2b row transitions (the Thinking combobox inherits the effort
+   combobox's reduced-motion rules via the mch-row-effort class; the rest is handled above). */
+@media (prefers-reduced-motion: reduce) {
+    .mch-row-temperature .mch-temp-slider,
+    .mch-row-temperature .mch-temp-number,
+    .mch-row-role .mch-role-select { transition: none; }
+}
+
+/* Loading / error / empty-state rows: quiet, container geometry preserved. */
+.mch-row-loading,
+.mch-row-error {
+    font-size: 11px;
+    color: var(--zinc-500);
+    padding: 4px 0;
+}
+.mch-row-error { color: var(--rose-400, #fb7185); }
+.mch-llm-placeholder {
+    font-size: 11px;
+    color: var(--zinc-500);
+    padding: 10px 8px;
+    text-align: center;
+}
+
+/* ---- Accessibility: reduced motion. The global reset zeroes transitions; this
+   also disables the panel entry keyframe (causation survives -- the panel is
+   simply present, no rise/fade). ---- */
+@media (prefers-reduced-motion: reduce) {
+    .mch-panel { animation: none; }
+    .mch-mode-item { transition: none; }
+}

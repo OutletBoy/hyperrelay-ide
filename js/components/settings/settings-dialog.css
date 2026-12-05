@@ -1,0 +1,275 @@
+/*
+ * C8 Settings dialog -- settingslift S3 (spec C8 + "Revision 2").
+ * The dialog IS the app's ModalShell (.modal in #modal-root, styles/modals.css);
+ * this file only layers the Settings look on it: .hr-set-dialog on the panel,
+ * data-set-dialog = confirm | danger | form | notice. Tokens only
+ * (settings-tokens.css + the July ramp); no colour values here.
+ */
+
+.modal.hr-set-dialog {
+    width: min(480px, calc(100vw - 32px));
+    background: var(--zinc-900);
+    border: 1px solid var(--zinc-700);
+    border-radius: var(--set-radius-lg);
+    box-shadow: var(--set-toast-shadow);
+    color: var(--zinc-200);
+    font-family: var(--sans);
+}
+
+.hr-set-dialog .modal-head {
+    padding: var(--set-space-6) var(--set-space-6) 0;
+    border-bottom: 0;
+}
+
+.hr-set-dialog .modal-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: var(--set-space-2);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--rose-300);
+}
+
+.hr-set-dialog .modal-title {
+    font-size: 18px;
+    font-weight: 650;
+    line-height: 1.35;
+    color: var(--set-ink);
+}
+
+.hr-set-dialog .modal-decl {
+    padding: var(--set-space-1) var(--set-space-6) 0;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--zinc-300);
+}
+
+.hr-set-dialog .modal-body {
+    padding: var(--set-space-4) var(--set-space-6) var(--set-space-5);
+}
+
+/* nothing in the body (a plain confirm): keep the head's breathing room only */
+.hr-set-dialog[data-set-dialog="confirm"] .modal-body,
+.hr-set-dialog[data-set-dialog="notice"] .modal-body {
+    padding-top: var(--set-space-2);
+}
+
+/* danger: the rose rule names what breaks (C8) */
+.hr-set-dialog-rule {
+    padding: var(--set-space-2) var(--set-space-3);
+    border-left: 3px solid var(--rose-rule);
+    border-radius: 0 var(--set-radius-sm) var(--set-radius-sm) 0;
+    background: var(--set-err-soft);
+    color: var(--zinc-200);
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+.hr-set-dialog-error,
+.hr-set-dialog-field-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    color: var(--rose-300);
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.hr-set-dialog-error {
+    margin-top: var(--set-space-3);
+}
+
+.hr-set-dialog-slow {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin: var(--set-space-3) 0 0;
+    color: var(--zinc-300);
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.hr-set-dialog-error[hidden],
+.hr-set-dialog-slow[hidden],
+.hr-set-dialog-field-error[hidden] {
+    display: none;
+}
+
+.hr-set-dialog-glyph {
+    flex: none;
+    font-size: 15px;
+    line-height: 1.2;
+}
+
+/* form theme: C6/C9 field anatomy */
+.hr-set-dialog-field + .hr-set-dialog-field {
+    margin-top: var(--set-space-4);
+}
+
+.hr-set-dialog-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--zinc-100);
+}
+
+.hr-set-dialog-input {
+    box-sizing: border-box;
+    width: 100%;
+    height: var(--set-ctl-h);
+    padding: 0 var(--set-space-3);
+    border: 1px solid var(--set-control-line);
+    border-radius: var(--set-radius-sm);
+    background: var(--set-control);
+    color: var(--zinc-100);
+    font: inherit;
+    font-size: 13.5px;
+    transition: border-color var(--motion-hover);
+}
+
+textarea.hr-set-dialog-input {
+    height: auto;
+    min-height: 88px;
+    padding: var(--set-space-2) var(--set-space-3);
+    resize: vertical;
+}
+
+.hr-set-dialog-input:focus-visible {
+    outline: 2px solid var(--set-focus-ring);
+    outline-offset: 2px;
+}
+
+.hr-set-dialog-input[aria-invalid="true"] {
+    border-color: var(--rose-rule);
+    box-shadow: inset 0 -2px 0 var(--rose-rule);
+}
+
+.hr-set-dialog-hint {
+    margin: 6px 0 0;
+    font-size: 12.5px;
+    color: var(--zinc-400);
+}
+
+.hr-set-dialog-field-error {
+    margin: 6px 0 0;
+}
+
+/* footer band: the keyboard hint in words, then the buttons */
+.hr-set-dialog .modal-foot {
+    display: flex;
+    align-items: center;
+    gap: var(--set-space-2);
+    padding: var(--set-space-3) var(--set-space-6);
+    border-top: var(--set-hair);
+    background: var(--zinc-850);
+}
+
+.hr-set-dialog .modal-shortcut {
+    flex: 1;
+    font-family: var(--sans);
+    font-size: 12.5px;
+    color: var(--zinc-400);
+}
+
+.hr-set-dialog-actions {
+    display: flex;
+    gap: var(--set-space-2);
+}
+
+.hr-set-dialog-actions .hr-set-btn {
+    justify-content: center;
+}
+
+/* C13: the rose fill lives only here, in the danger dialog; dark text (5.29:1) */
+.hr-set-btn-danger-fill {
+    background: var(--rose-500);
+    color: var(--zinc-950);
+    font-weight: 600;
+}
+
+.hr-set-btn-danger-fill:hover:not(:disabled) {
+    background: var(--rose-400);
+}
+
+.hr-set-dialog[data-set-dialog="danger"] .hr-set-btn:focus-visible {
+    outline: 2px solid var(--rose-300);
+    outline-offset: 2px;
+}
+
+.hr-set-dialog[aria-busy="true"] .hr-set-btn:disabled {
+    opacity: 0.8;
+    cursor: progress;
+}
+
+/* phone: the same dialog as a bottom sheet, buttons full width at 44 px */
+@media (max-width: 640px) {
+    .modal.hr-set-dialog {
+        top: auto;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        max-height: 90dvh;
+        transform: none;
+        border-bottom: 0;
+        border-radius: var(--set-radius-lg) var(--set-radius-lg) 0 0;
+        animation: hr-set-dialog-rise var(--motion-modal);
+    }
+
+    .hr-set-dialog .modal-head {
+        padding: var(--set-space-6) var(--set-space-4) 0;
+    }
+
+    .hr-set-dialog .modal-decl {
+        padding-left: var(--set-space-4);
+        padding-right: var(--set-space-4);
+    }
+
+    .hr-set-dialog .modal-body {
+        padding-left: var(--set-space-4);
+        padding-right: var(--set-space-4);
+    }
+
+    .hr-set-dialog .modal-foot {
+        flex-direction: column;
+        align-items: stretch;
+        padding: var(--set-space-3) var(--set-space-4) calc(var(--set-space-5) + env(safe-area-inset-bottom, 0px));
+    }
+
+    .hr-set-dialog .modal-shortcut {
+        display: none;
+    }
+
+    .hr-set-dialog-actions {
+        flex-direction: column-reverse;
+    }
+
+    .hr-set-dialog-actions .hr-set-btn {
+        width: 100%;
+        min-height: var(--set-tap);
+    }
+
+    .hr-set-dialog-input {
+        height: var(--set-tap);
+        font-size: 16px;   /* no zoom-on-focus on phones */
+    }
+}
+
+@keyframes hr-set-dialog-rise {
+    from { transform: translateY(16px); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes hr-set-dialog-fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 640px) {
+    .modal.hr-set-dialog {
+        animation-name: hr-set-dialog-fade;
+    }
+}

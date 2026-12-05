@@ -1,0 +1,98 @@
+/*
+ * Sprint 12.7 Phase 2 -- C2 User Bubble + Collapsible
+ * DESIGN-SPEC.md Section 10
+ */
+.user-bubble {
+    position: relative;
+    background: var(--zinc-900);
+    border: 1px solid var(--zinc-800);
+    border-radius: 10px;
+    padding: 12px 14px;
+    transition: border-color var(--motion-hover);
+}
+
+.user-bubble:hover {
+    border-color: var(--zinc-750);
+}
+
+.user-eyebrow {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--zinc-500);
+    margin-bottom: 4px;
+    display: none; /* eyebrow optional; rail already labels role */
+}
+
+.user-text {
+    color: var(--zinc-300);
+    font-size: 13.5px;
+    line-height: 1.55;
+    letter-spacing: -0.003em;
+    overflow: hidden;
+    position: relative;
+}
+
+.user-bubble[data-collapsible="true"][data-expanded="false"] .user-text {
+    max-height: calc(13.5px * 1.6 * 6);
+}
+
+.user-bubble[data-collapsible="true"][data-expanded="false"] .user-text::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 32px;
+    /* rgba(26, 26, 29, 0) = var(--zinc-900) with alpha=0; the gradient
+       end MUST exactly match --zinc-900 in RGB so the cross-fade math
+       resolves to the bubble's own background with no color shift. */
+    background: linear-gradient(to bottom, rgba(26, 26, 29, 0), var(--zinc-900));
+    pointer-events: none;
+}
+
+.user-expand-label {
+    display: none;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--zinc-500);
+    letter-spacing: 0.06em;
+    margin-right: 4px;
+}
+
+.user-bubble[data-collapsible="true"][data-expanded="false"] .user-expand-label {
+    display: inline;
+}
+
+.user-expand {
+    display: none;
+    background: transparent;
+    border: 0;
+    color: var(--zinc-400);
+    cursor: pointer;
+    padding: 2px;
+    font-size: 14px;
+    margin-top: 4px;
+    transition: transform var(--motion-hover), color var(--motion-hover);
+    position: absolute;
+    bottom: 4px;
+    right: 8px;
+}
+
+.user-bubble[data-collapsible="true"] .user-expand {
+    display: inline-flex;
+}
+
+.user-bubble[data-expanded="true"] .user-expand {
+    transform: rotate(180deg);
+}
+
+.user-expand:hover {
+    color: var(--zinc-200);
+}
+
+.user-expand:focus-visible {
+    outline: 2px solid var(--zinc-400);
+    outline-offset: 2px;
+}

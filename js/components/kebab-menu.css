@@ -1,0 +1,68 @@
+/*
+ * Sprint 12.7 Phase 2 -- C4 Kebab Menu
+ * DESIGN-SPEC.md Section 9
+ * RETIRES message-action-menu.
+ */
+.kebab-menu {
+    position: absolute;
+    z-index: 100;
+    min-width: 220px;
+    background: var(--zinc-880);
+    border: 1px solid var(--zinc-800);
+    border-radius: 6px;
+    padding: 4px;
+    box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.7);
+    font-size: 13px;
+    color: var(--zinc-300);
+    opacity: 0;
+    transform: translateY(-2px);
+    transition: opacity 140ms ease-out, transform 140ms ease-out;
+}
+
+.kebab-menu[data-open="true"] {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.kebab-menuitem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 7px 10px;
+    background: transparent;
+    border: 0;
+    border-radius: 4px;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    transition: background-color var(--motion-hover), color var(--motion-hover);
+}
+
+.kebab-menuitem:hover,
+.kebab-menuitem:focus-visible {
+    background: var(--zinc-850);
+    outline: none;
+}
+
+.kebab-menuitem .kbd-hint {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--zinc-500);
+    letter-spacing: 0.04em;
+}
+
+.kebab-menu [data-tone="destructive"] {
+    color: var(--rose-300);
+}
+
+.kebab-menu [data-tone="destructive"]:hover {
+    background: var(--rose-tint-08);
+}
+
+.kebab-separator {
+    height: 1px;
+    background: var(--zinc-800);
+    margin: 4px 0;
+}

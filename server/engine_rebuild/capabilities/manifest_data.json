@@ -1,0 +1,1541 @@
+{
+  "entries": {
+    "claude-": {
+      "axes": {
+        "context_window": 128000,
+        "effort_supported": true,
+        "max_output_tokens": 8192,
+        "native_search": "offer",
+        "search_max_uses_supported": "offer",
+        "temperature_max": 1.0,
+        "temperature_supported": true,
+        "thinking_block_binding": false,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "claude-"
+    },
+    "claude-3-": {
+      "axes": {
+        "context_window": 128000,
+        "effort_supported": false,
+        "max_output_tokens": 8192,
+        "native_search": "offer",
+        "search_max_uses_supported": "offer",
+        "temperature_max": 1.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_block_binding": false,
+        "thinking_budget_control": false,
+        "thinking_supported": false,
+        "tool_calling": true,
+        "vision": true
+      },
+      "note": "Legacy range rule (opus55bridge-a): a family stem (trailing '-', so never offered in a pick list). Every claude-3* id that no more specific row matches resolves HERE, never through the claude- catch-all, so no Claude 3.x model is ever in the effort depth-control class: no thinking, no effort, no output_config (neither 3.5 nor 3.7 accepts output_config.effort). Limits carried unchanged from the catch-all this range used to resolve through. Every Claude 3.x model is retired on the Claude API (vendor model-deprecations page, read 2026-09-22), so Sonnet 3.7's manual thinking budget is deliberately not modelled."
+    },
+    "claude-3-haiku": {
+      "axes": {
+        "context_window": 200000,
+        "effort_supported": false,
+        "max_output_tokens": 8192,
+        "native_search": "offer",
+        "search_max_uses_supported": "offer",
+        "temperature_max": 1.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_block_binding": false,
+        "thinking_budget_control": false,
+        "thinking_supported": false,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Claude 3 Haiku",
+      "knowledge_cutoff": "August 2023"
+    },
+    "claude-3-opus": {
+      "axes": {
+        "context_window": 200000,
+        "effort_supported": false,
+        "max_output_tokens": 16384,
+        "native_search": "offer",
+        "search_max_uses_supported": "offer",
+        "temperature_max": 1.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_block_binding": false,
+        "thinking_budget_control": false,
+        "thinking_supported": false,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Claude 3 Opus",
+      "knowledge_cutoff": "August 2023"
+    },
+    "claude-3-sonnet": {
+      "axes": {
+        "context_window": 200000,
+        "effort_supported": false,
+        "max_output_tokens": 16384,
+        "native_search": "offer",
+        "search_max_uses_supported": "offer",
+        "temperature_max": 1.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_block_binding": false,
+        "thinking_budget_control": false,
+        "thinking_supported": false,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Claude 3 Sonnet",
+      "knowledge_cutoff": "August 2023"
+    },
+    "claude-fable-5": {
+      "axes": {
+        "cache_min_tokens": 512,
+        "context_window": 128000,
+        "effort_default": "high",
+        "effort_supported": true,
+        "effort_tiers": ["low", "medium", "high", "max"],
+        "max_output_tokens": 8192,
+        "native_search": "offer",
+        "search_max_uses_supported": "offer",
+        "temperature_max": 1.0,
+        "temperature_supported": false,
+        "thinking_adaptive": true,
+        "thinking_block_binding": false,
+        "thinking_budget_control": false,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "note": "reasonday-d1 (2026-11-17): effort_tiers and effort_default state what the engine offered before (low, medium, high, max; default high). The effort page (platform.claude.com/docs/en/build-with-claude/effort, read 2026-11-17) also lists xhigh for this model -- a docs correction left to the follow-up named in docs/superpowers/handbacks/2026-11-17-reasonday-d1-implement-handback.md."
+    },
+    "claude-fable-5-1": {
+      "axes": {
+        "cache_min_tokens": 512,
+        "context_window": 1000000,
+        "effort_default": "high",
+        "effort_supported": true,
+        "effort_tiers": ["low", "medium", "high", "max"],
+        "max_output_tokens": 128000,
+        "native_search": "offer",
+        "search_max_uses_supported": "offer",
+        "temperature_max": 1.0,
+        "temperature_supported": false,
+        "thinking_adaptive": true,
+        "thinking_block_binding": true,
+        "thinking_budget_control": false,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Claude Fable 5.1",
+      "knowledge_cutoff": "June 2026",
+      "note": "reasonday-d1 (2026-11-17): effort_tiers and effort_default state what the engine offered before (low, medium, high, max; default high). The effort page (platform.claude.com/docs/en/build-with-claude/effort, read 2026-11-17) also lists xhigh for this model -- a docs correction left to the follow-up named in docs/superpowers/handbacks/2026-11-17-reasonday-d1-implement-handback.md."
+    },
+    "claude-fable-5-2": {
+      "axes": {
+        "cache_min_tokens": 512,
+        "context_window": 1000000,
+        "effort_default": "high",
+        "effort_supported": true,
+        "effort_tiers": ["low", "medium", "high", "max"],
+        "max_output_tokens": 128000,
+        "native_search": "offer",
+        "search_max_uses_supported": "offer",
+        "temperature_max": 1.0,
+        "temperature_supported": false,
+        "thinking_adaptive": true,
+        "thinking_block_binding": true,
+        "thinking_budget_control": false,
+        "thinking_progress_updates": true,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Claude Fable 5.2",
+      "note": "reasonday-d1 (2026-11-17): effort_tiers and effort_default state what the engine offered before (low, medium, high, max; default high). The effort page (platform.claude.com/docs/en/build-with-claude/effort, read 2026-11-17) also lists xhigh for this model -- a docs correction left to the follow-up named in docs/superpowers/handbacks/2026-11-17-reasonday-d1-implement-handback.md."
+    },
+    "claude-haiku-3.5": {
+      "axes": {
+        "cache_min_tokens": 2048,
+        "context_window": 200000,
+        "effort_supported": false,
+        "max_output_tokens": 8192,
+        "native_search": "offer",
+        "search_max_uses_supported": "offer",
+        "temperature_max": 1.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_block_binding": false,
+        "thinking_budget_control": false,
+        "thinking_supported": false,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Claude Haiku 3.5",
+      "knowledge_cutoff": "July 2024"
+    },
+    "claude-haiku-4": {
+      "axes": {
+        "context_window": 200000,
+        "effort_supported": false,
+        "max_output_tokens": 8192,
+        "native_search": "offer",
+        "search_max_uses_supported": "offer",
+        "temperature_max": 1.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_block_binding": false,
+        "thinking_budget_control": true,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Claude Haiku 4",
+      "knowledge_cutoff": "April 2025",
+      "note": "reasonday-d3 fix 1 (2026-11-18): effort_supported false, no effort_default or effort_tiers -- Haiku 4 predates effort (it began with Opus 4.5); the claude-api reference (shared/models.md: \"Claude Haiku 4.5 ... no `effort` parameter\"; shared/model-migration.md: \"Sonnet 4.5 had no `effort` parameter\", effort began with Opus 4.5), read 2026-11-18 as quoted in the reasonday-d3 plan revision."
+    },
+    "claude-haiku-4-5": {
+      "axes": {
+        "cache_min_tokens": 4096,
+        "context_window": 200000,
+        "effort_supported": false,
+        "interleaved_beta_unneeded": true,
+        "max_output_tokens": 8192,
+        "native_search": "offer",
+        "search_max_uses_supported": "offer",
+        "temperature_max": 1.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_block_binding": false,
+        "thinking_budget_control": true,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Claude Haiku 4.5",
+      "knowledge_cutoff": "April 2025",
+      "note": "reasonday-d1 (2026-11-17): Claude Haiku 4.5 does not support interleaved thinking and is not listed on the effort page (platform.claude.com/docs/en/build-with-claude/extended-thinking; platform.claude.com/docs/en/build-with-claude/effort; read 2026-11-17): no levels, and the interleaved beta is never sent. reasonday-d3 fix 1 (2026-11-18): effort_supported false, no effort_default or effort_tiers -- Haiku 4.5 has no effort parameter; the claude-api reference (shared/models.md: \"Claude Haiku 4.5 ... no `effort` parameter\"; shared/model-migration.md: \"Sonnet 4.5 had no `effort` parameter\", effort began with Opus 4.5), read 2026-11-18 as quoted in the reasonday-d3 plan revision."
+    },
+    "claude-haiku-5-5": {
+      "axes": {
+        "context_window": 1000000,
+        "effort_default": "high",
+        "effort_supported": true,
+        "effort_tiers": ["low", "medium", "high", "max"],
+        "max_output_tokens": 128000,
+        "temperature_max": 1.0,
+        "temperature_supported": false,
+        "thinking_adaptive": true,
+        "thinking_block_binding": false,
+        "thinking_budget_control": false,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Claude Haiku 5.5",
+      "note": "reasonday-d1 (2026-11-17): effort_tiers and effort_default state what the engine offered before (low, medium, high, max; default high). The effort page (platform.claude.com/docs/en/build-with-claude/effort, read 2026-11-17) also lists xhigh for this model -- a docs correction left to the follow-up named in docs/superpowers/handbacks/2026-11-17-reasonday-d1-implement-handback.md. The same page names medium as this model's default; kept at high for the same follow-up."
+    },
+    "claude-opus-4": {
+      "axes": {
+        "cache_min_tokens": 1024,
+        "context_window": 200000,
+        "effort_supported": false,
+        "max_output_tokens": 16384,
+        "native_search": "offer",
+        "search_max_uses_supported": "offer",
+        "temperature_max": 1.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_block_binding": false,
+        "thinking_budget_control": true,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Claude Opus 4",
+      "knowledge_cutoff": "April 2025",
+      "note": "reasonday-d1 (2026-11-17): the interleaved-thinking beta header applies to earlier Claude 4 models (platform.claude.com/docs/en/build-with-claude/extended-thinking, read 2026-11-17). effort_tiers state what the engine sent before; the effort page (platform.claude.com/docs/en/build-with-claude/effort, read 2026-11-17) no longer lists Opus 4 -- left to the follow-up named in the reasonday-d1 handback. reasonday-d3 fix 1 (2026-11-18): effort_supported false, no effort_default or effort_tiers -- Opus 4 and 4.1 (this row's sibling) predate effort, which began with Opus 4.5; the claude-api reference (shared/models.md: \"Claude Haiku 4.5 ... no `effort` parameter\"; shared/model-migration.md: \"Sonnet 4.5 had no `effort` parameter\", effort began with Opus 4.5), read 2026-11-18 as quoted in the reasonday-d3 plan revision."
+    },
+    "claude-opus-4-6": {
+      "axes": {
+        "cache_min_tokens": 4096,
+        "context_window": 200000,
+        "effort_default": "high",
+        "effort_supported": true,
+        "effort_tiers": ["low", "medium", "high", "max"],
+        "interleaved_beta_unneeded": true,
+        "max_output_tokens": 16384,
+        "native_search": "offer",
+        "search_max_uses_supported": "offer",
+        "temperature_max": 1.0,
+        "temperature_supported": true,
+        "thinking_adaptive": true,
+        "thinking_block_binding": false,
+        "thinking_budget_control": true,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Claude Opus 4.6",
+      "knowledge_cutoff": "May 2025",
+      "note": "reasonday-d1 (2026-11-17): effort_tiers (max, no xhigh) and effort_default high from the effort page (platform.claude.com/docs/en/build-with-claude/effort, read 2026-11-17). The interleaved beta is never sent: Opus 4.6 interleaves only in adaptive mode (platform.claude.com/docs/en/build-with-claude/extended-thinking, read 2026-11-17)."
+    },
+    "claude-opus-4-7": {
+      "axes": {
+        "cache_min_tokens": 2048,
+        "context_window": 200000,
+        "effort_default": "high",
+        "effort_supported": true,
+        "effort_tiers": ["low", "medium", "high", "max"],
+        "interleaved_beta_unneeded": true,
+        "max_output_tokens": 16384,
+        "native_search": "offer",
+        "search_max_uses_supported": "offer",
+        "temperature_max": 1.0,
+        "temperature_supported": false,
+        "thinking_adaptive": true,
+        "thinking_block_binding": false,
+        "thinking_budget_control": false,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Claude Opus 4.7",
+      "knowledge_cutoff": "August 2025",
+      "note": "reasonday-d1 (2026-11-17): effort_tiers and effort_default state what the engine offered before (low, medium, high, max; default high). The effort page (platform.claude.com/docs/en/build-with-claude/effort, read 2026-11-17) also lists xhigh for this model -- a docs correction left to the follow-up named in docs/superpowers/handbacks/2026-11-17-reasonday-d1-implement-handback.md. The interleaved beta is never sent: adaptive thinking interleaves with no header (platform.claude.com/docs/en/build-with-claude/extended-thinking, read 2026-11-17); this row was in the old GA list."
+    },
+    "claude-opus-4-8": {
+      "axes": {
+        "cache_min_tokens": 1024,
+        "context_window": 200000,
+        "effort_default": "high",
+        "effort_supported": true,
+        "effort_tiers": ["low", "medium", "high", "max"],
+        "max_output_tokens": 16384,
+        "native_search": "offer",
+        "search_max_uses_supported": "offer",
+        "temperature_max": 1.0,
+        "temperature_supported": false,
+        "thinking_adaptive": true,
+        "thinking_block_binding": false,
+        "thinking_budget_control": false,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "knowledge_cutoff": "January 2026",
+      "note": "reasonday-d1 (2026-11-17): effort_tiers and effort_default state what the engine offered before (low, medium, high, max; default high). The effort page (platform.claude.com/docs/en/build-with-claude/effort, read 2026-11-17) also lists xhigh for this model -- a docs correction left to the follow-up named in docs/superpowers/handbacks/2026-11-17-reasonday-d1-implement-handback.md."
+    },
+    "claude-opus-4.5": {
+      "axes": {
+        "cache_min_tokens": 4096,
+        "context_window": 200000,
+        "effort_default": "high",
+        "effort_supported": true,
+        "effort_tiers": ["low", "medium", "high", "max"],
+        "max_output_tokens": 16384,
+        "native_search": "offer",
+        "search_max_uses_supported": "offer",
+        "temperature_max": 1.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_block_binding": false,
+        "thinking_budget_control": true,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Claude Opus 4.5",
+      "knowledge_cutoff": "April 2025",
+      "note": "reasonday-d1 (2026-11-17): manual thinking interleaves with the interleaved-thinking beta header on Opus 4.5 (platform.claude.com/docs/en/build-with-claude/extended-thinking, read 2026-11-17). effort_tiers keep max, which the engine allowed before; the effort page (platform.claude.com/docs/en/build-with-claude/effort, read 2026-11-17) lists low / medium / high only -- left to the follow-up named in the reasonday-d1 handback."
+    },
+    "claude-opus-5": {
+      "axes": {
+        "cache_min_tokens": 512,
+        "context_window": 128000,
+        "effort_default": "high",
+        "effort_supported": true,
+        "effort_tiers": ["low", "medium", "high", "xhigh", "max"],
+        "max_output_tokens": 8192,
+        "native_search": "offer",
+        "search_max_uses_supported": "offer",
+        "temperature_max": 1.0,
+        "temperature_supported": false,
+        "thinking_adaptive": true,
+        "thinking_block_binding": false,
+        "thinking_budget_control": false,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "note": "reasonday-d1 (2026-11-17): effort_tiers (xhigh and max included) and effort_default high from the effort page (platform.claude.com/docs/en/build-with-claude/effort, read 2026-11-17)."
+    },
+    "claude-opus-5-5": {
+      "axes": {
+        "cache_min_tokens": 512,
+        "context_window": 1000000,
+        "effort_default": "medium",
+        "effort_supported": true,
+        "effort_tiers": ["low", "medium", "high", "xhigh", "max"],
+        "max_output_tokens": 128000,
+        "native_search": "offer",
+        "search_max_uses_supported": "offer",
+        "temperature_max": 1.0,
+        "temperature_supported": false,
+        "thinking_adaptive": true,
+        "thinking_block_binding": true,
+        "thinking_budget_control": false,
+        "thinking_progress_updates": true,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Claude Opus 5.5",
+      "knowledge_cutoff": "June 2026",
+      "note": "reasonday-d1 (2026-11-17): effort_tiers (xhigh and max included) and effort_default medium from the effort page (platform.claude.com/docs/en/build-with-claude/effort, read 2026-11-17); the newest Claude row, so the anthropic routes copy its levels (capabilities/route_facts.json) and a model that continues it assumes them."
+    },
+    "claude-sonnet-4": {
+      "axes": {
+        "cache_min_tokens": 1024,
+        "context_window": 200000,
+        "effort_supported": false,
+        "max_output_tokens": 16384,
+        "native_search": "offer",
+        "search_max_uses_supported": "offer",
+        "temperature_max": 1.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_block_binding": false,
+        "thinking_budget_control": true,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Claude Sonnet 4",
+      "knowledge_cutoff": "April 2025",
+      "note": "reasonday-d1 (2026-11-17): the interleaved-thinking beta header applies to earlier Claude 4 models (platform.claude.com/docs/en/build-with-claude/extended-thinking, read 2026-11-17). effort_tiers state what the engine sent before; the effort page (platform.claude.com/docs/en/build-with-claude/effort, read 2026-11-17) does not list Sonnet 4 -- left to the follow-up named in the reasonday-d1 handback. reasonday-d3 fix 1 (2026-11-18): effort_supported false, no effort_default or effort_tiers -- Sonnet 4 predates effort (it began with Opus 4.5; Sonnet 4.5 still had none); the claude-api reference (shared/models.md: \"Claude Haiku 4.5 ... no `effort` parameter\"; shared/model-migration.md: \"Sonnet 4.5 had no `effort` parameter\", effort began with Opus 4.5), read 2026-11-18 as quoted in the reasonday-d3 plan revision."
+    },
+    "claude-sonnet-4-6": {
+      "axes": {
+        "cache_min_tokens": 1024,
+        "context_window": 200000,
+        "effort_default": "high",
+        "effort_supported": true,
+        "effort_tiers": ["low", "medium", "high"],
+        "interleaved_beta_unneeded": true,
+        "max_output_tokens": 16384,
+        "native_search": "offer",
+        "search_max_uses_supported": "offer",
+        "temperature_max": 1.0,
+        "temperature_supported": true,
+        "thinking_adaptive": true,
+        "thinking_block_binding": false,
+        "thinking_budget_control": true,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Claude Sonnet 4.6",
+      "knowledge_cutoff": "May 2025",
+      "note": "reasonday-d1 (2026-11-17): adaptive thinking interleaves with no header (platform.claude.com/docs/en/build-with-claude/extended-thinking, read 2026-11-17). effort_tiers state what the engine allowed before (no max); the effort page (platform.claude.com/docs/en/build-with-claude/effort, read 2026-11-17) lists max for Sonnet 4.6 -- tests/test_agent_capabilities.py pins it; left to the follow-up named in the reasonday-d1 handback."
+    },
+    "claude-sonnet-4.5": {
+      "axes": {
+        "cache_min_tokens": 1024,
+        "context_window": 200000,
+        "effort_supported": false,
+        "max_output_tokens": 16384,
+        "native_search": "offer",
+        "search_max_uses_supported": "offer",
+        "temperature_max": 1.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_block_binding": false,
+        "thinking_budget_control": true,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Claude Sonnet 4.5",
+      "knowledge_cutoff": "April 2025",
+      "note": "reasonday-d1 (2026-11-17): the interleaved-thinking beta header applies to Sonnet 4.5 (platform.claude.com/docs/en/build-with-claude/extended-thinking, read 2026-11-17). effort_tiers state what the engine sent before; the effort page (platform.claude.com/docs/en/build-with-claude/effort, read 2026-11-17) does not list Sonnet 4.5 -- left to the follow-up named in the reasonday-d1 handback. reasonday-d3 fix 1 (2026-11-18): effort_supported false, no effort_default or effort_tiers -- Sonnet 4.5 had no effort parameter; the claude-api reference (shared/models.md: \"Claude Haiku 4.5 ... no `effort` parameter\"; shared/model-migration.md: \"Sonnet 4.5 had no `effort` parameter\", effort began with Opus 4.5), read 2026-11-18 as quoted in the reasonday-d3 plan revision."
+    },
+    "claude-sonnet-5": {
+      "axes": {
+        "cache_min_tokens": 1024,
+        "context_window": 128000,
+        "effort_default": "high",
+        "effort_supported": true,
+        "effort_tiers": ["low", "medium", "high", "max"],
+        "max_output_tokens": 8192,
+        "native_search": "offer",
+        "search_max_uses_supported": "offer",
+        "temperature_max": 1.0,
+        "temperature_supported": false,
+        "thinking_adaptive": true,
+        "thinking_block_binding": false,
+        "thinking_budget_control": false,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "note": "reasonday-d1 (2026-11-17): effort_tiers and effort_default state what the engine offered before (low, medium, high, max; default high). The effort page (platform.claude.com/docs/en/build-with-claude/effort, read 2026-11-17) also lists xhigh for this model -- a docs correction left to the follow-up named in docs/superpowers/handbacks/2026-11-17-reasonday-d1-implement-handback.md. tests/settings_redesign/test_roster_defaults.py pins the four levels for this row."
+    },
+    "claude-sonnet-5-5": {
+      "axes": {
+        "cache_min_tokens": 512,
+        "context_window": 1000000,
+        "effort_default": "high",
+        "effort_supported": true,
+        "effort_tiers": ["low", "medium", "high", "max"],
+        "max_output_tokens": 128000,
+        "native_search": "offer",
+        "search_max_uses_supported": "offer",
+        "temperature_max": 1.0,
+        "temperature_supported": false,
+        "thinking_adaptive": true,
+        "thinking_block_binding": true,
+        "thinking_budget_control": false,
+        "thinking_progress_updates": true,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Claude Sonnet 5.5",
+      "note": "reasonday-d1 (2026-11-17): effort_tiers and effort_default state what the engine offered before (low, medium, high, max; default high). The effort page (platform.claude.com/docs/en/build-with-claude/effort, read 2026-11-17) also lists xhigh for this model -- a docs correction left to the follow-up named in docs/superpowers/handbacks/2026-11-17-reasonday-d1-implement-handback.md."
+    },
+    "deepseek-": {
+      "axes": {
+        "context_window": 128000,
+        "effort_supported": false,
+        "max_output_tokens": 8192,
+        "temperature_max": 2.0,
+        "temperature_supported": true,
+        "thinking_supported": false,
+        "tool_calling": true,
+        "vision": false
+      },
+      "display_name": "deepseek-"
+    },
+    "deepseek-chat": {
+      "axes": {
+        "context_window": 128000,
+        "effort_supported": false,
+        "max_output_tokens": 8192,
+        "temperature_max": 2.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_budget_control": false,
+        "thinking_supported": false,
+        "tool_calling": true,
+        "vision": false
+      },
+      "display_name": "DeepSeek V3",
+      "knowledge_cutoff": "December 2024"
+    },
+    "deepseek-r1": {
+      "axes": {
+        "tool_calling": false
+      }
+    },
+    "deepseek-reasoner": {
+      "axes": {
+        "context_window": 128000,
+        "effort_supported": false,
+        "max_output_tokens": 8192,
+        "temperature_supported": false,
+        "thinking_adaptive": false,
+        "thinking_budget_control": false,
+        "thinking_supported": true,
+        "tool_calling": false,
+        "vision": false
+      },
+      "display_name": "DeepSeek R1",
+      "knowledge_cutoff": "December 2024"
+    },
+    "default": {
+      "axes": {
+        "context_window": 200000,
+        "effort_default": "high",
+        "effort_supported": true,
+        "effort_tiers": ["low", "medium", "high", "max"],
+        "interleaved_beta_unneeded": true,
+        "max_output_tokens": 8192,
+        "native_search": "offer",
+        "search_max_uses_supported": "offer",
+        "temperature_max": 1.0,
+        "temperature_supported": true,
+        "thinking_adaptive": true,
+        "thinking_block_binding": false,
+        "thinking_budget_control": false,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Claude Sonnet 4.6",
+      "knowledge_cutoff": "May 2025",
+      "note": "reasonday-d1 (2026-11-17): the alias's levels as the engine offered them before; the interleaved beta is never sent (it was in the old GA list)."
+    },
+    "gemini": {
+      "axes": {
+        "context_window": 1000000,
+        "effort_supported": false,
+        "max_output_tokens": 8192,
+        "native_search": "offer",
+        "temperature_max": 2.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_budget_control": false,
+        "thinking_supported": false,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Gemini",
+      "knowledge_cutoff": "November 2023"
+    },
+    "gemini-": {
+      "axes": {
+        "context_window": 128000,
+        "effort_supported": false,
+        "max_output_tokens": 8192,
+        "native_search": "offer",
+        "temperature_max": 2.0,
+        "temperature_supported": true,
+        "thinking_supported": false,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "gemini-",
+      "knowledge_cutoff": "November 2023"
+    },
+    "gemini-1.5-pro": {
+      "axes": {
+        "context_window": 1000000,
+        "effort_supported": false,
+        "max_output_tokens": 8192,
+        "native_search": "offer",
+        "temperature_max": 2.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_budget_control": false,
+        "thinking_supported": false,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Gemini 1.5 Pro",
+      "knowledge_cutoff": "November 2023"
+    },
+    "gemini-2.0-flash": {
+      "axes": {
+        "context_window": 1000000,
+        "effort_supported": false,
+        "max_output_tokens": 8192,
+        "native_search": "offer",
+        "temperature_max": 2.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_budget_control": false,
+        "thinking_supported": false,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Gemini 2.0 Flash",
+      "knowledge_cutoff": "August 2024"
+    },
+    "gemini-2.5-flash": {
+      "axes": {
+        "context_window": 1000000,
+        "effort_supported": true,
+        "max_output_tokens": 8192,
+        "native_search": "offer",
+        "temperature_max": 2.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_budget_control": true,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Gemini 2.5 Flash",
+      "knowledge_cutoff": "January 2025"
+    },
+    "gemini-2.5-flash-lite": {
+      "axes": {
+        "context_window": 1000000,
+        "effort_supported": true,
+        "max_output_tokens": 8192,
+        "native_search": "offer",
+        "temperature_max": 2.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_budget_control": true,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Gemini 2.5 Flash-Lite",
+      "knowledge_cutoff": "January 2025"
+    },
+    "gemini-2.5-pro": {
+      "axes": {
+        "cache_min_tokens": 2048,
+        "context_window": 1000000,
+        "effort_supported": true,
+        "max_output_tokens": 8192,
+        "native_search": "offer",
+        "temperature_max": 2.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_budget_control": true,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Gemini 2.5 Pro",
+      "knowledge_cutoff": "January 2025"
+    },
+    "gemini-3-flash": {
+      "axes": {
+        "context_window": 1000000,
+        "effort_supported": true,
+        "max_output_tokens": 8192,
+        "native_search": "offer",
+        "temperature_max": 2.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_budget_control": false,
+        "thinking_level_default": "medium",
+        "thinking_levels": [
+          "minimal",
+          "low",
+          "medium",
+          "high"
+        ],
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Gemini 3 Flash",
+      "knowledge_cutoff": "March 2025"
+    },
+    "gemini-3-flash-preview": {
+      "axes": {
+        "context_window": 1000000,
+        "effort_supported": true,
+        "max_output_tokens": 8192,
+        "native_search": "offer",
+        "temperature_max": 2.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_budget_control": false,
+        "thinking_level_default": "medium",
+        "thinking_levels": [
+          "minimal",
+          "low",
+          "medium",
+          "high"
+        ],
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Gemini 3 Flash Preview",
+      "knowledge_cutoff": "March 2025"
+    },
+    "gemini-3-pro": {
+      "axes": {
+        "context_window": 1000000,
+        "effort_supported": true,
+        "max_output_tokens": 65536,
+        "native_search": "offer",
+        "temperature_max": 2.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_budget_control": true,
+        "thinking_level_default": "high",
+        "thinking_levels": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Gemini 3 Pro",
+      "knowledge_cutoff": "March 2025",
+      "note": "modelsense-floor attempt 3 (2026-09-27): max_output_tokens 65536 read from Google's own model page https://ai.google.dev/gemini-api/docs/models/gemini-3-pro-preview on 2026-09-27 (\"Output token limit 65,536\"; the same page gives an input limit of 1,048,576), the page for this model's API id. Google's deprecations page lists gemini-3-pro-preview as shut down 2026-03-09."
+    },
+    "gemini-3-pro-preview": {
+      "axes": {
+        "context_window": 1000000,
+        "effort_supported": true,
+        "max_output_tokens": 65536,
+        "native_search": "offer",
+        "temperature_max": 2.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_budget_control": true,
+        "thinking_level_default": "high",
+        "thinking_levels": ["low", "medium", "high"],
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Gemini 3 Pro Preview",
+      "knowledge_cutoff": "March 2025",
+      "retired": "Google shut gemini-3-pro-preview down 2026-03-09 (ai.google.dev/gemini-api/docs/deprecations, read 2026-09-27). Not offered in any list; the row stays so an agent already saved on it keeps its capabilities.",
+      "note": "modelsense-floor (2026-09-27): the API id of the gemini-3-pro row's model. It resolved through that row by prefix until an id with no row of its own began running at the safe floor; this row copies gemini-3-pro's values verbatim, the same pairing the manifest already keeps for gemini-3-flash / gemini-3-flash-preview and gemini-3.1-pro / gemini-3.1-pro-preview. modelsense-floor attempt 3 (2026-09-27): max_output_tokens 65536 read from Google's own model page https://ai.google.dev/gemini-api/docs/models/gemini-3-pro-preview on 2026-09-27 (\"Output token limit 65,536\"; the same page gives an input limit of 1,048,576). Google's deprecations page lists it as shut down 2026-03-09."
+    },
+    "gemini-3.1-pro": {
+      "axes": {
+        "context_window": 1000000,
+        "effort_supported": true,
+        "max_output_tokens": 8192,
+        "native_search": "offer",
+        "temperature_max": 2.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_budget_control": true,
+        "thinking_level_default": "high",
+        "thinking_levels": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Gemini 3.1 Pro",
+      "knowledge_cutoff": "March 2025"
+    },
+    "gemini-3.1-pro-preview": {
+      "axes": {
+        "context_window": 1000000,
+        "effort_supported": true,
+        "max_output_tokens": 8192,
+        "native_search": "offer",
+        "temperature_max": 2.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_budget_control": true,
+        "thinking_level_default": "high",
+        "thinking_levels": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Gemini 3.1 Pro Preview",
+      "knowledge_cutoff": "March 2025"
+    },
+    "gemini-3.5-flash": {
+      "axes": {
+        "cache_min_tokens": 4096,
+        "context_window": 1000000,
+        "effort_supported": true,
+        "max_output_tokens": 65536,
+        "native_search": "offer",
+        "temperature_max": 2.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_budget_control": false,
+        "thinking_level_default": "medium",
+        "thinking_levels": [
+          "minimal",
+          "low",
+          "medium",
+          "high"
+        ],
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Gemini 3.5 Flash",
+      "knowledge_cutoff": "January 2025",
+      "note": "modelsense-floor attempt 3 (2026-09-27): max_output_tokens 65536 read from Google's own model page https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash on 2026-09-27 (\"Output token limit 65,536\"; the same page gives an input limit of 1,048,576). Active on Google's deprecations page; HyperRelay's first-run Gemini default."
+    },
+    "gemini-3.5-flash-lite": {
+      "axes": {
+        "context_window": 1000000,
+        "effort_supported": true,
+        "max_output_tokens": 8192,
+        "native_search": "offer",
+        "temperature_max": 2.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_budget_control": false,
+        "thinking_level_default": "minimal",
+        "thinking_levels": [
+          "minimal",
+          "low",
+          "medium",
+          "high"
+        ],
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Gemini 3.5 Flash-Lite",
+      "note": "keyrot-a item 8 (2026-11-07): thinking_levels minimal / low / medium / high and default minimal read from Google's thinking page (aistudio.google.com/docs/thinking, read 2026-11-07 00:50). Before this row the id resolved to no reasoning level and the seat's level proof refused it before any call. The other axes copy the gemini-3-flash-preview row's shape and were NOT read for this model (max_output_tokens 8192 is the conservative copy); no knowledge_cutoff is stated, so none is invented. Free tier 15 RPM / 500 RPD per key (the LA's AI Studio page)."
+    },
+    "gemini-4-argon": {
+      "axes": {
+        "cache_min_tokens": 4096,
+        "cache_prefix_growth_min_tokens": 2050,
+        "context_window": 1048576,
+        "effort_supported": true,
+        "max_output_tokens": 65536,
+        "native_search": "offer",
+        "temperature_supported": false,
+        "thinking_adaptive": false,
+        "thinking_budget_control": false,
+        "thinking_level_default": "medium",
+        "thinking_levels": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vertex_location": "global",
+        "vertex_priority": true,
+        "vertex_regions": [
+          "us",
+          "eu"
+        ],
+        "vision": true
+      },
+      "display_name": "Gemini 4 Argon",
+      "note": "argonrow (2026-10-25): every axis read from Google's own pages on 2026-10-25 -- https://ai.google.dev/gemini-api/docs/models/gemini-4-argon (page last updated 2026-10-14) and https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-argon (last updated 2026-10-22). GA, released 2026-10-13. One 1,048,576-token window for input and output together; a synchronous request returns at most 65,536 output tokens (more only with long decode, not used). Inputs text, image, audio, video, PDF; output text. Function calling, Search grounding, structured output, code execution supported. Thinking levels LOW, MEDIUM (the default), HIGH; a thinking_budget or thinking_level MINIMAL returns HTTP 400, so thinking_budget_control is false. Custom temperature / top_p / top_k are ignored (temperature_supported false). Implicit caching only, 4,096-token minimum; explicit caching not supported. Not on the Gemini API free tier. Neither page states a knowledge cutoff, so the key is left out. gemini-4-argon-cyber-permissive is allowlist-only and has no row. argonglobal (2026-10-27): vertex_location \"global\" read from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-argon on 2026-10-27 (page last updated 2026-10-26): \"Supported regions -- Model availability: Global: global; Multi-region: us, eu; Europe: europe-west2; Asia Pacific: asia-southeast1\" (us-central1 is not listed; measured 2026-10-25: the project-less URL routes to us-central1 and 404s). Only global is used until a regional host is measured. geminicache (2026-11-18): cache_prefix_growth_min_tokens 2050 from https://aistudio.google.com/docs/caching, read 2026-11-18 by SUPERVISOR (01:57; Neon in its minimum table 18:30): \"Multi-turn and agent loops on Gemini 4: Gemini caches the full previous request only if the new request adds at least 2,050 tokens. Model output, thought, and function results all count toward this total. For smaller additions, Gemini re-processes the last 2,050 tokens of the previous request at the standard input rate.\" The page names no single model for the rule and lists this model at 4,096 in its implicit-cache minimum table; the loop's cache watch reads the axis to judge a zero read. vertexpriority (2026-11-18): vertex_priority true -- Google lists Gemini 4 Hydrogen, Carbon and Argon for Priority PayGo on https://docs.cloud.google.com/vertex-ai/generative-ai/docs/priority-paygo (read 2026-11-18 20:41-20:43); vertex_regions us and eu -- the same three are listed on the US and EU multi-regions on https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/locations (read 2026-11-18 21:00)."
+    },
+    "gemini-4-carbon": {
+      "axes": {
+        "cache_min_tokens": 4096,
+        "cache_prefix_growth_min_tokens": 2050,
+        "context_window": 1048576,
+        "effort_supported": true,
+        "max_output_tokens": 65536,
+        "native_search": "offer",
+        "temperature_supported": false,
+        "thinking_adaptive": false,
+        "thinking_budget_control": false,
+        "thinking_level_default": "medium",
+        "thinking_levels": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vertex_location": "global",
+        "vertex_priority": true,
+        "vertex_regions": [
+          "us",
+          "eu"
+        ],
+        "vision": true
+      },
+      "display_name": "Gemini 4 Carbon",
+      "note": "carbonrow (2026-11-18): every axis read by SUPERVISOR on 2026-11-18 01:05 from Google's own page https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-carbon (the page states no update date). GA 2026-11-10. One 1,048,576-token window for input and output together; 65,536 output tokens per streamed segment (32,768 non-streaming; the engine streams). Inputs text, image, audio, video, documents; output text. Function calling, Google Search grounding, structured output, code execution supported. Thinking levels LOW, MEDIUM (the default), HIGH; a thinking_budget or thinking_level MINIMAL returns HTTP 400, so thinking_budget_control is false. Custom temperature / top_p / top_k are ignored (temperature_supported false). Implicit caching only, 4,096-token minimum (also aistudio.google.com/docs/caching, read 2026-11-18 01:03); explicit caching not supported. Regions global, multi-region us and eu: only global is used until a regional host is measured (as Argon). The page states no knowledge cutoff, so the key is left out. gemini-4-carbon-cyber is allowlist-only and has no row. No price row in this job. geminicache (2026-11-18): cache_prefix_growth_min_tokens 2050 from https://aistudio.google.com/docs/caching, read 2026-11-18 by SUPERVISOR (01:57; Neon in its minimum table 18:30): \"Multi-turn and agent loops on Gemini 4: Gemini caches the full previous request only if the new request adds at least 2,050 tokens. Model output, thought, and function results all count toward this total. For smaller additions, Gemini re-processes the last 2,050 tokens of the previous request at the standard input rate.\" The page names no single model for the rule and lists this model at 4,096 in its implicit-cache minimum table; the loop's cache watch reads the axis to judge a zero read. vertexpriority (2026-11-18): vertex_priority true -- Google lists Gemini 4 Hydrogen, Carbon and Argon for Priority PayGo on https://docs.cloud.google.com/vertex-ai/generative-ai/docs/priority-paygo (read 2026-11-18 20:41-20:43); vertex_regions us and eu -- the same three are listed on the US and EU multi-regions on https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/locations (read 2026-11-18 21:00)."
+    },
+    "gemini-4-hydrogen": {
+      "axes": {
+        "cache_min_tokens": 4096,
+        "cache_prefix_growth_min_tokens": 2050,
+        "context_window": 1048576,
+        "effort_supported": true,
+        "max_output_tokens": 65536,
+        "native_search": "offer",
+        "temperature_supported": false,
+        "thinking_adaptive": false,
+        "thinking_budget_control": false,
+        "thinking_level_default": "high",
+        "thinking_levels": [
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ],
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vertex_location": "global",
+        "vertex_priority": true,
+        "vertex_regions": [
+          "us",
+          "eu"
+        ],
+        "vision": true
+      },
+      "display_name": "Gemini 4 Hydrogen",
+      "note": "carbonrow (2026-11-18): every axis read by SUPERVISOR on 2026-11-18 01:05 from Google's own page https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-hydrogen (the page states no update date). One 1,048,576-token window for input and output together; 65,536 output tokens per streamed segment. Inputs text, image, audio, video; output text. Function calling, Google Search grounding, structured output, code execution supported. Thinking levels LOW, MEDIUM, HIGH, XHIGH, the default HIGH; a thinking_budget or thinking_level MINIMAL returns HTTP 400, so thinking_budget_control is false. Temperature is ignored (temperature_supported false). Implicit caching only, 4,096-token minimum (also aistudio.google.com/docs/caching, read 2026-11-18 01:03); explicit caching not supported. Regions global, us, eu: only global is used until a regional host is measured (as Argon). The page states no knowledge cutoff, so the key is left out. No price row: Hydrogen's price was not read. geminicache (2026-11-18): cache_prefix_growth_min_tokens 2050 from https://aistudio.google.com/docs/caching, read 2026-11-18 by SUPERVISOR (01:57; Neon in its minimum table 18:30): \"Multi-turn and agent loops on Gemini 4: Gemini caches the full previous request only if the new request adds at least 2,050 tokens. Model output, thought, and function results all count toward this total. For smaller additions, Gemini re-processes the last 2,050 tokens of the previous request at the standard input rate.\" The page names no single model for the rule and lists this model at 4,096 in its implicit-cache minimum table; the loop's cache watch reads the axis to judge a zero read. vertexpriority (2026-11-18): vertex_priority true -- Google lists Gemini 4 Hydrogen, Carbon and Argon for Priority PayGo on https://docs.cloud.google.com/vertex-ai/generative-ai/docs/priority-paygo (read 2026-11-18 20:41-20:43); vertex_regions us and eu -- the same three are listed on the US and EU multi-regions on https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/locations (read 2026-11-18 21:00)."
+    },
+    "gemini-4-neon": {
+      "axes": {
+        "cache_min_tokens": 4096,
+        "cache_prefix_growth_min_tokens": 2050,
+        "context_window": 1048576,
+        "effort_supported": true,
+        "max_output_tokens": 65536,
+        "native_search": "offer",
+        "thinking_adaptive": false,
+        "thinking_budget_control": false,
+        "thinking_level_default": "high",
+        "thinking_levels": [
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ],
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vertex_location": "global"
+      },
+      "display_name": "Gemini 4 Neon",
+      "note": "carbonrow (2026-11-18): every axis read by SUPERVISOR on 2026-11-18 17:18 from Google's own page https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-neon (the page states no update date). GA, released 2026-11-18. One 1,048,576-token window for input and output together; 65,536 output tokens per streamed segment. Thinking levels LOW, MEDIUM, HIGH (the default), XHIGH; a thinking_budget or thinking_level MINIMAL returns HTTP 400, so thinking_budget_control is false. Function calling, Google Search grounding and code execution supported. Implicit caching only, 4,096-token minimum; explicit caching not supported. Regions global, multi-region us and eu: only global is used until a regional host is measured (as Argon). The page read states neither the input kinds nor a temperature rule, so vision and temperature_supported are left to the safe floor (no image input offered; temperature sent as for an unknown model) until a page states them. The page states no knowledge cutoff, so the key is left out. No price row: the blog's $3 / $15 / $0.15 per 1M carries no promotion end date on an official page. gemini-4-neon-cyber has no row. geminicache (2026-11-18): cache_prefix_growth_min_tokens 2050 from https://aistudio.google.com/docs/caching, read 2026-11-18 by SUPERVISOR (01:57; Neon in its minimum table 18:30): \"Multi-turn and agent loops on Gemini 4: Gemini caches the full previous request only if the new request adds at least 2,050 tokens. Model output, thought, and function results all count toward this total. For smaller additions, Gemini re-processes the last 2,050 tokens of the previous request at the standard input rate.\" The page names no single model for the rule and lists this model at 4,096 in its implicit-cache minimum table; the loop's cache watch reads the axis to judge a zero read. vertexpriority (2026-11-18): no vertex_priority and no vertex_regions -- Gemini 4 Neon is not listed on https://docs.cloud.google.com/vertex-ai/generative-ai/docs/priority-paygo nor on the US / EU multi-regions of https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/locations (both read 2026-11-18); add both with their cite when Google lists it."
+    },
+    "gpt-": {
+      "axes": {
+        "tool_calling": true
+      }
+    },
+    "gpt-4-turbo": {
+      "axes": {
+        "context_window": 128000,
+        "effort_supported": false,
+        "max_output_tokens": 16384,
+        "temperature_max": 2.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_budget_control": false,
+        "thinking_supported": false,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "GPT-4 Turbo",
+      "knowledge_cutoff": "April 2024"
+    },
+    "gpt-4.1": {
+      "axes": {
+        "context_window": 128000,
+        "effort_supported": false,
+        "max_output_tokens": 16384,
+        "native_search": "offer",
+        "search_via_responses_api": "offer",
+        "temperature_max": 2.0,
+        "temperature_supported": true,
+        "thinking_supported": false,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "gpt-4.1"
+    },
+    "gpt-4.1-mini": {
+      "axes": {
+        "context_window": 1047576,
+        "max_output_tokens": 32768,
+        "native_search": "offer",
+        "search_via_responses_api": "offer",
+        "structured_outputs": true,
+        "thinking_supported": false,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "GPT-4.1 Mini",
+      "knowledge_cutoff": "June 2024",
+      "note": "modelsense-floor attempt 2 (2026-09-27): every value read on 2026-09-27 from https://platform.openai.com/docs/models/gpt-4.1-mini -- 1,047,576 context window, 32,768 max output tokens, Jun 01, 2024 knowledge cutoff, image input, function calling and structured outputs supported, 'low latency without a reasoning step' -- and from https://platform.openai.com/docs/guides/tools-web-search, whose Responses web search table lists gpt-4.1-mini (search context limited to 128k)."
+    },
+    "gpt-4o": {
+      "axes": {
+        "context_window": 128000,
+        "effort_supported": false,
+        "max_output_tokens": 16384,
+        "temperature_max": 2.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_budget_control": false,
+        "thinking_supported": false,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "GPT-4o",
+      "knowledge_cutoff": "October 2023"
+    },
+    "gpt-4o-mini": {
+      "axes": {
+        "context_window": 128000,
+        "effort_supported": false,
+        "max_output_tokens": 16384,
+        "temperature_max": 2.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_budget_control": false,
+        "thinking_supported": false,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "GPT-4o Mini",
+      "knowledge_cutoff": "October 2023"
+    },
+    "gpt-5": {
+      "axes": {
+        "context_window": 128000,
+        "effort_supported": false,
+        "effort_tiers": ["minimal", "low", "medium", "high"],
+        "max_output_tokens": 16384,
+        "native_search": "offer",
+        "search_via_responses_api": "offer",
+        "temperature_max": 2.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_budget_control": true,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "GPT-5",
+      "knowledge_cutoff": "June 2025"
+    },
+    "gpt-5-search": {
+      "axes": {
+        "context_window": 128000,
+        "effort_supported": false,
+        "effort_tiers": ["minimal", "low", "medium", "high"],
+        "max_output_tokens": 16384,
+        "search_via_responses_api": "deny",
+        "temperature_max": 2.0,
+        "temperature_supported": true,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "gpt-5-search",
+      "knowledge_cutoff": "June 2025",
+      "note": "reasonday-d1 (2026-11-17): effort_tiers copied from the gpt-5 row, as for gpt-5-mini (reasonday-c spec review, finding 2); OpenAI's page not re-read in this job."
+    },
+    "gpt-5-mini": {
+      "axes": {
+        "context_window": 400000,
+        "effort_tiers": ["minimal", "low", "medium", "high"],
+        "max_output_tokens": 128000,
+        "native_search": "offer",
+        "search_via_responses_api": "offer",
+        "structured_outputs": true,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "GPT-5 Mini",
+      "knowledge_cutoff": "May 2024",
+      "note": "modelsense-floor attempt 2 (2026-09-27): every value read from https://platform.openai.com/docs/models/gpt-5-mini on 2026-09-27 -- 400,000 context window, 128,000 max output tokens, May 31, 2024 knowledge cutoff, reasoning token support, image input, function calling and structured outputs supported. The page as read lists no reasoning.effort values, so effort_tiers stay at the floor. Web search: the page as read states nothing either way, so it is taken from the repo's own record -- the S2.5b design (docs/superpowers/specs/2026-06-03-s2.5b-openai-xai-native-web-search-design.md, section 1: OpenAI search on the Responses API for gpt-5.x / gpt-4.1, live-verified in its slice 1b), the same record behind the gpt-5 row; offered as it offers it. reasonday-d1 (2026-11-17): effort_tiers copied from the gpt-5 row. Until reasonday-c the engine sent minimal to every gpt-5* id by name; making it a profile fact dropped it here because this row listed no levels (reasonday-c spec review, finding 2). OpenAI's page was not re-read in this job, whose only network use was Anthropic's pages."
+    },
+    "gpt-5.5": {
+      "axes": {
+        "context_window": 1050000,
+        "effort_tiers": ["none", "low", "medium", "high", "xhigh"],
+        "max_output_tokens": 128000,
+        "native_search": "offer",
+        "search_via_responses_api": "offer",
+        "structured_outputs": true,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "GPT-5.5",
+      "knowledge_cutoff": "December 2025",
+      "note": "modelsense-floor attempt 2 (2026-09-27): every value read from https://platform.openai.com/docs/models/gpt-5.5 on 2026-09-27 -- 'Reasoning.effort supports: none, low, medium (default), high and xhigh', 1,050,000 context window, 128,000 max output tokens, Dec 01, 2025 knowledge cutoff, image input, function calling and structured outputs supported, web search supported on the Responses API."
+    },
+    "gpt-5.1": {
+      "axes": {
+        "context_window": 128000,
+        "effort_supported": false,
+        "effort_tiers": ["none", "low", "medium", "high"],
+        "max_output_tokens": 16384,
+        "native_search": "offer",
+        "search_via_responses_api": "offer",
+        "temperature_max": 2.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_budget_control": true,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "GPT-5.1",
+      "knowledge_cutoff": "June 2025"
+    },
+    "gpt-5.2": {
+      "axes": {
+        "context_window": 128000,
+        "effort_supported": false,
+        "effort_tiers": ["none", "low", "medium", "high", "xhigh"],
+        "max_output_tokens": 16384,
+        "native_search": "offer",
+        "search_via_responses_api": "offer",
+        "temperature_max": 2.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_budget_control": true,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "GPT-5.2",
+      "knowledge_cutoff": "June 2025"
+    },
+    "grok": {
+      "axes": {
+        "context_window": 131072,
+        "effort_supported": false,
+        "max_output_tokens": 8192,
+        "temperature_max": 2.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_budget_control": false,
+        "thinking_supported": false,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Grok",
+      "knowledge_cutoff": "February 2025"
+    },
+    "grok-3": {
+      "axes": {
+        "context_window": 131072,
+        "effort_supported": false,
+        "max_output_tokens": 8192,
+        "temperature_max": 2.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_budget_control": true,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Grok 3",
+      "knowledge_cutoff": "February 2025"
+    },
+    "grok-3-mini": {
+      "axes": {
+        "context_window": 131072,
+        "effort_supported": false,
+        "max_output_tokens": 8192,
+        "temperature_max": 2.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_budget_control": true,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Grok 3 Mini",
+      "knowledge_cutoff": "February 2025",
+      "retired": "xAI's model list (docs.x.ai/docs/models, read 2026-09-27) has no grok-3 model. Not offered in any list; the row stays so an agent already saved on it keeps its capabilities."
+    },
+    "grok-4": {
+      "axes": {
+        "context_window": 256000,
+        "effort_supported": false,
+        "max_output_tokens": 8192,
+        "native_search": "offer",
+        "search_via_responses_api": "offer",
+        "temperature_max": 2.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_budget_control": true,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Grok 4",
+      "knowledge_cutoff": "March 2025"
+    },
+    "grok-4.5": {
+      "axes": {
+        "context_window": 500000,
+        "effort_tiers": ["low", "medium", "high", "xhigh"],
+        "native_search": "offer",
+        "search_via_responses_api": "offer",
+        "structured_outputs": true,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Grok 4.5",
+      "note": "modelsense-floor attempt 2 (2026-09-27): every value read from the xAI model list at https://docs.x.ai/docs/models on 2026-09-27 (entry grok-4.5): maxPromptLength 500000, input TEXT and IMAGE, functionCalling, structuredOutputs and reasoning true, supportedEfforts low/medium/high/xhigh (default high). Reasoning cannot be disabled and streams as reasoning_content (docs/Master-Project-Guide/rebuild/integrations/provider-capability-snapshot.md, xAI row). The list states no output limit, so max_output_tokens stays unknown and the request sends no cap (the provider's default). Web search: the xAI model list states nothing about it, so it is taken from the repo's own record -- the S2.5b design (docs/superpowers/specs/2026-06-03-s2.5b-openai-xai-native-web-search-design.md, section 1: xAI search on the Responses API for the grok-4 / grok-code family, live-verified in its slice 1b), the same record behind the grok-4 and grok-code rows; offered as they offer it."
+    },
+    "grok-4-1-fast": {
+      "axes": {
+        "context_window": 2000000,
+        "effort_supported": false,
+        "max_output_tokens": 8192,
+        "native_search": "offer",
+        "search_via_responses_api": "offer",
+        "temperature_max": 2.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_budget_control": false,
+        "thinking_supported": false,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Grok 4.1 Fast",
+      "knowledge_cutoff": "March 2025"
+    },
+    "grok-4-1-fast-reasoning": {
+      "axes": {
+        "context_window": 2000000,
+        "effort_supported": false,
+        "max_output_tokens": 8192,
+        "native_search": "offer",
+        "search_via_responses_api": "offer",
+        "temperature_max": 2.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_budget_control": true,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Grok 4.1 Fast Reasoning",
+      "knowledge_cutoff": "November 2024"
+    },
+    "grok-4-1-reasoning-gdep": {
+      "axes": {
+        "context_window": 2000000,
+        "effort_supported": false,
+        "max_output_tokens": 8192,
+        "native_search": "offer",
+        "search_via_responses_api": "offer",
+        "temperature_max": 2.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_budget_control": false,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Grok 4.1 Reasoning",
+      "knowledge_cutoff": "March 2025"
+    },
+    "grok-4-fast": {
+      "axes": {
+        "context_window": 2000000,
+        "effort_supported": false,
+        "max_output_tokens": 8192,
+        "native_search": "offer",
+        "search_via_responses_api": "offer",
+        "temperature_max": 2.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_budget_control": false,
+        "thinking_supported": false,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Grok 4 Fast",
+      "knowledge_cutoff": "March 2025"
+    },
+    "grok-code": {
+      "axes": {
+        "context_window": 128000,
+        "effort_supported": false,
+        "max_output_tokens": 8192,
+        "native_search": "offer",
+        "search_via_responses_api": "offer",
+        "temperature_max": 2.0,
+        "temperature_supported": true,
+        "thinking_supported": false,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "grok-code",
+      "knowledge_cutoff": "February 2025"
+    },
+    "grok-code-fast-1": {
+      "axes": {
+        "context_window": 256000,
+        "native_search": "offer",
+        "search_via_responses_api": "offer",
+        "structured_outputs": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Grok Code Fast 1",
+      "note": "modelsense-floor attempt 2 (2026-09-27): every value read from the xAI model list at https://docs.x.ai/docs/models on 2026-09-27, where grok-code-fast-1 is an alias of grok-build-0.1: maxPromptLength 256000, input TEXT and IMAGE, functionCalling and structuredOutputs true. The entry says reasoning true but lists no reasoning-effort options, so no reasoning field is ever sent and thinking stays at the floor (no thought display is claimed); no output limit is stated, so none is sent. Web search: the xAI model list states nothing about it, so it is taken from the repo's own record -- the S2.5b design (docs/superpowers/specs/2026-06-03-s2.5b-openai-xai-native-web-search-design.md, section 1: xAI search on the Responses API for the grok-4 / grok-code family, live-verified in its slice 1b), the same record behind the grok-4 and grok-code rows; offered as they offer it."
+    },
+    "haiku": {
+      "axes": {
+        "context_window": 200000,
+        "effort_supported": false,
+        "interleaved_beta_unneeded": true,
+        "max_output_tokens": 8192,
+        "native_search": "offer",
+        "search_max_uses_supported": "offer",
+        "temperature_max": 1.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_block_binding": false,
+        "thinking_budget_control": true,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Claude Haiku 4.5",
+      "knowledge_cutoff": "April 2025",
+      "note": "reasonday-d1 (2026-11-17): Haiku 4.5's alias: the interleaved beta is never sent (see claude-haiku-4-5). reasonday-d3 fix 2 (2026-11-18): effort_supported false to match claude-haiku-4-5 (Haiku 4.5 has no effort parameter; claude-api reference shared/models.md, read 2026-11-18)."
+    },
+    "o1": {
+      "axes": {
+        "context_window": 200000,
+        "effort_supported": true,
+        "max_output_tokens": 32768,
+        "temperature_max": 2.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_budget_control": true,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": false
+      },
+      "display_name": "O1"
+    },
+    "o1-mini": {
+      "axes": {
+        "context_window": 128000,
+        "effort_supported": true,
+        "effort_tiers": ["none"],
+        "max_output_tokens": 32768,
+        "temperature_max": 2.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_budget_control": true,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": false
+      },
+      "display_name": "O1 Mini",
+      "note": "reasonday-c (2026-11-17): effort_tiers [\"none\"] -- the o1-mini preview refused reasoning_effort; the chat bridge kept that as a name check (o1-mini), now a profile fact so no name decides it. Source: the engine's own record -- openai_stream._accepts_reasoning_effort since commit fdd45f652 (Sprint 2): 'The original o1-mini preview rejected the field'. No provider page or date was cited there, and none was re-read on 2026-11-17 (reasonday-d1; the network use was Anthropic's pages only); developers.openai.com/api/docs/guides/reasoning is the page to re-read."
+    },
+    "o1-preview": {
+      "axes": {
+        "context_window": 200000,
+        "effort_supported": true,
+        "max_output_tokens": 32768,
+        "temperature_max": 2.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_budget_control": true,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": false
+      },
+      "display_name": "O1 Preview"
+    },
+    "o3": {
+      "axes": {
+        "context_window": 200000,
+        "effort_supported": true,
+        "max_output_tokens": 32768,
+        "temperature_max": 2.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_budget_control": true,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "O3"
+    },
+    "o3-mini": {
+      "axes": {
+        "context_window": 128000,
+        "effort_supported": true,
+        "max_output_tokens": 32768,
+        "temperature_max": 2.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_budget_control": true,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "O3 Mini"
+    },
+    "o4-": {
+      "axes": {
+        "tool_calling": true
+      }
+    },
+    "o4-mini": {
+      "axes": {
+        "context_window": 128000,
+        "effort_supported": true,
+        "max_output_tokens": 32768,
+        "temperature_max": 2.0,
+        "temperature_supported": true,
+        "thinking_adaptive": false,
+        "thinking_budget_control": true,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "O4 Mini"
+    },
+    "opus": {
+      "axes": {
+        "context_window": 200000,
+        "effort_default": "high",
+        "effort_supported": true,
+        "effort_tiers": ["low", "medium", "high", "max"],
+        "interleaved_beta_unneeded": true,
+        "max_output_tokens": 16384,
+        "native_search": "offer",
+        "search_max_uses_supported": "offer",
+        "temperature_max": 1.0,
+        "temperature_supported": true,
+        "thinking_adaptive": true,
+        "thinking_block_binding": false,
+        "thinking_budget_control": false,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Claude Opus 4.6",
+      "knowledge_cutoff": "May 2025",
+      "note": "reasonday-d1 (2026-11-17): the alias's levels as the engine offered them before; the interleaved beta is never sent (it was in the old GA list)."
+    },
+    "sonnet": {
+      "axes": {
+        "context_window": 200000,
+        "effort_default": "high",
+        "effort_supported": true,
+        "effort_tiers": ["low", "medium", "high", "max"],
+        "interleaved_beta_unneeded": true,
+        "max_output_tokens": 16384,
+        "native_search": "offer",
+        "search_max_uses_supported": "offer",
+        "temperature_max": 1.0,
+        "temperature_supported": true,
+        "thinking_adaptive": true,
+        "thinking_block_binding": false,
+        "thinking_budget_control": false,
+        "thinking_supported": true,
+        "tool_calling": true,
+        "vision": true
+      },
+      "display_name": "Claude Sonnet 4.6",
+      "knowledge_cutoff": "May 2025",
+      "note": "reasonday-d1 (2026-11-17): the alias's levels as the engine offered them before; the interleaved beta is never sent (it was in the old GA list)."
+    }
+  },
+  "version": 1
+}

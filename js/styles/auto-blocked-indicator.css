@@ -1,0 +1,394 @@
+/* auto-blocked-indicator.css -- realauto-b (B2, B3, K8, K11, ADR-177).
+ *
+ * Dark-only styles for the Blocked chip (.abi-chip) and Recently blocked panel
+ * (.abi-panel). Dialog, Settings, and pause-card styles live in
+ * js/styles/auto-mode-dialog.css. Desktop (1280px) and phone (390px) share one
+ * dark theme; phone interactive targets are at least 44px.
+ */
+
+:root {
+    --abi-bg: var(--zinc-850, #202024);
+    --abi-bg-hover: var(--zinc-800, #27272a);
+    --abi-panel-bg: var(--zinc-880, #1d1d20);
+    --abi-card-bg: var(--zinc-900, #1a1a1d);
+    --abi-code-bg: var(--zinc-950, #0d0d0f);
+    --abi-border: var(--zinc-700, #3f3f46);
+    --abi-border-subtle: var(--zinc-800, #27272a);
+    --abi-ink: var(--zinc-100, #f4f4f5);
+    --abi-ink-body: var(--zinc-200, #e4e4e7);
+    --abi-ink-muted: var(--zinc-400, #a1a1aa);
+    --abi-ink-soft: var(--zinc-500, #71717a);
+    --abi-amber: var(--amber-400, #fbbf24);
+    --abi-amber-bg: rgba(251, 191, 36, 0.14);
+    --abi-amber-border: rgba(251, 191, 36, 0.42);
+    --abi-amber-ink: #fde68a;
+    --abi-amber-btn: #d97706;
+    --abi-amber-btn-hover: #f59e0b;
+    /* Text on the amber buttons: dark reads at 6:1 (white read at 3.2:1). */
+    --abi-on-amber: var(--zinc-950, #0d0d0f);
+    --abi-rose: var(--rose-400, #fb7185);
+    --abi-rose-bg: rgba(244, 63, 94, 0.14);
+    --abi-rose-border: rgba(244, 63, 94, 0.42);
+    --abi-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+    --abi-scrim: rgba(9, 9, 11, 0.72);
+}
+
+/* -- B2: the Blocked chip (sits beside #active-grants-root in composer-controls) -- */
+#auto-blocked-root {
+    display: inline-flex;
+    align-items: center;
+}
+
+.abi-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    margin: 0 4px;
+    border: 1px solid var(--abi-amber-border);
+    border-radius: 999px;
+    background: var(--abi-bg);
+    color: var(--abi-amber);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.abi-chip:hover {
+    border-color: var(--abi-amber);
+    background: var(--abi-bg-hover);
+}
+
+.abi-chip:focus-visible {
+    outline: 2px solid var(--abi-amber);
+    outline-offset: 2px;
+}
+
+.abi-chip[hidden] {
+    display: none;
+}
+
+.abi-label {
+    color: var(--abi-ink-body);
+    white-space: nowrap;
+}
+
+.abi-count {
+    min-width: 1.35em;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--abi-amber-bg);
+    color: var(--abi-amber-ink);
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+body.ide[data-shell="phone"] .abi-chip {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 8px 12px;
+    margin: 0 2px;
+    font-size: 13px;
+}
+
+/* -- B2/B3: the Recently blocked panel (fixed, anchored via HRViewportAnchor) -- */
+.abi-panel {
+    z-index: 1050;
+    width: 390px;
+    max-width: calc(100vw - 16px);
+    max-height: min(64vh, 480px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    padding: 0;
+    border: 1px solid var(--abi-border);
+    border-radius: 12px;
+    background: var(--abi-panel-bg);
+    color: var(--abi-ink-body);
+    box-shadow: var(--abi-shadow);
+}
+
+.abi-panel[hidden] {
+    display: none;
+}
+
+.abi-head {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 14px 10px;
+    background: var(--abi-panel-bg);
+    border-bottom: 1px solid var(--abi-border-subtle);
+}
+
+.abi-head-text {
+    min-width: 0;
+}
+
+.abi-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.abi-title {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--abi-ink);
+}
+
+.abi-subtitle {
+    margin: 2px 0 0;
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: var(--abi-ink-muted);
+}
+
+.abi-close {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--abi-ink-muted);
+    cursor: pointer;
+}
+
+.abi-close:hover {
+    background: var(--abi-bg-hover);
+    color: var(--abi-ink);
+}
+
+.abi-close:focus-visible {
+    outline: 2px solid var(--abi-amber);
+    outline-offset: 2px;
+}
+
+.abi-status {
+    padding: 8px 14px;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--abi-amber-ink);
+    background: var(--abi-amber-bg);
+    border-bottom: 1px solid var(--abi-border-subtle);
+}
+
+.abi-status[hidden] {
+    display: none;
+}
+
+.abi-status-error {
+    color: var(--abi-rose);
+    background: var(--abi-rose-bg);
+}
+
+.abi-body {
+    padding: 8px 10px 10px;
+}
+
+/* L9: the loading state is one fixed slot in the header -- shown or hidden, it
+   keeps its place, so the rows below never shift. */
+.abi-loading-slot {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 72px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--abi-ink-muted);
+}
+
+.abi-loading-slot[data-abi-loading="0"] {
+    visibility: hidden;
+}
+
+.abi-body[aria-busy="true"]:empty {
+    min-height: 64px;
+}
+
+.abi-empty,
+.abi-error-box {
+    padding: 16px 10px;
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--abi-ink-muted);
+}
+
+.abi-error-msg {
+    margin: 0 0 10px;
+    color: var(--abi-rose);
+    font-weight: 600;
+}
+
+.abi-retry-load {
+    padding: 7px 14px;
+    border-radius: 7px;
+    border: 1px solid var(--abi-border);
+    background: var(--abi-bg);
+    color: var(--abi-ink);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.abi-retry-load:hover {
+    background: var(--abi-bg-hover);
+}
+
+.abi-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    border: 1px solid var(--abi-border-subtle);
+    border-radius: 9px;
+    background: var(--abi-card-bg);
+}
+
+.abi-row:last-child {
+    margin-bottom: 0;
+}
+
+.abi-row-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.abi-tool {
+    font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--abi-bg-hover);
+    color: var(--abi-ink);
+}
+
+.abi-cat {
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--abi-amber-bg);
+    color: var(--abi-amber-ink);
+    word-break: break-word;
+}
+
+.abi-time {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--abi-ink-soft);
+    font-variant-numeric: tabular-nums;
+}
+
+.abi-action {
+    margin: 0;
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--abi-border-subtle);
+    background: var(--abi-code-bg);
+    color: var(--abi-ink);
+    font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: 11.5px;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+
+.abi-reason {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--abi-ink-muted);
+    word-break: break-word;
+}
+
+.abi-row-foot {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 2px;
+}
+
+.abi-allow-btn {
+    padding: 6px 12px;
+    border-radius: 7px;
+    border: 1px solid var(--abi-amber-border);
+    background: var(--abi-amber-bg);
+    color: var(--abi-amber-ink);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.abi-allow-btn:hover:not(:disabled) {
+    background: var(--abi-amber-btn);
+    border-color: var(--abi-amber-btn);
+    color: var(--abi-on-amber);
+}
+
+.abi-allow-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.abi-allow-btn:focus-visible,
+.abi-retry-load:focus-visible {
+    outline: 2px solid var(--abi-amber);
+    outline-offset: 2px;
+}
+
+.abi-state-pill {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--abi-ink-soft);
+}
+
+.abi-state-allowed {
+    color: var(--abi-amber-ink);
+}
+
+/* -- Phone 390px sizing: >= 44px tap targets and zero horizontal overflow -- */
+@media (max-width: 640px) {
+    .abi-panel {
+        width: calc(100vw - 16px);
+        max-height: min(68dvh, 520px);
+    }
+    .abi-close {
+        min-width: 44px;
+        min-height: 44px;
+    }
+    .abi-allow-btn,
+    .abi-retry-load {
+        min-height: 44px;
+        padding: 10px 14px;
+        font-size: 13px;
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .abi-chip,
+    .abi-allow-btn {
+        transition-duration: 0ms;
+    }
+}

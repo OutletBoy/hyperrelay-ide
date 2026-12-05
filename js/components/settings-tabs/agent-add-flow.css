@@ -1,0 +1,679 @@
+/**
+ * agent-add-flow.css -- Styles for the key-first add-agent state machine
+ * (Epic B Slice B5-ii-b). ADR-004 premium surface.
+ *
+ * Design direction: the restrained zinc/purple settings register (calm density
+ * for an expert audience), NOT spectacle. The one deliberate moment is the
+ * DETECTING affordance -- an honest, in-flight progress state for an async-start
+ * write (the Detect button; universal-ui-spec-completeness Sec 4) that can ride a
+ * ~15-30s Vertex tail, so it must never read as a frozen button.
+ *
+ * Tokens: component-scoped --aaf-* aliases that reference the GLOBAL :root
+ * vocabulary (styles/main.css) -- zinc neutrals, purple accent, green success,
+ * rose destructive, the 180/200ms motion family. No inline hexes for new
+ * structure (frontend-design-master Rule 1 + 6).
+ *
+ * Visibility is STATE-DRIVEN: the root #aaf-root carries data-aaf-mode +
+ * data-aaf-state, and the rules below gate each region off those attributes
+ * (frontend-design-master Rule 15: state machines drive component design). The
+ * JS only stamps the attributes; CSS owns the reveal.
+ */
+
+.aaf {
+    /* Component-scoped tokens -> global vocabulary */
+    --aaf-bg-elev: var(--zinc-850);
+    --aaf-bg-input: var(--zinc-880);
+    --aaf-border: var(--zinc-700);
+    --aaf-border-strong: var(--zinc-600);
+    --aaf-text: var(--zinc-200);
+    --aaf-text-secondary: var(--zinc-400);
+    --aaf-text-muted: var(--zinc-500);
+    --aaf-accent: var(--purple-500);
+    --aaf-accent-soft: rgba(168, 85, 247, 0.16);
+    --aaf-accent-glow: 0 0 0 3px rgba(168, 85, 247, 0.22);
+    --aaf-success: var(--green-400);
+    --aaf-success-soft: rgba(74, 222, 128, 0.12);
+    --aaf-radius: 10px;
+    --aaf-radius-sm: 6px;
+
+    display: block;
+    color: var(--aaf-text);
+    font-family: var(--sans);
+}
+
+/* ============================================================
+ * Intro
+ * ============================================================ */
+
+.aaf-intro {
+    margin-bottom: 14px;
+}
+
+.aaf-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 4px 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--zinc-100);
+}
+
+.aaf-title i {
+    color: var(--aaf-accent);
+}
+
+.aaf-subtitle {
+    margin: 0;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--aaf-text-muted);
+}
+
+/* ============================================================
+ * Branch toggle (two peer entries -- detect default, manual fast-lane)
+ * ============================================================ */
+
+.aaf-branch {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    margin-bottom: 14px;
+    background: var(--zinc-900);
+    border: 1px solid var(--aaf-border);
+    border-radius: var(--aaf-radius);
+}
+
+.aaf-branch-btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 10px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--aaf-radius-sm);
+    color: var(--aaf-text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--motion-hover), color var(--motion-hover), border-color var(--motion-hover);
+}
+
+.aaf-branch-btn:hover {
+    color: var(--aaf-text);
+    background: var(--zinc-850);
+}
+
+.aaf-branch-btn[aria-selected="true"] {
+    color: var(--zinc-100);
+    background: var(--aaf-accent-soft);
+    border-color: var(--aaf-accent);
+}
+
+.aaf-branch-btn:focus-visible {
+    outline: none;
+    box-shadow: var(--aaf-accent-glow);
+}
+
+/* ============================================================
+ * Fields, labels, inputs, selects
+ * ============================================================ */
+
+.aaf-field {
+    margin-bottom: 14px;
+}
+
+.aaf-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--aaf-text-secondary);
+}
+
+.aaf-help {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 6px 0 0 0;
+    font-size: 10.5px;
+    line-height: 1.45;
+    color: var(--aaf-text-muted);
+}
+
+.aaf-help-note {
+    color: var(--aaf-text-secondary);
+}
+
+.aaf-input,
+.aaf-select {
+    width: 100%;
+    padding: 10px 12px;
+    background: var(--aaf-bg-input);
+    border: 1px solid var(--aaf-border);
+    border-radius: var(--aaf-radius-sm);
+    color: var(--aaf-text);
+    font-size: 13px;
+    font-family: inherit;
+    transition: border-color var(--motion-hover), box-shadow var(--motion-hover);
+}
+
+.aaf-select {
+    cursor: pointer;
+}
+
+.aaf-input::placeholder {
+    color: var(--aaf-text-muted);
+}
+
+.aaf-input:hover,
+.aaf-select:hover {
+    border-color: var(--aaf-border-strong);
+}
+
+.aaf-input:focus,
+.aaf-input:focus-visible,
+.aaf-select:focus,
+.aaf-select:focus-visible {
+    outline: none;
+    border-color: var(--aaf-accent);
+    box-shadow: var(--aaf-accent-glow);
+}
+
+.aaf-existing-key {
+    margin-bottom: 8px;
+}
+
+/* Custom-id sub-input (B5-ii-c): revealed when "Custom model id…" is picked in a
+ * known-models <select>. A restrained left-rule marks it as a nested branch of
+ * the pick above -- token-driven, no new hex. */
+.aaf-custom-wrap {
+    margin: 10px 0 0 0;
+    padding-left: 12px;
+    border-left: 2px solid var(--aaf-border-strong);
+}
+
+.aaf-custom-wrap:last-child {
+    margin-bottom: 0;
+}
+
+/* Verified-model grid (B5-ii-d): the Vertex path renders countTokens-VERIFIED
+ * models in one optgroup and unverified-but-known models DIMMED in another (never
+ * hidden -- a transient 404 must not disappear a model; Sec-15 absence-is-signal).
+ * Native <option>/<optgroup> styling support is uneven across engines, but the
+ * optgroup LABELS always carry the verified/not-verified grouping; the muted
+ * colour is a best-effort reinforcement where the platform honours it. */
+.aaf-select optgroup {
+    color: var(--aaf-text);
+    font-weight: 600;
+    font-style: normal;
+    background: var(--aaf-bg-input);
+}
+
+.aaf-select option.aaf-opt-dim {
+    color: var(--aaf-text-muted);
+}
+
+/* ============================================================
+ * Key row + Detect button (async-start affordance)
+ * ============================================================ */
+
+.aaf-key-row {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+}
+
+.aaf-key-input {
+    flex: 1;
+    font-family: var(--mono);
+    letter-spacing: 0.02em;
+}
+
+.aaf-detect-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 108px;
+    padding: 0 16px;
+    background: var(--aaf-accent);
+    border: none;
+    border-radius: var(--aaf-radius-sm);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color var(--motion-hover), transform var(--motion-press), opacity var(--motion-hover);
+}
+
+.aaf-detect-btn:hover:not(:disabled) {
+    /* CQ B5-ii-b: derive the hover shade from the accent TOKEN (no inline hex). */
+    background: color-mix(in srgb, var(--aaf-accent) 82%, #fff);
+    transform: translateY(-1px);
+}
+
+.aaf-detect-btn:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
+}
+
+.aaf-detect-btn:focus-visible {
+    outline: none;
+    box-shadow: var(--aaf-accent-glow);
+}
+
+.aaf-detect-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Button spinner: only while DETECTING */
+.aaf-spinner-btn {
+    display: none;
+}
+
+.aaf[data-aaf-state="DETECTING"] .aaf-spinner-btn {
+    display: inline-block;
+}
+
+/* ============================================================
+ * Spinner primitive
+ * ============================================================ */
+
+.aaf-spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.28);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: aafSpin 720ms linear infinite;
+    flex-shrink: 0;
+}
+
+.aaf-spinner-sm {
+    width: 12px;
+    height: 12px;
+    border-width: 2px;
+    border-color: var(--aaf-accent-soft);
+    border-top-color: var(--aaf-accent);
+}
+
+.aaf-detecting .aaf-spinner {
+    border-color: var(--aaf-accent-soft);
+    border-top-color: var(--aaf-accent);
+}
+
+@keyframes aafSpin {
+    to { transform: rotate(360deg); }
+}
+
+/* ============================================================
+ * Region gating (state machine -> visibility)
+ * ============================================================ */
+
+.aaf-detect-region,
+.aaf-manual-region {
+    display: none;
+}
+
+.aaf[data-aaf-mode="detect"] .aaf-detect-region {
+    display: block;
+}
+
+.aaf[data-aaf-mode="manual"] .aaf-manual-region {
+    display: block;
+}
+
+.aaf-detecting,
+.aaf-detected,
+.aaf-failed,
+.aaf-resolving {
+    display: none;
+}
+
+.aaf[data-aaf-state="DETECTING"] .aaf-detecting {
+    display: flex;
+}
+
+/* The detected panel (chip + model select) persists through RESOLVING/READY so
+ * the model stays re-pickable; its parent detect-region hides it in manual mode. */
+.aaf[data-aaf-state="DETECTED"] .aaf-detected,
+.aaf[data-aaf-state="RESOLVING"] .aaf-detected,
+.aaf[data-aaf-state="READY"] .aaf-detected {
+    display: block;
+}
+
+.aaf[data-aaf-state="DETECT_FAILED"] .aaf-failed {
+    display: block;
+}
+
+/* Resolving is a direct child of .aaf -- shows in either branch. */
+.aaf[data-aaf-state="RESOLVING"] .aaf-resolving {
+    display: flex;
+}
+
+/* ============================================================
+ * DETECTING affordance (honest in-flight state)
+ * ============================================================ */
+
+.aaf-detecting {
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    background: var(--aaf-accent-soft);
+    border: 1px solid var(--aaf-accent);
+    border-radius: var(--aaf-radius);
+    animation: aafFadeIn var(--motion-base) both;
+}
+
+.aaf-detecting-text {
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--aaf-text);
+}
+
+/* ============================================================
+ * DETECTED: provider chip (success) + model select
+ * ============================================================ */
+
+.aaf-detected {
+    animation: aafFadeIn var(--motion-base) both;
+}
+
+.aaf-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    margin-bottom: 14px;
+    background: var(--aaf-success-soft);
+    border: 1px solid var(--aaf-success);
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.aaf-chip-icon {
+    color: var(--aaf-success);
+}
+
+.aaf-chip-label {
+    color: var(--zinc-100);
+}
+
+.aaf-chip-conf {
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--aaf-text-secondary);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+/* ============================================================
+ * DETECT_FAILED: provider diagnostic (rose) + recovery
+ * ============================================================ */
+
+.aaf-failed {
+    padding: 14px;
+    margin-bottom: 14px;
+    background: var(--rose-tint-08);
+    border: 1px solid var(--rose-rule);
+    border-radius: var(--aaf-radius);
+    animation: aafFadeIn var(--motion-base) both;
+}
+
+.aaf-failed-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--rose-400);
+}
+
+.aaf-failed-body {
+    margin: 0 0 12px 0;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--aaf-text-secondary);
+    word-break: break-word;
+}
+
+.aaf-failed-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.aaf-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    background: var(--zinc-800);
+    border: 1px solid var(--aaf-border-strong);
+    border-radius: var(--aaf-radius-sm);
+    color: var(--aaf-text);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--motion-hover), border-color var(--motion-hover), transform var(--motion-press);
+}
+
+.aaf-btn-secondary:hover {
+    background: var(--zinc-750);
+    border-color: var(--aaf-accent);
+}
+
+.aaf-btn-secondary:active {
+    transform: scale(0.98);
+}
+
+.aaf-btn-secondary:focus-visible {
+    outline: none;
+    box-shadow: var(--aaf-accent-glow);
+}
+
+.aaf-btn-link {
+    padding: 4px 2px;
+    background: none;
+    border: none;
+    color: var(--aaf-accent);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: color var(--motion-hover);
+}
+
+.aaf-btn-link:hover {
+    color: var(--purple-300);
+}
+
+.aaf-btn-link:focus-visible {
+    outline: none;
+    box-shadow: var(--aaf-accent-glow);
+    border-radius: 3px;
+}
+
+/* ============================================================
+ * RESOLVING (inline "resolving capabilities" affordance)
+ * ============================================================ */
+
+.aaf-resolving {
+    align-items: center;
+    gap: 9px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    background: var(--zinc-850);
+    border: 1px solid var(--aaf-border);
+    border-radius: var(--aaf-radius-sm);
+    font-size: 12px;
+    color: var(--aaf-text-secondary);
+    animation: aafFadeIn var(--motion-base) both;
+}
+
+/* ============================================================
+ * B5-ii-d verify-loading affordance -- the select must LOOK busy,
+ * not dead (a plain disabled select reads as "broken"; LA-caught).
+ * ============================================================ */
+
+.aaf-select-loading {
+    border-color: var(--aaf-accent-soft);
+    cursor: progress;
+    animation: aafVerifyPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes aafVerifyPulse {
+    0%, 100% { box-shadow: 0 0 0 0 var(--aaf-accent-soft); }
+    50%      { box-shadow: 0 0 0 3px var(--aaf-accent-soft); }
+}
+
+.aaf-note-loading {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--aaf-accent);
+}
+
+/* ============================================================
+ * B6-a3: Local branch (probe the default runtime ports -> pick a keyless model)
+ * Reuses the component vocabulary -- no new tokens, no inline hexes.
+ * ============================================================ */
+
+/* The "Or connect a local model" trigger -- link register, below the key field.
+ * Hidden once inside the local branch (redundant there). */
+.aaf-local-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin: -4px 0 14px 0;
+    padding: 4px 2px;
+    background: none;
+    border: none;
+    color: var(--aaf-accent);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: color var(--motion-hover);
+}
+
+.aaf-local-trigger:hover { color: var(--purple-300); }
+
+.aaf-local-trigger:focus-visible {
+    outline: none;
+    box-shadow: var(--aaf-accent-glow);
+    border-radius: 3px;
+}
+
+/* Region gating (state machine -> visibility), mirroring the detect/manual regions. */
+.aaf-local-region { display: none; }
+
+.aaf[data-aaf-mode="local"] .aaf-local-region {
+    display: block;
+    animation: aafFadeIn var(--motion-base) both;
+}
+
+.aaf[data-aaf-mode="local"] .aaf-local-trigger { display: none; }
+
+.aaf-local-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+}
+
+.aaf-local-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--zinc-100);
+}
+
+.aaf-local-title i { color: var(--aaf-accent); }
+
+.aaf-local-note {
+    min-height: 16px;
+    margin: 10px 0;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--aaf-text-secondary);
+}
+
+/* Each found runtime -- an elevated card carrying its live model <select>. */
+.aaf-local-runtime {
+    padding: 12px;
+    margin-bottom: 12px;
+    background: var(--aaf-bg-elev);
+    border: 1px solid var(--aaf-border);
+    border-radius: var(--aaf-radius);
+    animation: aafFadeIn var(--motion-base) both;
+}
+
+.aaf-local-runtime:last-child { margin-bottom: 0; }
+
+/* The provenance label reads as a live-source success cue. */
+.aaf-local-provenance { color: var(--aaf-success); }
+
+.aaf-local-custom {
+    margin-top: 6px;
+    padding-top: 14px;
+    border-top: 1px solid var(--aaf-border);
+}
+
+/* The custom-address Probe button (reuses .aaf-detect-btn) shows its spinner while
+ * a probe is in flight -- the async-start busy signal, distinct from a checkmark. */
+.aaf-local-probe-btn.aaf-probing .aaf-spinner-btn { display: inline-block; }
+
+/* ============================================================
+ * Animation + reduced-motion (reduce, don't disable -- preserve causation)
+ * ============================================================ */
+
+@keyframes aafFadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .aaf-branch-btn,
+    .aaf-input,
+    .aaf-select,
+    .aaf-detect-btn,
+    .aaf-btn-secondary,
+    .aaf-btn-link,
+    .aaf-detecting,
+    .aaf-detected,
+    .aaf-failed,
+    .aaf-resolving,
+    .aaf-select-loading,
+    .aaf-local-trigger,
+    .aaf-local-region,
+    .aaf-local-runtime {
+        transition-duration: 0.001ms !important;
+        animation-duration: 0.001ms !important;
+    }
+
+    /* The spinner is a causation signal (work in flight) -- keep it turning, just
+     * slower, so the DETECTING state still reads as active, not frozen. */
+    .aaf-spinner {
+        animation-duration: 1400ms !important;
+    }
+
+    .aaf-detect-btn:hover:not(:disabled) {
+        transform: none;
+    }
+}

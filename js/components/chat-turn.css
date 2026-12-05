@@ -1,0 +1,146 @@
+/*
+ * Sprint 12.7 Phase 2 -- C1 Chat Turn (block layout, rail above body)
+ * DESIGN-SPEC.md Section 7
+ */
+.chat-turn {
+    display: block;
+    position: relative;
+    padding: 16px 20px;
+    max-width: 100%;
+}
+
+.chat-turn + .chat-turn {
+    margin-top: 0;
+}
+
+.chat-turn[data-role="assistant"] + .chat-turn[data-role="user"] {
+    border-top: 1px solid var(--zinc-800);
+    margin-top: 8px;
+    padding-top: 24px;
+}
+
+.chat-turn[data-role="user"] + .chat-turn[data-role="assistant"] {
+    border-top: 1px solid var(--zinc-800);
+    margin-top: 8px;
+    padding-top: 24px;
+}
+
+/* No rule between two consecutive assistant turns (team-answer cohesion) */
+.chat-turn[data-role="assistant"] + .chat-turn[data-role="assistant"] {
+    border-top: none;
+}
+
+.chat-rail {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--zinc-500);
+    margin-bottom: 8px;
+    user-select: none;
+    min-width: 0;
+}
+
+.chat-rail .dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--zinc-500);
+    flex-shrink: 0;
+}
+
+.chat-rail[data-streaming="true"] .dot {
+    animation: dot-pulse 1.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.chat-rail .role {
+    color: var(--zinc-400);
+}
+
+.chat-rail .provider {
+    color: var(--zinc-600);
+    text-transform: none;
+    letter-spacing: 0.08em;
+}
+
+.chat-rail .provider-sep {
+    color: var(--zinc-700);
+    flex-shrink: 0;
+}
+
+/* modelname: an assistant rail reads "<agent> - <model>" (a middle dot between). Any length fits on
+   one line at any width (1280 or a 390 px phone): each part truncates with an
+   ellipsis, the agent to at most 60% when a model follows, the full text in
+   its tooltip. min-width: 0 lets a flex item shrink below its text. */
+.chat-rail .agent,
+.chat-rail .model {
+    min-width: 0;
+    flex: 0 1 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-transform: none;
+    letter-spacing: 0.08em;
+}
+
+.chat-rail .agent {
+    color: var(--zinc-300);
+}
+
+.chat-rail .agent:has(+ .provider-sep) {
+    max-width: 60%;
+}
+
+.chat-rail .model {
+    color: var(--zinc-600);
+}
+
+.chat-body {
+    min-width: 0;
+}
+
+/* stopall-b: the word an answer ends with when the person pressed Stop (stop-controller.js). */
+.chat-stopped-mark {
+    margin-top: 8px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--zinc-500);
+}
+
+.chat-turn[data-role="user"] .chat-body {
+    color: var(--zinc-300);
+    font-size: 13.5px;
+    line-height: 1.55;
+    letter-spacing: -0.003em;
+}
+
+.chat-turn[data-role="assistant"] .chat-body {
+    font-size: 14.5px;
+    line-height: 1.62;
+    color: var(--zinc-200);
+}
+
+/* Responsive collapse (auto-applied by S8 splitter when cascade narrows) */
+.cascade-panel.narrow .chat-turn[data-role="assistant"] .chat-body {
+    font-size: 14px;
+}
+
+.cascade-panel.narrow .chat-turn[data-role="user"] .chat-body {
+    font-size: 13px;
+}
+
+@keyframes dot-pulse {
+    0%, 100% {
+        background: var(--zinc-500);
+        box-shadow: 0 0 0 0 rgba(196, 181, 253, 0);
+    }
+    50% {
+        background: #c4b5fd;
+        box-shadow: 0 0 0 4px rgba(196, 181, 253, 0.2);
+    }
+}

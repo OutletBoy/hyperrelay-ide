@@ -1,0 +1,233 @@
+/*
+ * aimakeup b2 -- the make-up panel (js/components/makeup-panel/). One component in
+ * every door: the chat chip's popover, the phone's Model sheet, Settings > Your
+ * models > Edit, a loop seat. Colours come from the Settings tokens and the zinc
+ * ramp (settings-tokens.css, styles/main.css): the IDE's one theme, never a literal.
+ * Guide: docs/Master-Project-Guide/rebuild/frontend/makeup-panel.md
+ */
+
+/* ---- the chat's chip and its dot */
+.makeup-chip {
+    display: inline-flex; align-items: center; gap: 6px; position: relative;
+    min-height: 28px; padding: 0 10px; margin-left: 6px;
+    border: 1px solid var(--set-line); border-radius: var(--set-pill);
+    background: var(--set-control); color: var(--zinc-300); font-size: 12px; cursor: pointer;
+}
+.makeup-chip[hidden] { display: none; }
+.makeup-chip:hover { background: var(--set-raise); color: var(--zinc-100); }
+.makeup-chip:focus-visible { outline: 2px solid var(--set-focus-ring); outline-offset: 2px; }
+.makeup-chip-dot {
+    position: absolute; top: -2px; right: -2px; width: 9px; height: 9px;
+    border-radius: 50%; background: var(--set-accent); box-shadow: 0 0 0 2px var(--set-canvas);
+}
+.makeup-chip-dot[hidden] { display: none; }
+
+/* ---- the popover */
+.mkp-pop {
+    position: fixed; z-index: 1200; display: flex; flex-direction: column; overflow: hidden;
+    background: var(--set-canvas); color: var(--set-ink); border: 1px solid var(--set-line);
+    border-radius: var(--set-radius-lg); box-shadow: var(--set-frame-shadow);
+}
+.mkp-pop-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 10px 12px 10px 16px; border-bottom: 1px solid var(--set-line);
+}
+.mkp-pop-title { font-size: 14px; font-weight: 600; color: var(--zinc-100); }
+.mkp-pop-names { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.mkp-pop-scope { font-size: 12px; color: var(--zinc-400); }
+.mkp-pop-scope:empty { display: none; }
+.mkp-x {
+    width: 32px; height: 32px; border: 0; border-radius: var(--set-radius-sm);
+    background: none; color: var(--zinc-400); font-size: 20px; line-height: 1; cursor: pointer;
+}
+.mkp-x:hover { background: var(--set-raise); color: var(--zinc-100); }
+.mkp-pop > .mkp { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 16px 16px; }
+
+/* ---- the panel */
+.mkp { display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: var(--set-ink); }
+.mkp b { color: var(--zinc-100); font-weight: 600; }
+.mkp small { display: block; color: var(--zinc-400); font-size: 12px; line-height: 1.4; }
+.mkp [hidden] { display: none !important; }
+.mkp-scope { display: flex; flex-direction: column; gap: 8px; }
+.mkp-scope:empty, .mkp-ask-slot:empty, .mkp-tabs-slot:empty { display: none; }
+.mkp-editing { margin: 0; color: var(--zinc-300); line-height: 1.45; }
+/* persona d1: This chat has its own settings, and the two buttons (design point 6) */
+.mkp-own { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border: 1px solid var(--set-line);
+    border-radius: var(--set-radius); background: var(--set-card); }
+.mkp-own-line { margin: 0; color: var(--zinc-300); line-height: 1.45; overflow-wrap: anywhere; }
+/* The Model tab's effort list sits at the row's right edge in the panel's narrow column: it
+   opens leftward from its button, so its closed (invisible) box never widens the scroller. */
+#makeup-popover .mch-row-effort .cog-effort-options,
+#hr-sheet-body .mch-row-effort .cog-effort-options { left: auto; right: 0; }
+.mkp-seg, .mkp-tabs {
+    display: inline-flex; gap: 2px; padding: 2px; align-self: flex-start; flex-wrap: wrap;
+    background: var(--set-control); border: 1px solid var(--set-line); border-radius: var(--set-radius);
+}
+.mkp-seg > button, .mkp-tabs > button {
+    min-height: 30px; padding: 0 12px; border: 0; border-radius: var(--set-radius-sm);
+    background: none; color: var(--zinc-300); font-size: 12.5px; cursor: pointer;
+}
+.mkp-seg > button[aria-checked="true"], .mkp-tabs > button[aria-selected="true"] {
+    background: var(--set-accent-soft-2); color: var(--set-accent-text); font-weight: 600;
+}
+.mkp-seg > button:disabled { opacity: 0.5; cursor: not-allowed; }
+.mkp-tabs { align-self: stretch; }
+.mkp-tabs > button { flex: 1; white-space: nowrap; }
+.mkp-pane { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.mkp-layers { display: flex; flex-direction: column; gap: 8px; }
+
+/* one row per layer */
+.mkp-l { border: 1px solid var(--set-line); border-radius: var(--set-radius); background: var(--set-card); }
+.mkp-lh { display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
+.mkp-lt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; overflow-wrap: anywhere; }
+.mkp-body { display: flex; flex-direction: column; gap: 10px; padding: 0 12px 12px; border-top: 1px solid var(--set-line); padding-top: 10px; }
+.mkp-sub { font-size: 11.5px; font-weight: 600; letter-spacing: 0.02em; color: var(--zinc-400); text-transform: uppercase; }
+.mkp-info, .mkp-order { margin: 0; color: var(--zinc-400); font-size: 12px; line-height: 1.45; }
+.mkp-tag {
+    align-self: flex-start; padding: 1px 8px; border-radius: var(--set-pill);
+    background: var(--set-accent-soft); color: var(--set-accent-text); font-size: 11.5px;
+}
+.mkp-warn {
+    display: flex; gap: 8px; margin: 0; padding: 8px 10px; border-radius: var(--set-radius-sm);
+    background: var(--set-err-soft); color: var(--zinc-200); line-height: 1.45; font-size: 12.5px;
+}
+.mkp-ai { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 2px 0 0; color: var(--zinc-300); font-size: 12px; }
+
+/* buttons, switches, options */
+.mkp-btn {
+    min-height: 32px; padding: 0 12px; border: 1px solid var(--set-control-line); border-radius: var(--set-radius-sm);
+    background: var(--set-control); color: var(--zinc-200); font-size: 12.5px; cursor: pointer;
+}
+.mkp-btn:hover { background: var(--set-raise); }
+.mkp-btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
+.mkp-yes { background: var(--set-accent); border-color: var(--set-accent); color: var(--set-on-accent); font-weight: 600; }
+.mkp-yes:hover { background: var(--set-accent-strong); }
+.mkp-ghost { background: none; border-color: transparent; color: var(--zinc-300); }
+.mkp-danger { border-color: var(--set-err-soft); color: var(--zinc-100); background: var(--set-err-soft); }
+.mkp-link { border: 0; padding: 0; background: none; color: var(--set-accent-text); text-decoration: underline; cursor: pointer; font: inherit; }
+.mkp button:focus-visible, .mkp textarea:focus-visible, .mkp input:focus-visible {
+    outline: 2px solid var(--set-focus-ring); outline-offset: 2px;
+}
+.mkp-acts { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-start; }
+.mkp-ed .mkp-acts { justify-content: flex-end; }
+.mkp-sw {
+    flex: none; display: inline-flex; align-items: center; gap: 10px; min-height: 32px; padding: 0;
+    border: 0; background: none; color: inherit; cursor: pointer; text-align: left;
+}
+.mkp-sw-wide { width: 100%; justify-content: space-between; padding: 8px 12px;
+    border: 1px solid var(--set-line); border-radius: var(--set-radius); background: var(--set-card); }
+.mkp-tog { position: relative; width: 34px; height: 20px; border-radius: 10px; background: var(--zinc-700); flex: none; }
+.mkp-tog::after {
+    content: ''; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%;
+    background: var(--zinc-200); transition: transform 0.15s ease;
+}
+.mkp-sw[aria-checked="true"] .mkp-tog { background: var(--set-accent); }
+.mkp-sw[aria-checked="true"] .mkp-tog::after { transform: translateX(14px); background: var(--set-on-accent); }
+.mkp-opts { display: flex; flex-direction: column; gap: 4px; }
+.mkp-opt {
+    display: flex; align-items: flex-start; gap: 10px; width: 100%; min-height: 36px; padding: 8px 10px; text-align: left;
+    border: 1px solid transparent; border-radius: var(--set-radius-sm); background: none; color: inherit; cursor: pointer;
+}
+.mkp-opt:hover { background: var(--set-row-hover); }
+.mkp-opt[aria-checked="true"] { border-color: var(--set-accent-soft-2); background: var(--set-accent-soft); }
+.mkp-dot { flex: none; width: 14px; height: 14px; margin-top: 2px; border-radius: 50%; border: 2px solid var(--zinc-500); }
+.mkp-opt[aria-checked="true"] .mkp-dot { border-color: var(--set-accent); box-shadow: inset 0 0 0 3px var(--set-card); background: var(--set-accent); }
+.mkp-item { display: flex; flex-direction: column; gap: 6px; padding: 4px 0 8px; border-bottom: 1px solid var(--set-line); }
+.mkp-item:last-child { border-bottom: 0; }
+.mkp-src { color: var(--zinc-400); font-size: 12px; line-height: 1.4; padding-left: 34px; overflow-wrap: anywhere; }
+.mkp-item > .mkp-acts, .mkp-item > .mkp-seg { margin-left: 34px; }
+.mkp-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: 34px; color: var(--zinc-200); }
+.mkp-pre, .mkp-clash pre {
+    margin: 0; max-height: 160px; overflow: auto; padding: 8px 10px; white-space: pre-wrap; overflow-wrap: anywhere;
+    border: 1px solid var(--set-line); border-radius: var(--set-radius-sm); background: var(--set-control); color: var(--zinc-200);
+    font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* the editor in place: a long text scrolls inside it, never the page */
+.mkp-ed { display: flex; flex-direction: column; gap: 6px; }
+.mkp-clash { display: flex; flex-direction: column; gap: 6px; }
+.mkp-in, .mkp-ta {
+    width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--set-control-line);
+    border-radius: var(--set-radius-sm); background: var(--set-control); color: var(--zinc-100); font: inherit;
+}
+.mkp-ta {
+    min-height: 140px; height: 200px; max-height: min(40vh, 360px); resize: vertical; overflow: auto;
+    white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5;
+}
+.mkp-count { color: var(--zinc-400); font-size: 12px; }
+.mkp-count.is-full { color: var(--zinc-200); font-weight: 600; }
+
+/* the ask and the toast */
+.mkp-ask {
+    display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: var(--set-radius);
+    border: 1px solid var(--set-accent-soft-2); background: var(--set-accent-soft); color: var(--zinc-200);
+}
+/* persona d1: the Undo strip takes its own space under the rows, never over them -- the
+   popover's panes scroll and the strip sits below them; the phone's strip is in the sheet's
+   footer, outside the scrolling body (makeup-panel.js homeToast) */
+.mkp-toast-slot { position: static; flex: none; }
+.mkp-pop > .mkp > [data-mkp-pane] { flex: 1 1 auto; min-height: 96px; overflow-x: hidden; overflow-y: auto; margin: 0 -4px; padding: 2px 4px; }
+.mkp-toast-slot:empty { display: none; }
+body.ide[data-shell="phone"][data-sheet="model"] #hr-sheet-footer:has(> .mkp-toast-slot:not(:empty)) {
+    display: block; flex: none; padding: 8px 12px; border-top: 1px solid var(--set-line);
+}
+#hr-sheet-footer > .mkp-toast-slot { font-size: 13px; color: var(--set-ink); }
+#hr-sheet-footer > .mkp-toast-slot button { min-height: 44px; }
+.mkp-toast {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px;
+    border-radius: var(--set-radius); background: var(--zinc-800); color: var(--zinc-100); box-shadow: var(--set-toast-shadow);
+}
+
+/* ---- Settings > Your models > Edit: the panel fills the dialog between head and foot */
+.hr-roster-dialog-form > .mkp[data-door="settings"] { flex: 1; min-height: 0; gap: 0; }
+.mkp[data-door="settings"] > .mkp-scope, .mkp[data-door="settings"] > .mkp-tabs-slot { padding: 12px 20px 0; }
+.mkp[data-door="settings"] > .mkp-ask-slot { padding: 12px 20px 0; }
+.mkp[data-door="settings"] > .mkp-pane[data-mkp-pane="model"] { flex: 1; min-height: 0; }
+.mkp[data-door="settings"] > .mkp-pane[data-mkp-pane="who"] { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 20px 16px; }
+.mkp[data-door="settings"] > .mkp-toast-slot { padding: 0 20px 8px; }
+
+/* ---- the phone's Model sheet: a one-open accordion, 44 px targets */
+body[data-sheet="model"] #hr-sheet-body[data-mkp-who-open] > #hr-sheet-llm,
+body[data-sheet="model"] #hr-sheet-body[data-mkp-who-open] > #hr-model-sheet { display: none; }
+.mkp[data-door="phone"], .mkp-lower { padding: 0 2px; }
+.mkp-lower { margin-top: 8px; }
+.mkp-acc {
+    display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; padding: 0 12px;
+    border: 1px solid var(--set-line); border-radius: var(--set-radius); background: var(--set-card);
+    color: var(--zinc-100); font-size: 14px; font-weight: 600; cursor: pointer; text-align: left;
+}
+.mkp-acc::after { content: '+'; color: var(--zinc-400); font-weight: 400; font-size: 18px; }
+.mkp-acc[aria-expanded="true"]::after { content: '\2212'; }
+.mkp[data-door="phone"] button, .mkp-lower button { min-height: 44px; }
+.mkp[data-door="phone"] .mkp-seg > button, .mkp-lower .mkp-seg > button { min-height: 44px; }
+.mkp-lower .mkp-ta { max-height: 34vh; }
+
+/* ---- Settings: the Saved notes and Dreams rows (identity-dreams-section.js) */
+.hr-makeup-moved { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.hr-makeup-moved > p { margin: 0; color: var(--zinc-300); font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.hr-makeup-moved > button { align-self: flex-start; }
+.hr-saved-notes-editor { min-width: 0; max-height: min(70vh, 640px); overflow-y: auto; overflow-x: hidden; }
+.hr-saved-notes-editor * { overflow-wrap: anywhere; }
+.hr-old-dreams { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.hr-old-dreams-text {
+    margin: 0; max-height: 240px; overflow-y: auto; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere;
+    border: 1px solid var(--set-line); border-radius: var(--set-radius); background: var(--set-card);
+    color: var(--zinc-300); font-size: 12px; line-height: 1.5;
+}
+.hr-old-dreams-text:focus-visible { outline: 2px solid var(--set-focus-ring); outline-offset: 2px; }
+.hr-old-dreams-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.hr-old-dreams-row label { color: var(--zinc-400); font-size: 12px; }
+.hr-old-dreams-model {
+    min-height: 32px; max-width: 100%; padding: 0 8px; border: 1px solid var(--set-line); border-radius: var(--set-radius);
+    background: var(--set-control); color: var(--zinc-100); font-size: 13px;
+}
+.hr-old-dreams-note { margin: 0; color: var(--zinc-400); font-size: 12px; line-height: 1.5; }
+.hr-old-dreams-note[role="alert"] { color: var(--zinc-200); }
+.hr-old-dreams-ask { display: contents; }
+.hr-old-dreams-ask > div { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px;
+    border: 1px solid var(--set-line); border-radius: var(--set-radius); background: var(--set-raise); }
+.hr-old-dreams-ask p { margin: 0; color: var(--zinc-200); font-size: 13px; }
+@media (max-width: 600px) {
+    .hr-makeup-moved button, .hr-old-dreams-model { min-height: 44px; }
+    .hr-saved-notes-editor { max-height: 60vh; }
+}

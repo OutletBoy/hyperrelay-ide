@@ -1,0 +1,663 @@
+/*
+ * phone-shell.css -- the IDE, laid out for one thumb.
+ *
+ * EVERY RULE IN THIS FILE IS SCOPED TO `[data-shell="phone"]` ON <body>.
+ * Nothing here can reach the desktop layout, which is the point: the desktop
+ * IDE is not being redesigned, it is being left alone. The one exception is
+ * the `.ide` height fix in styles/main.css, which is a correction to a bug
+ * the desktop never noticed and the phone cannot survive (plan decision 7).
+ *
+ * The shell attribute is written by js/components/phone-shell.js from the
+ * SAME media query that guards these rules (plan decision 1), so the CSS and
+ * the JS can never disagree about which layout is on screen.
+ *
+ * Plan: docs/PLANS/away-from-home/
+ *       2026-09-15-phonelayout-the-ide-knows-it-is-on-a-phone-and-lays-itself-out-for-a-thumb.md
+ */
+
+/* ---------------------------------------------------------------------------
+ * Measurements. One place, so the bar height is not retyped into six offsets.
+ * --hr-kb-inset is written by the shell from window.visualViewport: it is how
+ * much of the bottom of the screen the on-screen keyboard is covering right
+ * now, and it is 0 whenever the keyboard is down (plan decision 5).
+ * ------------------------------------------------------------------------ */
+:root {
+    --hr-phone-bar-h: 56px;
+    --hr-phone-tap: 44px;              /* the smallest thing a thumb should have to hit */
+    --hr-kb-inset: 0px;
+    --hr-phone-safe-b: env(safe-area-inset-bottom, 0px);
+}
+
+/* ===========================================================================
+ * 1. THE SHELL ITSELF
+ * ======================================================================== */
+
+body.ide[data-shell="phone"] {
+    /* One column. Row 1 is whichever pane is on top; row 2 is the bottom bar. */
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr calc(var(--hr-phone-bar-h) + var(--hr-phone-safe-b));
+    /* Height comes from styles/main.css (100vh then 100dvh). Repeating the
+     * declaration here would give the same bug two homes. */
+    overflow: hidden;
+    transition: none;                  /* the desktop column animation has nothing to animate here */
+}
+
+/* Desktop chrome with a phone home elsewhere (census,
+ * docs/superpowers/handbacks/2026-09-24-phoneparity-ui/census.md rows 17-20):
+ * the rail's Files and Settings are the bottom bar; the toolbar's phone-mode
+ * switch is in the More tray (phone-tools.js); the splitters resize panels
+ * that no longer sit side by side. The status bar is NOT here: it shows under
+ * an open file (phone-editor.css). */
+body.ide[data-shell="phone"] .activity-rail,
+body.ide[data-shell="phone"] #ide-toolbar,
+body.ide[data-shell="phone"] #splitter-explorer,
+body.ide[data-shell="phone"] #splitter-cascade {
+    display: none;
+}
+
+/* ===========================================================================
+ * 2. THE THREE PANES, RE-HOMED
+ *
+ * Same DOM, same components (plan decision 2). Each pane takes the whole of
+ * row 1 and only one of them is visible at a time. `visibility: hidden` and
+ * not `display: none` on the chat, because a chat that is display:none has no
+ * scroll height, and restoring a scroll position into a zero-height element
+ * lands at 0 every time (plan decision 4 is measured, so this matters).
+ * ======================================================================== */
+
+body.ide[data-shell="phone"] #chat-pane.cascade-panel {
+    grid-column: 1;
+    grid-row: 1;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    border-left: none;
+}
+
+body.ide[data-shell="phone"][data-tab="viewer"] #chat-pane.cascade-panel {
+    visibility: hidden;
+}
+
+/* The composer rides up above the keyboard rather than being covered by it. */
+body.ide[data-shell="phone"] .composer {
+    padding-bottom: calc(8px + var(--hr-kb-inset));
+    transition: padding-bottom 120ms ease-out;
+}
+
+/* The composer's other rows fold into the More tray (phone-tools.css). */
+
+body.ide[data-shell="phone"] #hr-sheet-llm {
+    padding: 4px 8px 16px;
+}
+
+body.ide[data-shell="phone"] #hr-sheet-llm .mch-row {
+    min-height: var(--hr-phone-tap);
+    padding: 8px 12px;
+}
+
+body.ide[data-shell="phone"] #hr-sheet-llm .mch-row-label {
+    font-size: 13px;
+}
+
+/* THE CHAT HEADER, UNSQUASHED.
+ *
+ * cascade-panel.css reserves `padding-right: 132px` on .chat-head so the
+ * floating IDE toolbar has somewhere to sit. The phone shell hides that
+ * toolbar, so on a 390 px screen the reservation is a third of the width held
+ * for nothing -- and it squeezed the chat name into the action buttons until
+ * they overlapped. Measured before this rule: the name ran to x=222 while the
+ * first button started at x=132, one drawn on top of the other.
+ *
+ * And 22 px icon buttons are a mouse's target, not a thumb's. These are
+ * secondary chrome rather than approval controls, so they do not owe the 44 px
+ * the done-test measures, but they do owe being hittable. */
+body.ide[data-shell="phone"] .chat-head {
+    height: auto;
+    min-height: 44px;
+    padding-right: 12px;
+}
+
+body.ide[data-shell="phone"] .chat-head .chat-head-left {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+}
+
+body.ide[data-shell="phone"] .chat-head .chat-head-right {
+    flex: none;
+    gap: 2px;
+}
+
+body.ide[data-shell="phone"] .chat-head .icon-btn {
+    width: 36px;
+    height: 36px;
+}
+
+/* The composer's meter row is hidden on a phone, so the meter and its
+ * Compaction shortcut ride in the chat head there (sf-2). The markup
+ * carries `hidden`; only the phone shell shows it. */
+body.ide[data-shell="phone"] #chat-head-context-meter {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+body.ide[data-shell="phone"] #chat-head-context-meter .token-budget {
+    padding: 1px 6px;
+}
+
+/* The desktop dropdown is two taps (open, then pick). The strip above the
+ * composer is the one-tap switcher, so the header dropdown goes away. */
+body.ide[data-shell="phone"] #chat-switcher-host,
+body.ide[data-shell="phone"] #new-chat-btn {
+    display: none;
+}
+
+/* ---- Chat strip: one tap from the chat screen, above the composer ------ */
+
+#hr-chat-strip {
+    display: none;
+}
+
+body.ide[data-shell="phone"] #hr-chat-strip {
+    display: flex;
+    flex: none;
+    align-items: stretch;
+    gap: 8px;
+    padding: 8px 12px;
+    min-height: var(--hr-phone-tap);
+    border-top: 1px solid var(--zinc-800);
+    background: var(--zinc-950);
+}
+
+body.ide[data-shell="phone"] #hr-chat-strip-list {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: stretch;
+    gap: 8px;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+body.ide[data-shell="phone"] #hr-chat-strip-list::-webkit-scrollbar {
+    display: none;
+}
+
+body.ide[data-shell="phone"] .hr-chat-chip {
+    flex: none;
+    min-width: var(--hr-phone-tap);
+    min-height: var(--hr-phone-tap);
+    padding: 0 12px;
+    border: 1px solid var(--zinc-800);
+    border-radius: 12px;
+    background: var(--zinc-950);
+    color: var(--zinc-300);
+    font-size: 13px;
+    font-family: inherit;
+}
+
+body.ide[data-shell="phone"] .hr-chat-chip-new {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+body.ide[data-shell="phone"] .hr-chat-chip-current {
+    border-color: var(--zinc-400);
+    background: var(--zinc-800);
+    color: var(--zinc-100);
+}
+
+/* The IDE-toolbar reservation exists on the editor's breadcrumb row too. */
+body.ide[data-shell="phone"] .editor-breadcrumbs {
+    padding-right: 12px;
+}
+
+/* ---- Files + titled sheets: slide up over the chat, above the bar ------ */
+
+body.ide[data-shell="phone"] .file-explorer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: auto;
+    width: 100%;
+    bottom: calc(var(--hr-phone-bar-h) + var(--hr-phone-safe-b));
+    height: min(75vh, 640px, calc(100% - var(--hr-phone-bar-h) - var(--hr-phone-safe-b)));
+    max-height: calc(100% - var(--hr-phone-bar-h) - var(--hr-phone-safe-b));
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    border-right: none;
+    border-top: 1px solid var(--zinc-800);
+    border-radius: 12px 12px 0 0;
+    background: var(--zinc-950);
+    box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.5);
+    transform: translateY(100%);
+    transition: transform var(--motion-modal, 180ms ease-out);
+    will-change: transform;
+}
+
+body.ide[data-shell="phone"][data-sheet="files"] .file-explorer {
+    transform: translateY(0);
+}
+
+body.ide[data-shell="phone"] .file-explorer .exp-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+}
+
+#hr-phone-sheet {
+    display: none;
+}
+
+body.ide[data-shell="phone"][data-sheet]:not([data-sheet="files"]) #hr-phone-sheet {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--hr-phone-bar-h) + var(--hr-phone-safe-b));
+    height: min(75vh, 640px, calc(100% - var(--hr-phone-bar-h) - var(--hr-phone-safe-b)));
+    max-height: calc(100% - var(--hr-phone-bar-h) - var(--hr-phone-safe-b));
+    z-index: 60;
+    transform: translateY(0);
+    border-radius: 12px 12px 0 0;
+    background: var(--zinc-950);
+    border-top: 1px solid var(--zinc-800);
+    box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.5);
+}
+
+#hr-files-sheet-handle {
+    display: none;
+}
+
+body.ide[data-shell="phone"] #hr-sheet-handle,
+body.ide[data-shell="phone"] #hr-files-sheet-handle {
+    display: block;
+    flex: none;
+    width: 48px;
+    min-height: 24px;
+    margin: 4px auto 0;
+    position: relative;
+    cursor: grab;
+}
+
+body.ide[data-shell="phone"] #hr-sheet-handle::before,
+body.ide[data-shell="phone"] #hr-files-sheet-handle::before {
+    content: "";
+    display: block;
+    width: 36px;
+    height: 4px;
+    margin: 10px auto 0;
+    border-radius: 2px;
+    background: var(--zinc-600);
+}
+
+#hr-sheet-title {
+    flex: none;
+    margin: 0;
+    padding: 4px 16px 12px;
+    color: var(--zinc-100);
+    font: 600 16px/1.2 var(--sans);
+}
+
+#hr-sheet-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+}
+
+#hr-sheet-footer {
+    display: none;
+}
+
+body.ide[data-shell="phone"][data-sheet="mode"] #hr-sheet-footer {
+    display: block;
+    flex: none;
+    padding: 12px 16px;
+    border-top: 1px solid var(--zinc-800);
+    color: var(--zinc-400);
+    font: 600 11px/1.35 var(--sans);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+body.ide[data-shell="phone"] #hr-phone-sheet .mch-mode-item {
+    min-height: var(--hr-phone-tap);
+    padding: 10px 12px;
+}
+
+body.ide[data-shell="phone"] #mode-control-hub {
+    display: none !important;
+}
+
+/* The dimmed rest of the screen: tapping it closes the sheet. It is a real
+ * element rather than a ::backdrop so that the tap has somewhere to land. */
+#hr-phone-scrim {
+    position: fixed;
+    inset: 0;
+    bottom: calc(var(--hr-phone-bar-h) + var(--hr-phone-safe-b));
+    z-index: 55;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--motion-modal, 180ms ease-out);
+}
+
+body.ide[data-shell="phone"][data-sheet] #hr-phone-scrim {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* File rows are list items on a desktop and tap targets on a phone.
+ * `[data-path]` is what file-explorer.js actually puts on every row, folder
+ * and file alike (renderTree, js/components/file-explorer.js:73); `.exp-file`
+ * is the file rows' own class. Both are named because the folder rows carry
+ * only the attribute. */
+body.ide[data-shell="phone"] .file-explorer [data-path],
+body.ide[data-shell="phone"] .file-explorer .exp-file {
+    min-height: var(--hr-phone-tap);
+    display: flex;
+    align-items: center;
+}
+
+/* The explorer's own header buttons are 24px icon buttons on a desktop. */
+body.ide[data-shell="phone"] .file-explorer .exp-head .icon-btn {
+    min-width: var(--hr-phone-tap);
+    min-height: var(--hr-phone-tap);
+}
+
+/* ---- Viewer: the open file, full screen -- phone-editor.css ---------- */
+
+/* ===========================================================================
+ * 3. THE BOTTOM BAR
+ *
+ * Row 2 of the grid, not `position: fixed`. A fixed bar is the classic mobile
+ * bug: it is positioned against the LAYOUT viewport, so it slides away under
+ * a pinch-zoom and floats over the keyboard. As a grid row it is part of the
+ * shell, and the shell is already sized to what is visible.
+ * ======================================================================== */
+
+#hr-phone-bar {
+    display: none;
+}
+
+body.ide[data-shell="phone"] #hr-phone-bar {
+    grid-column: 1;
+    grid-row: 2;
+    z-index: 65;
+    display: flex;
+    align-items: stretch;
+    padding-bottom: var(--hr-phone-safe-b);
+    background: var(--zinc-950);
+    border-top: 1px solid var(--zinc-800);
+}
+
+/* A toast (js/utils/ui-utilities.js, .hr-toast) is drawn at the bottom right,
+ * which on the phone is under the bottom bar (z-index 65) -- so no toast could
+ * be read there (droppath, 2026-09-23: the phone refusal is one). On the phone
+ * it shows at the top instead, clear of the bar and of the chat box the person
+ * is typing in. */
+body.ide[data-shell="phone"] .hr-toast {
+    top: calc(env(safe-area-inset-top, 0px) + 12px);
+    bottom: auto;
+    left: 12px;
+    right: 12px;
+    z-index: 70;
+    pointer-events: none;              /* it has no buttons; a tap reaches the X or Save beneath it */
+}
+/* A readable notice (showNotice) is not a toast: it stacks in its own lane,
+ * placed for the phone in js/styles/model-notice.css. */
+
+.hr-bar-btn {
+    flex: 1 1 0;
+    min-height: var(--hr-phone-tap);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 4px 6px;
+    background: transparent;
+    border: 0;
+    color: var(--zinc-400);
+    font: 500 10.5px/1.1 var(--sans);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.hr-bar-btn i {
+    font-size: 17px;
+    line-height: 1;
+}
+
+.hr-bar-btn[aria-selected="true"] {
+    color: var(--zinc-100);
+    box-shadow: inset 0 2px 0 0 var(--zinc-100);
+}
+
+.hr-bar-btn:focus-visible {
+    outline: 2px solid var(--zinc-300);
+    outline-offset: -2px;
+}
+
+.hr-bar-label {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ===========================================================================
+ * 4. THE PINNED APPROVAL REGION (plan decision 3)
+ *
+ * Sits directly on top of the bottom bar, so its controls are always in the
+ * bottom of the screen and never inside anything that scrolls.
+ * ======================================================================== */
+
+#hr-pinned-approval {
+    display: none;
+}
+
+body.ide[data-shell="phone"] #hr-pinned-approval.is-showing {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--hr-phone-bar-h) + var(--hr-phone-safe-b) + var(--hr-kb-inset));
+    z-index: 66;
+    display: block;
+    padding: 8px 10px 10px;
+    background: var(--zinc-950);
+    border-top: 1px solid var(--pm-caution-rule, #7c5a12);
+    box-shadow: 0 -10px 26px rgba(0, 0, 0, 0.55);
+}
+
+.hr-pin-head {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 7px;
+    color: var(--zinc-200);
+    font: 600 12px/1.25 var(--sans);
+}
+
+.hr-pin-tool {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--zinc-400);
+    font-weight: 500;
+}
+
+/* Two waiting: the newest is the one shown, and the count says so out loud
+ * rather than leaving the person to wonder (plan edge case 2). */
+.hr-pin-count {
+    flex: none;
+    margin-left: auto;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--zinc-800);
+    color: var(--zinc-200);
+    font: 600 11px/1.4 var(--sans);
+}
+
+.hr-pin-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.hr-pin-btn {
+    flex: 1 1 0;
+    min-height: var(--hr-phone-tap);
+    padding: 0 10px;
+    border-radius: 10px;
+    border: 1px solid var(--zinc-700);
+    background: var(--zinc-800);
+    color: var(--zinc-100);
+    font: 600 13px/1.2 var(--sans);
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.hr-pin-btn:focus-visible {
+    outline: 2px solid var(--zinc-300);
+    outline-offset: 2px;
+}
+
+.hr-pin-btn[data-pin-role="yes"] {
+    border-color: #2f7a4a;
+    background: #1d5c36;
+}
+
+.hr-pin-btn[data-pin-role="no"] {
+    border-color: #8a3a3a;
+    background: #6d2b2b;
+}
+
+/* While the pinned region is showing, the card's OWN buttons come off the
+ * screen. Two sets of live approval buttons -- one in a thread that scrolls
+ * and one pinned -- is an invitation to press the wrong one, and it puts
+ * approval controls outside the reach the done-test measures. The buttons
+ * only are hidden, never the row: the row is what the card replaces with
+ * "Resolving...", "Already resolved or expired" and "Failed -- try again",
+ * and those sentences still have to arrive.
+ *
+ * They are hidden, not removed. The pinned buttons forward a click straight
+ * to these, and .click() works on an element that is not displayed.
+ *
+ * The marker is on the ONE card the region is mirroring, written by
+ * approval-pinned.js. An older approval still waiting its turn keeps its own
+ * buttons, because the bottom of the screen is not offering to answer it. */
+body.ide[data-shell="phone"] .rac-card[data-pin-mirrored="1"] .rac-actions .rac-btn {
+    display: none;
+}
+
+body.ide[data-shell="phone"] .rac-card[data-pin-mirrored="1"] .rac-actions::after {
+    content: "Answer this at the bottom of the screen.";
+    color: var(--zinc-400);
+    font: 500 12px/1.4 var(--sans);
+}
+
+/* ===========================================================================
+ * 5. THE ONE-LINE NOTICE (reconnect, and anything else worth one line)
+ * ======================================================================== */
+
+#hr-phone-notice {
+    display: none;
+}
+
+body.ide[data-shell="phone"] #hr-phone-notice.is-showing {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: calc(var(--hr-phone-bar-h) + var(--hr-phone-safe-b) + 10px);
+    z-index: 67;
+    display: block;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: var(--zinc-800);
+    border: 1px solid var(--zinc-700);
+    color: var(--zinc-100);
+    font: 500 12.5px/1.35 var(--sans);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* ===========================================================================
+ * 6. THE PHONE MODE CHIP
+ *
+ * The chip belongs to js/components/phone-mode-toggle.js and is not edited
+ * here. On a desktop it lives at the top of the window. On the phone shell it
+ * is moved to sit directly above the bottom bar -- where the person's thumb
+ * already is, and where its Off button (which it keeps, untouched) can be
+ * reached without a reach to the top of a 6-inch screen.
+ * ======================================================================== */
+
+body.ide[data-shell="phone"] #phone-mode-chip {
+    top: auto;
+    bottom: calc(var(--hr-phone-bar-h) + var(--hr-phone-safe-b) + 8px);
+    max-width: calc(100vw - 20px);
+    animation: none;                   /* the entry animation translates from the top */
+}
+
+/* The chip and a pending approval want the same strip of screen. The approval
+ * is the thing with a deadline, so the chip steps above it. */
+body.ide[data-shell="phone"]:has(#hr-pinned-approval.is-showing) #phone-mode-chip {
+    bottom: calc(var(--hr-phone-bar-h) + var(--hr-phone-safe-b) + var(--hr-kb-inset) + 96px);
+}
+
+/* ===========================================================================
+ * 7. NO SIDEWAYS SCROLL, ANYWHERE
+ *
+ * A single horizontal overflow on a phone turns every vertical swipe into a
+ * fight. The panes are clipped; anything genuinely wide (a code block, a
+ * parameter dump) scrolls inside its own box.
+ * ======================================================================== */
+
+body.ide[data-shell="phone"] #chat-pane,
+body.ide[data-shell="phone"] .chat-content,
+body.ide[data-shell="phone"] .chat-thread,
+body.ide[data-shell="phone"] .composer {
+    max-width: 100vw;
+    overflow-x: hidden;
+}
+
+body.ide[data-shell="phone"] .chat-thread pre,
+body.ide[data-shell="phone"] .chat-thread table,
+body.ide[data-shell="phone"] .rac-payload,
+body.ide[data-shell="phone"] .rac-json,
+body.ide[data-shell="phone"] .rac-content-preview {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+/* The artifacts side panel is a second column; on one column it is summoned,
+ * not resident. Its splitter has nothing to drag. */
+body.ide[data-shell="phone"] .chat-artifact-splitter {
+    display: none;
+}
+
+body.ide[data-shell="phone"] .artifacts-panel {
+    position: fixed;
+    inset: 0;
+    bottom: calc(var(--hr-phone-bar-h) + var(--hr-phone-safe-b));
+    z-index: 58;
+    width: auto;
+}
+
+/* ===========================================================================
+ * 8. MOTION
+ * ======================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    body.ide[data-shell="phone"] .file-explorer,
+    body.ide[data-shell="phone"] #hr-phone-scrim,
+    body.ide[data-shell="phone"] #hr-phone-sheet,
+    body.ide[data-shell="phone"] .composer {
+        transition: none;
+    }
+}

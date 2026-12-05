@@ -1,0 +1,389 @@
+/* Info tooltip system for customization settings */
+.info-tip-wrap {
+    position: relative;
+    display: inline-flex;
+    cursor: help;
+    margin-left: 6px;
+}
+
+.info-tip-icon {
+    font-size: 10px;
+    color: #6b7280;
+    transition: color 0.15s;
+}
+
+.info-tip-wrap:hover .info-tip-icon {
+    color: #d1d5db;
+}
+
+.info-tip-content {
+    position: fixed;
+    display: none;
+    width: 280px;
+    padding: 10px;
+    background: #111827;
+    border: 1px solid #4b5563;
+    border-radius: 8px;
+    font-size: 11px;
+    line-height: 1.5;
+    color: #d1d5db;
+    pointer-events: none;
+    z-index: 99999;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    white-space: normal;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+/* @ Reference System - File Autocomplete */
+
+
+
+
+/* @ Reference System - File Autocomplete */
+#file-suggestions {
+    display: none;
+    position: fixed;
+    background: #1e1e1e;
+    border: 1px solid #3f3f46;
+    border-radius: 8px;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 10000;
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.suggestion-item {
+    padding: 8px 12px;
+    cursor: pointer;
+    color: #ddd;
+    font-family: 'Fira Code', Consolas, Monaco, monospace;
+    font-size: 0.85em;
+    border-bottom: 1px solid #2a2a2a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.suggestion-item:last-child {
+    border-bottom: none;
+}
+
+.suggestion-item:hover,
+.suggestion-item.active {
+    background-color: #8b5cf6;
+    color: white;
+}
+
+.suggestion-item i {
+    color: #8b5cf6;
+    font-size: 0.75em;
+}
+
+.suggestion-item:hover i,
+.suggestion-item.active i {
+    color: white;
+}
+
+/* ================================================================
+   ANTIGRAVITY FLOW: Task & Artifact UI Styles
+   ================================================================ */
+
+/* Artifact Block - Main container for Tasks/Documents */
+.artifact-block {
+    background: #151517;
+    border: 1px solid #27272a;
+    border-radius: 12px;
+    margin: 12px 0;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Artifact Header - Collapsible title bar */
+.artifact-header {
+    background: linear-gradient(135deg, #1c1c1f 0%, #151517 100%);
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    border-bottom: 1px solid #27272a;
+    user-select: none;
+    transition: background 0.2s ease;
+}
+
+.artifact-header:hover {
+    background: linear-gradient(135deg, #222225 0%, #1a1a1d 100%);
+}
+
+.artifact-header .artifact-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    color: #e4e4e7;
+    font-size: 0.95em;
+}
+
+.artifact-header .artifact-title i {
+    color: #8b5cf6;
+}
+
+.artifact-header .chevron {
+    color: #71717a;
+    transition: transform 0.2s ease;
+}
+
+.artifact-block.collapsed .artifact-header .chevron {
+    transform: rotate(-90deg);
+}
+
+.artifact-block.collapsed .artifact-content {
+    display: none;
+}
+
+/* Artifact Content */
+.artifact-content {
+    padding: 16px;
+}
+
+/* Artifact Sections */
+.artifact-section {
+    margin-bottom: 16px;
+}
+
+.artifact-section:last-child {
+    margin-bottom: 0;
+}
+
+.artifact-section-title {
+    font-size: 0.75em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #71717a;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* File Links in Artifacts */
+.file-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    background: #1e1e21;
+    border: 1px solid #27272a;
+    border-radius: 6px;
+    font-family: 'Fira Code', Consolas, monospace;
+    font-size: 0.8em;
+    color: #a78bfa;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    margin: 2px 4px 2px 0;
+}
+
+.file-link:hover {
+    background: #27272a;
+    border-color: #8b5cf6;
+    color: #c4b5fd;
+}
+
+.file-link i {
+    font-size: 0.85em;
+    color: #8b5cf6;
+}
+
+/* Phase 30: Clickable File References */
+.file-ref {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 1px 6px;
+    background: rgba(139, 92, 246, 0.08);
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    border-radius: 4px;
+    font-family: 'Fira Code', Consolas, monospace;
+    font-size: 0.85em;
+    color: #a78bfa;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.15s ease;
+    vertical-align: baseline;
+}
+
+.file-ref:hover {
+    background: rgba(139, 92, 246, 0.15);
+    border-color: #8b5cf6;
+    color: #c4b5fd;
+    text-decoration: underline;
+}
+
+.file-ref-icon {
+    font-size: 0.8em;
+    color: #8b5cf6;
+    flex-shrink: 0;
+}
+
+.file-ref-path {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 280px;
+}
+
+.file-ref-line {
+    color: #6d28d9;
+    font-size: 0.9em;
+}
+
+.file-ref-dimmed {
+    opacity: 0.45;
+    cursor: default;
+    border-style: dashed;
+}
+
+.file-ref-dimmed:hover {
+    text-decoration: none;
+    background: rgba(139, 92, 246, 0.08);
+    border-color: rgba(139, 92, 246, 0.2);
+    color: #a78bfa;
+}
+
+/* Phase 30.5: Clickable Tool Cards — auto-detect cards adjacent to diff widgets */
+.tool-card:has(+ .diff-widget) {
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.tool-card:has(+ .diff-widget):hover {
+    border-color: rgba(139, 92, 246, 0.4);
+    background: rgba(139, 92, 246, 0.06);
+}
+
+.tool-card[data-filepath] {
+    cursor: pointer;
+}
+
+.tool-card[data-filepath]:hover {
+    border-color: rgba(139, 92, 246, 0.4);
+    background: rgba(139, 92, 246, 0.06);
+}
+
+/* Phase 30: File Change Cards */
+.file-change-card {
+    background: #1a1a1f;
+    border: 1px solid #2a2a30;
+    border-radius: 8px;
+    margin: 8px 0;
+    overflow: hidden;
+    transition: border-color 0.15s ease;
+}
+
+.file-change-card:hover {
+    border-color: #3a3a45;
+}
+
+.file-change-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.file-change-header:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.file-change-name {
+    font-family: 'Fira Code', Consolas, monospace;
+    font-size: 0.85em;
+    color: #e2e8f0;
+    font-weight: 500;
+}
+
+.file-change-badge {
+    font-size: 0.65em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 1px 6px;
+    border-radius: 4px;
+}
+
+.file-change-stat {
+    font-family: 'Fira Code', Consolas, monospace;
+    font-size: 0.75em;
+    font-weight: 600;
+}
+
+.file-change-preview {
+    border-top: 1px solid #2a2a30;
+    max-height: 120px;
+    overflow-y: auto;
+}
+
+.file-change-preview pre {
+    margin: 0;
+    padding: 8px 12px;
+    font-size: 0.78em;
+    background: transparent;
+}
+
+/* Progress List in Artifacts */
+.progress-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.progress-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #1e1e21;
+    font-size: 0.9em;
+    color: #a1a1aa;
+}
+
+.progress-list li:last-child {
+    border-bottom: none;
+}
+
+.progress-list li .step-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    background: #27272a;
+    border-radius: 50%;
+    font-size: 0.75em;
+    font-weight: 600;
+    color: #71717a;
+}
+
+.progress-list li.completed .step-number {
+    background: #22c55e;
+    color: white;
+}
+
+.progress-list li.in-progress .step-number {
+    background: #8b5cf6;
+    color: white;
+    animation: pulse 2s infinite;
+}
+
+.progress-list li.completed {
+    color: #6b7280;
+}
+
+.progress-list li.completed .step-text {
+    text-decoration: line-through;
+}

@@ -1,0 +1,194 @@
+/*
+ * settingslift S6 -- the pieces Behaviour and Advanced add to a C4 row:
+ * a number's unit and its "No limit" switch, sub-headings inside a fold,
+ * panels drawn in a row's control slot (the starter kits),
+ * the line a row says after its button ran, the review status line and
+ * the time-limit note. Tokens only (settings-tokens.css); no colour class.
+ */
+
+/* ---- a number's unit, and the No limit switch beside it ---------------- */
+
+.hr-setting-unit {
+    font-size: 13px;
+    color: var(--zinc-400);
+}
+
+.hr-setting-nolimit {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--set-space-2);
+    margin-left: var(--set-space-2);
+    padding-left: var(--set-space-3);
+    border-left: var(--set-hair);
+}
+
+.hr-setting-nolimit-text {
+    font-size: 13px;
+    color: var(--zinc-300);
+    white-space: nowrap;
+}
+
+.hr-setting-number:disabled {
+    opacity: 0.45;
+}
+
+/* ---- a choice of a few short words: a row of buttons (How strict) ------ */
+
+.hr-setting-segmented {
+    display: inline-flex;
+    padding: 2px;
+    gap: 2px;
+    background: var(--set-control);
+    border: 1px solid var(--set-control-line);
+    border-radius: var(--set-radius);
+}
+
+.hr-setting-segment {
+    height: calc(var(--set-ctl-h) - 6px);
+    padding: 0 var(--set-space-3);
+    border: 0;
+    border-radius: calc(var(--set-radius) - 2px);
+    background: transparent;
+    color: var(--zinc-300);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--motion-hover), color var(--motion-hover);
+}
+
+.hr-setting-segment:hover:not(:disabled):not([aria-checked="true"]) {
+    background: var(--set-raise);
+    color: var(--set-ink);
+}
+
+.hr-setting-segment[aria-checked="true"] {
+    background: var(--set-accent);
+    color: var(--set-on-accent);
+}
+
+.hr-setting-segment:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+.hr-setting-segment:focus-visible {
+    outline: 2px solid var(--set-focus-ring);
+    outline-offset: 2px;
+}
+
+/* ---- sub-headings inside a More options fold --------------------------- */
+
+.hr-settings-more-sub {
+    margin: 0;
+    padding: var(--set-space-4) var(--set-space-5) var(--set-space-1);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--zinc-400);
+}
+
+/* ---- a panel drawn where a control sits (C4) --------------------------- */
+
+.hr-setting-inline-host {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.hr-set-panel-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--set-space-2);
+}
+
+.hr-set-panel-actions [hidden] {
+    display: none;
+}
+
+/* what a row's button did, said under the row's label */
+.hr-set-panel-result {
+    margin: var(--set-space-1) 0 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--zinc-300);
+}
+
+.hr-set-panel-result[data-tone="ok"] {
+    color: var(--green-300);
+}
+
+.hr-set-panel-result[data-tone="err"] {
+    color: var(--rose-300);
+}
+
+/* ---- Safety review: is review on right now ----------------------------- */
+
+.hr-set-review-status {
+    margin: 0;
+    padding: var(--set-space-3) var(--set-space-5);
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--zinc-300);
+    border-top: var(--set-hair);
+}
+
+.hr-set-review-status::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: var(--set-space-2);
+    border-radius: var(--set-pill);
+    background: var(--zinc-500);
+    vertical-align: 1px;
+}
+
+.hr-set-review-status[data-tone="ok"]::before {
+    background: var(--green-300);
+}
+
+.hr-set-review-status[data-tone="warn"]::before {
+    background: var(--rose-300);
+}
+
+/* ---- Time limits: the one note about No limit -------------------------- */
+
+.hr-set-note {
+    margin: 0;
+    padding: var(--set-space-3) var(--set-space-5);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--zinc-400);
+    border-top: var(--set-hair);
+}
+
+/* ---- the old Presets tab, when it is opened on its own ----------------- */
+
+.hr-set-presets-legacy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--set-space-5);
+    max-width: 36rem;
+}
+
+.hr-set-presets-legacy-title {
+    margin: 0 0 var(--set-space-2);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--set-ink);
+}
+
+/* ---- phone: a row's control wraps under its label ---------------------- */
+
+@media (max-width: 640px) {
+    .hr-setting-nolimit {
+        margin-left: 0;
+    }
+
+    .hr-set-panel-actions,
+    .hr-setting-inline-host {
+        justify-content: flex-start;
+    }
+}

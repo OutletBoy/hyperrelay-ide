@@ -1,0 +1,342 @@
+/*
+ * settings-groups.css -- what Settings rows sit in (settingslift S2).
+ *
+ * Spec: docs/superpowers/audits/2026-09-22/settingslift/spec.md C3, C10, C11,
+ * C15 and "## Revision 2": the group card, More options, the Coming-later
+ * shelf, the empty state and the saved toast (settings-shelf.js,
+ * settings-undo.js). Loaded after settings-row.css (index.html). Tokens only:
+ * no colour, radius or spacing literal; July's motion tokens.
+ */
+
+/* ---- C3 the group card ------------------------------------------------------ */
+
+.hr-settings-group {
+    margin: 0 0 var(--set-space-7);
+}
+
+.hr-settings-group-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--zinc-100);
+}
+
+.hr-settings-group-blurb {
+    margin: 1px 0 0;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--zinc-400);
+}
+
+.hr-settings-card {
+    margin-top: var(--set-space-3);
+    background: var(--set-card);
+    border: var(--set-hair);
+    border-radius: var(--set-radius-lg);
+    box-shadow: var(--set-shadow);
+    overflow: hidden;
+}
+
+/* a legacy panel's own card already frames it; inside ours it drops its border */
+.hr-settings-card .hr-settings-surface-card {
+    border-color: var(--set-line);
+    background: var(--set-canvas);
+}
+
+/* ---- C15 More options --------------------------------------------------------- */
+
+.hr-settings-more {
+    display: flex;
+    align-items: center;
+    gap: var(--set-space-3);
+    width: 100%;
+    min-height: 56px;
+    padding: var(--set-space-3) var(--set-space-5);
+    border: 0;
+    border-top: var(--set-hair);
+    background: transparent;
+    color: var(--zinc-100);
+    font: inherit;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color var(--motion-hover);
+}
+
+.hr-settings-more:hover {
+    background: var(--set-row-hover);
+}
+
+.hr-settings-more:focus-visible {
+    outline: 2px solid var(--set-focus-ring);
+    outline-offset: -2px;
+}
+
+.hr-settings-more-chev {
+    color: var(--zinc-300);
+    font-size: 18px;
+    transition: transform var(--motion-base);
+}
+
+.hr-settings-more[aria-expanded="true"] .hr-settings-more-chev,
+.hr-settings-coming-later-details[open] > summary .hr-settings-more-chev {
+    transform: rotate(90deg);
+}
+
+.hr-settings-more-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.hr-settings-more-title {
+    font-size: 14px;
+}
+
+.hr-settings-more-help {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--zinc-400);
+}
+
+.hr-settings-more-count {
+    margin-left: auto;
+    font-size: 12.5px;
+    font-weight: 400;
+    color: var(--zinc-400);
+    white-space: nowrap;
+}
+
+.hr-settings-more-body {
+    border-top: var(--set-hair);
+}
+
+.hr-settings-more-body[hidden] {
+    display: none;
+}
+
+/* ---- the Coming-later shelf ---------------------------------------------------- */
+
+.hr-settings-coming-later-details > summary {
+    display: flex;
+    align-items: center;
+    gap: var(--set-space-2);
+    cursor: pointer;
+    list-style: none;
+}
+
+.hr-settings-coming-later-details > summary::-webkit-details-marker {
+    display: none;
+}
+
+.hr-settings-coming-later-details > summary:focus-visible {
+    outline: 2px solid var(--set-focus-ring);
+    outline-offset: 2px;
+    border-radius: var(--set-radius-sm);
+}
+
+.hr-settings-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--set-space-3);
+    margin-top: var(--set-space-3);
+    padding: var(--set-space-4) var(--set-space-5);
+    background: var(--zinc-850);
+    border: 1px dashed var(--zinc-600);
+    border-radius: var(--set-radius-lg);
+    color: var(--zinc-300);
+}
+
+.hr-settings-notice > i {
+    margin-top: 2px;
+}
+
+.hr-settings-notice .hr-settings-group-blurb {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--zinc-300);
+}
+
+/* ---- a parked panel: paused, read-only (S2 addendum 4, B4) --------------------- */
+
+.hr-settings-paused {
+    display: flex;
+    align-items: center;
+    gap: var(--set-space-3);
+    margin-top: var(--set-space-3);
+    padding: var(--set-space-3) var(--set-space-4);
+    border: 1px dashed var(--zinc-600);
+    border-radius: var(--set-radius-lg);
+    color: var(--zinc-300);
+}
+
+.hr-settings-paused-text {
+    margin: 0;
+    font-size: 13.5px;
+}
+
+/* ---- C10 empty state ---------------------------------------------------------- */
+
+.hr-settings-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--set-space-6) var(--set-space-5);
+    text-align: center;
+}
+
+.hr-settings-empty-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: var(--set-space-3);
+    border-radius: 50%;
+    background: var(--zinc-800);
+    color: var(--zinc-200);
+    font-size: 20px;
+}
+
+.hr-settings-empty-reason {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--zinc-100);
+}
+
+.hr-settings-empty-state[data-tone="error"] .hr-settings-empty-reason {
+    color: var(--rose-300);
+}
+
+.hr-settings-empty-next {
+    max-width: 380px;
+    margin: var(--set-space-1) 0 var(--set-space-4);
+    font-size: 13.5px;
+    color: var(--zinc-400);
+}
+
+/* ---- C11 the saved toast -------------------------------------------------------- */
+
+/* the toast is placed inside the frame on the computer */
+.hr-settings-panel {
+    position: relative;
+}
+
+.hr-settings-undo-toast {
+    position: fixed;
+    left: 50%;
+    bottom: var(--set-space-6);
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    gap: var(--set-space-3);
+    max-width: calc(100% - var(--set-space-7));
+    padding: 6px 6px 6px var(--set-space-4);
+    background: var(--zinc-800);
+    border: 1px solid var(--zinc-700);
+    border-radius: var(--set-radius-lg);
+    box-shadow: var(--set-toast-shadow);
+    color: var(--zinc-100);
+    font-size: 13.5px;
+    transform: translateX(-50%);
+    animation: hr-set-toast-in var(--motion-pill);
+}
+
+.hr-settings-panel > .hr-settings-undo-toast {
+    position: absolute;
+    bottom: var(--set-space-5);
+}
+
+.hr-settings-undo-glyph {
+    color: var(--green-300);
+    font-size: 16px;
+}
+
+.hr-settings-undo-toast[data-tone="warn"] .hr-settings-undo-glyph {
+    color: var(--rose-400, #fb7185);
+}
+
+.hr-settings-undo-text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.hr-settings-undo-btn {
+    flex: none;
+    height: 30px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: var(--set-radius-sm);
+    background: transparent;
+    color: var(--set-accent-text);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--motion-hover);
+}
+
+.hr-settings-undo-btn:hover {
+    background: var(--zinc-750);
+}
+
+@keyframes hr-set-toast-in {
+    from { opacity: 0; transform: translate(-50%, 4px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@keyframes hr-set-toast-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ---- the phone ------------------------------------------------------------------ */
+
+.hr-settings-phone-rows .hr-settings-card {
+    margin-top: var(--set-space-2);
+}
+
+.hr-settings-phone-rows .hr-settings-card .hr-setting-row + .hr-setting-row::before,
+.hr-settings-phone-rows .hr-settings-more-body .hr-setting-row + .hr-setting-row::before {
+    left: var(--set-space-4);
+}
+
+.hr-settings-phone-rows .hr-settings-more {
+    padding: var(--set-space-3) var(--set-space-4);
+}
+
+.hr-settings-phone-rows .hr-settings-more-text {
+    flex: 1 1 auto;
+}
+
+.hr-settings-phone .hr-settings-empty-action {
+    width: 100%;
+    min-height: var(--set-tap);
+    justify-content: center;
+}
+
+body.ide[data-shell="phone"] #settings-undo-toast .hr-settings-undo-text {
+    white-space: normal;
+}
+
+/* the phone toast spans the width: it fades in, it does not slide from centre */
+body.ide[data-shell="phone"] #settings-undo-toast {
+    animation-name: hr-set-toast-fade;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hr-settings-more,
+    .hr-settings-more-chev,
+    .hr-settings-undo-btn {
+        transition: none;
+    }
+
+    .hr-settings-undo-toast {
+        animation-name: hr-set-toast-fade;
+    }
+}
+
+/* S7: a group notice sits between the blurb and the card */
+.hr-settings-group > .hr-settings-notice {
+    margin: var(--set-space-2) 0 var(--set-space-3);
+}

@@ -1,0 +1,258 @@
+/* audit-history-panel.css -- approval-surface T3.
+ *
+ * The persistent decision-history button + its session-scoped panel. Foundation-
+ * then-scoping (universal-frontend-design-master sec 8): this is the SAME chip and
+ * panel foundation as active-grants-indicator.css, with a history scoping layered
+ * on -- the two controls sit side by side in the composer-controls row and must
+ * read as siblings, not as two unrelated widgets.
+ *
+ * The one deliberate divergence: the grants chip is amber (a standing caution --
+ * something is currently granted) and carries a live count. This one is zinc and
+ * countless, because a record of the past is not a caution about the present.
+ * Colour is never the signal on its own anywhere here: every badge is icon + text.
+ */
+
+/* -- the history button (sits beside the grants chip via #audit-history-root) -- */
+.ahp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    /* `gap` matches the grants chip's 6px (copy pass 2026-07-25): both controls
+     * now carry a visible name beside their glyph, and the two sit adjacent --
+     * a different gutter on each would be visible as a mismatch at this size.
+     * The horizontal padding grows 8px -> 10px for the same reason: it is the
+     * chip's, and a named pill needs the breathing room a bare glyph did not. */
+    gap: 6px;
+    padding: 4px 10px;
+    margin: 0 4px;
+    border: 1px solid var(--zinc-700);
+    border-radius: 999px;
+    background: var(--zinc-850);
+    color: var(--zinc-400);
+    font-size: 12px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.ahp-btn:hover {
+    border-color: var(--zinc-600);
+    background: var(--zinc-800);
+    color: var(--zinc-200);
+}
+
+.ahp-btn:focus-visible {
+    outline: 2px solid var(--zinc-300);
+    outline-offset: 2px;
+}
+
+.ahp-btn[aria-expanded="true"] {
+    border-color: var(--zinc-600);
+    background: var(--zinc-800);
+    color: var(--zinc-200);
+}
+
+/* The button's visible name. Unlike the grants chip's, this one INHERITS the
+ * button's colour rather than pinning its own -- the whole control is zinc
+ * here (no standing-caution accent to protect), so the name should brighten
+ * with the button on hover and while the panel is open. `nowrap` for the same
+ * single-line-row reason as .agi-label. */
+.ahp-label {
+    white-space: nowrap;
+}
+
+/* -- the panel (fixed, positioned under the button in JS) -- */
+.ahp-panel {
+    z-index: 1000;
+    width: 400px;
+    max-width: calc(100vw - 24px);
+    max-height: 62vh;
+    overflow-y: auto;
+    padding: 8px;
+    border: 1px solid var(--zinc-700);
+    border-radius: 10px;
+    background: var(--zinc-880);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+
+.ahp-head {
+    padding: 4px 8px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--zinc-400);
+    border-bottom: 1px solid var(--zinc-800);
+}
+
+/* Empty + loading share the geometry so the panel never changes height as data
+ * arrives (universal-frontend-design-master sec 6: absence must not shift layout). */
+.ahp-empty {
+    padding: 14px 8px;
+    font-size: 12px;
+    color: var(--zinc-500);
+    text-align: center;
+}
+
+.ahp-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.ahp-row {
+    border-bottom: 1px solid var(--zinc-850);
+}
+
+.ahp-row:last-child {
+    border-bottom: none;
+}
+
+/* The whole summary line is the expand control: one tab stop, one activation. */
+.ahp-row-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    padding: 8px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.ahp-row-main:hover {
+    background: var(--zinc-850);
+}
+
+.ahp-row-main:focus-visible {
+    outline: 2px solid var(--zinc-300);
+    outline-offset: -2px;
+}
+
+.ahp-time {
+    flex: 0 0 auto;
+    font-size: 10px;
+    color: var(--zinc-500);
+    font-variant-numeric: tabular-nums;
+}
+
+.ahp-tool {
+    flex: 0 0 auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    color: var(--zinc-300);
+}
+
+/* The path/host the verdict was about -- full-width on its own line so a long
+ * path wraps instead of squeezing the badge off the row. */
+.ahp-target {
+    flex: 1 1 100%;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    color: var(--zinc-500);
+    word-break: break-all;
+}
+
+.ahp-reviewer {
+    flex: 0 0 auto;
+    font-size: 10px;
+    color: var(--zinc-500);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+/* -- badges: icon + text, always. The colour is the redundant signal, never the
+ * only one (universal-frontend-design-master sec 7 / rule 13). -- */
+.ahp-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex: 0 0 auto;
+    margin-left: auto;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--zinc-800);
+    color: var(--zinc-300);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.ahp-badge i {
+    font-size: 9px;
+}
+
+.ahp-badge-approved {
+    background: color-mix(in srgb, var(--green-400) 16%, transparent);
+    color: var(--green-300);
+}
+
+.ahp-badge-remembered {
+    background: color-mix(in srgb, var(--green-400) 16%, transparent);
+    color: var(--green-300);
+}
+
+.ahp-badge-denied,
+.ahp-badge-blocked {
+    background: color-mix(in srgb, var(--rose-500) 18%, transparent);
+    color: var(--rose-300);
+}
+
+.ahp-badge-card,
+.ahp-badge-auto,
+.ahp-badge-tamper {
+    background: color-mix(in srgb, var(--amber-400) 18%, transparent);
+    color: var(--amber-400);
+}
+
+.ahp-badge-steered,
+.ahp-badge-interrupted,
+.ahp-badge-other {
+    background: var(--zinc-800);
+    color: var(--zinc-300);
+}
+
+/* A pointed grant was never a card: the user named the path and that WAS the
+ * grant. It gets a left rule so it reads as a different kind of event at a
+ * glance, not as one more approval among the clicks. */
+.ahp-badge-pointed {
+    background: color-mix(in srgb, var(--amber-400) 14%, transparent);
+    color: var(--amber-400);
+}
+
+.ahp-row-pointed {
+    border-left: 2px solid color-mix(in srgb, var(--amber-400) 55%, transparent);
+}
+
+.ahp-row-pointed .ahp-row-main {
+    border-radius: 0 6px 6px 0;
+}
+
+/* -- the expanded detail (built on first expand) -- */
+.ahp-detail {
+    padding: 0 8px 10px 8px;
+}
+
+.ahp-reason {
+    margin: 0;
+    padding: 8px;
+    border-radius: 6px;
+    background: var(--zinc-900);
+    color: var(--zinc-400);
+    font-size: 11px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ahp-btn,
+    .ahp-row-main {
+        transition-duration: 0ms;
+    }
+}
